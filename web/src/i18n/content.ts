@@ -299,6 +299,7 @@ export const help = /*#__PURE__*/ dict({
       ] },
       { title: "To'lov va xizmatlar", items: [
         { q: 'VIP, TOP va yangilash nimasi bilan farq qiladi?', a: "- **VIP**: e'longa belgi qo'yiladi va u bosh sahifada alohida ko'rsatiladi.\n- **TOP**: mos qidiruvda boshqa e'lonlardan oldin turadi.\n- **Yangilash**: e'lon \"yangilari\" ro'yxatida bir marta yuqoriga chiqadi.\n\nNarxi va necha kun ishlashi to'lovdan oldin yoziladi. Xizmatlar faqat faol e'lon uchun." },
+        { q: 'Ipoteka kalkulyatori qanday hisoblaydi?', a: "Uy narxi, boshlang'ich to'lov, muddat va yillik foizni o'zingiz kiritasiz, kalkulyator oylik to'lovni taxminan hisoblaydi. E'lon sahifasidagi \"Ipotekaga olinsa\" bloki ham shu usulda ishlaydi. Bu bank taklifi emas: aniq foiz, boshlang'ich to'lov va qo'shimcha xarajatlarni bank aytadi." },
         { q: "Qanday to'layman?", a: "Kabinetda balansni Payme yoki Click orqali to'ldirasiz, xizmat puli shu balansdan yechiladi. Karta raqamini Darcha ko'rmaydi: u to'lov tizimining o'z sahifasida yoziladi." },
         { q: 'Pul yechildi, balansga tushmadi', a: "Bir necha daqiqa kutib, sahifani yangilang. Baribir tushmasa, pastdagi shakl orqali yozing: to'lov vaqti, summasi va qaysi tizim orqali to'laganingiz kerak bo'ladi." },
       ] },
@@ -337,6 +338,7 @@ export const help = /*#__PURE__*/ dict({
       ] },
       { title: 'Оплата и услуги', items: [
         { q: 'Чем отличаются VIP, TOP и обновление?', a: '- **VIP**: объявление получает метку и отдельное место на главной.\n- **TOP**: в подходящем поиске стоит раньше остальных.\n- **Обновление**: объявление один раз возвращается наверх в списке новых.\n\nЦена и число дней указаны до оплаты. Услуги работают только для опубликованных объявлений.' },
+        { q: 'Как считает ипотечный калькулятор?', a: 'Вы вводите цену жилья, первый взнос, срок и годовую ставку, а калькулятор примерно считает ежемесячный платёж. Блок «Если брать в ипотеку» на странице объявления считает так же. Это не предложение банка: точную ставку, первый взнос и дополнительные расходы называет банк.' },
         { q: 'Как платить?', a: 'Пополните баланс в кабинете через Payme или Click, стоимость услуг спишется с него. Номер карты Darcha не видит: вы вводите его на странице платёжной системы.' },
         { q: 'Деньги списались, а баланс не пополнился', a: 'Подождите несколько минут и обновите страницу. Если не помогло, напишите через форму ниже: понадобятся время, сумма и система, через которую вы платили.' },
       ] },
@@ -375,6 +377,7 @@ export const help = /*#__PURE__*/ dict({
       ] },
       { title: 'Payments and services', items: [
         { q: 'What is the difference between VIP, TOP and Refresh?', a: '- **VIP**: the listing gets a badge and its own place on the home page.\n- **TOP**: it comes before others in searches it matches.\n- **Refresh**: it returns once to the top of the newest listings.\n\nThe price and number of days are shown before you pay. These services work only for live listings.' },
+        { q: 'How does the mortgage calculator work?', a: 'You enter the price, down payment, term and yearly interest rate, and the calculator estimates the monthly payment. The "With a mortgage" block on a listing page works the same way. It is not an offer from a bank: the bank sets the exact rate, down payment and extra costs.' },
         { q: 'How do I pay?', a: 'Top up your balance in your account with Payme or Click, and services are charged to that balance. Darcha never sees your card number: you enter it on the payment provider\'s own page.' },
         { q: 'I was charged but my balance did not change', a: 'Wait a few minutes and refresh the page. If that does not help, write to us with the form below and include the time, the amount and which provider you used.' },
       ] },

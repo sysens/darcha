@@ -202,7 +202,7 @@ export function ListingForm({ me, listing }: { me: Pick<Me, 'id' | 'phone' | 'ro
                 {urls[0] ? <img src={thumb(urls[0])} alt="" className="aspect-[4/3] w-full rounded-pane object-cover" /> : <span className="aspect-[4/3] rounded-pane bg-sunken" />}
                 <div className="grid min-w-0 gap-0.5">
                   <p className={body.price ? 'font-display text-lg font-semibold tracking-tight wrap-anywhere' : 'text-ink-3'}>{body.price ? price(body.price, form.currency, locale, form.deal) : t.side.noPrice}</p>
-                  <p className={`truncate ${body.title ? 'font-medium' : 'text-ink-3'}`}>{body.title || t.side.noTitle}</p>
+                  <p className={body.title ? 'truncate font-medium' : 'text-ink-3'}>{body.title || t.side.noTitle}</p>
                   {facts && <p className="text-sm text-ink-2">{facts}</p>}{place && <p className="line-clamp-2 text-sm text-ink-3">{place}</p>}
                 </div>
               </div>

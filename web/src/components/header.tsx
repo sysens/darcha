@@ -70,7 +70,7 @@ export function Header({ theme }: { theme: string }) {
 
 export function MobileNav() {
   const t = common[useLocale()].nav, me = useMe(), unread = useUnread(), path = usePathname().replace(/^\/(uz|ru|en)(?=\/|$)/, '') || '/';
-  const items = [{ to: '/search', label: t.search, I: Search }, { to: '/account/favorites', label: t.favorites, I: Heart }, { to: '/post', label: t.post, I: Plus, main: true }, { to: '/account/messages', label: t.messages, I: MessageCircle, n: unread.messages }, { to: me ? '/account' : '/login', label: me ? t.account : t.login, I: UserRound }];
+  const items = [{ to: '/search', label: t.search, I: Search }, { to: '/account/favorites', label: t.favoritesShort, I: Heart }, { to: '/post', label: t.post, I: Plus, main: true }, { to: '/account/messages', label: t.messages, I: MessageCircle, n: unread.messages }, { to: me ? '/account' : '/login', label: me ? t.account : t.login, I: UserRound }];
   return (
     <nav aria-label={t.menu} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
       {items.map(({ to, label, I, main, n }) => {

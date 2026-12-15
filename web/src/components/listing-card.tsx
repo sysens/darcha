@@ -36,7 +36,8 @@ export function ListingCard({ l, layout = 'grid' }: { l: Card; layout?: 'grid' |
         {!row && <FavoriteButton id={l.id} initial={l.favorite} className="absolute right-2 top-2 z-10" />}
       </div>
       <div className="grid min-w-0 content-start gap-1">
-        <p className={`font-display font-semibold tracking-tight ${row ? 'pr-12 text-lg sm:text-xl' : 'text-xl'}`}>{price(l.price, l.currency, locale, l.deal)}</p>
+        {/* Raqam bo'linmaydi, "so'm" esa tor qatorda keyingi qatorga o'tishi mumkin. */}
+        <p className={`font-display font-semibold tracking-tight ${row ? 'pr-12 text-lg sm:text-xl' : 'text-xl'}`}>{price(l.price, l.currency, locale, l.deal).replace(/\u00a0(?=\D)/, ' ')}</p>
         <h3 className={`truncate font-sans text-base font-medium tracking-normal ${row ? 'pr-12' : ''}`}><Link href={`/listing/${l.id}`} className="after:absolute after:inset-0 group-hover:text-anor-ink">{l.title}</Link></h3>
         <p className="text-ink-2">{facts}</p>
         <p className="truncate text-sm text-ink-3">{place}</p>
