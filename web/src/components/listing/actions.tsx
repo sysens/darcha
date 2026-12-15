@@ -30,6 +30,7 @@ export function ReportButton({ id }: { id: number }) {
   const [open, setOpen] = useState(false), [busy, setBusy] = useState(false), [reason, setReason] = useState<ReportReason>('fake'), [error, setError] = useState<string>();
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true); setError(undefined);
     try {
       await api(`/listings/${id}/report`, { body: { reason, body: new FormData(e.currentTarget).get('body') } });

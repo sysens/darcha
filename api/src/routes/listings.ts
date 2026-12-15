@@ -52,7 +52,7 @@ async function checkLimit(q: Q, userId: number) {
     `select (select count(*) from listings where user_id = $1 and status in ('active','pending')) used,
        coalesce((select p.listing_limit from subscriptions s join plans p on p.code = s.plan_code where s.user_id = $1 and s.expires_at > now()), $2::int) max`,
     [userId, FREE_LIMIT]);
-  if (r!.used >= r!.max) throw conflict('listing_limit', `Bir vaqtda ${r!.max} tagacha e'lon joylash mumkin. Eskisini arxivlang yoki tarifni oshiring`);
+  if (r!.used >= r!.max) throw conflict('listing_limit', `Bir vaqtda ${r!.max} tagacha e'lon joylash mumkin. Keraksizini arxivlang yoki kattaroq tarifga o'ting`);
 }
 
 // shortcut: yuklanib, birorta e'longa qo'shilmagan suratlar diskda qoladi; joy muammo bo'lsa, egasiz fayllarni tozalaydigan ish qo'shing.

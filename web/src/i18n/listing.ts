@@ -9,7 +9,7 @@ export const listing = dict({
     place: 'Joylashuvi', noPin: "Aniq nuqta xaritada belgilanmagan. Manzilni sotuvchidan so'rang.", around: (place: string) => `${place}: boshqa e'lonlar`,
     monthly: {
       title: "Ipotekaga olinsa", about: (sum: string) => `Oyiga taxminan ${sum}`,
-      note: "30% boshlang'ich to'lov, 15 yil muddat va yillik 18% hisobida. Aniq shartni bank aytadi.", open: "O'z shartlarim bilan hisoblash",
+      note: "30% boshlang'ich to'lov, 15 yillik muddat va yillik 18% bilan hisoblangan. Aniq shartni bank aytadi.", open: "O'z shartlarim bilan hisoblash",
     },
     seller: { title: 'Sotuvchi', owner: 'Uy egasi', agent: 'Rieltor', noRating: "Hali baho olmagan", all: "Sotuvchining sahifasi" },
     contact: {
@@ -18,7 +18,7 @@ export const listing = dict({
     },
     report: {
       open: 'Shikoyat qilish', title: "E'londa nima noto'g'ri?", reason: 'Sabab', body: 'Izoh', bodyHint: 'Nima ko\'rganingizni qisqa yozing', optional: 'ixtiyoriy',
-      reasons: { fake: "Bunday uy yo'q", sold: 'Allaqachon band', price: "Narxi yolg'on", photos: 'Suratlari boshqa uyniki', duplicate: 'Takroriy e\'lon', other: 'Boshqa sabab' },
+      reasons: { fake: "Bunday uy yo'q", sold: 'Allaqachon sotilgan yoki berilgan', price: "Narxi noto'g'ri", photos: 'Suratlari boshqa uyniki', duplicate: 'Takroriy e\'lon', other: 'Boshqa sabab' },
       done: "Rahmat. E'lonni tekshirib chiqamiz",
     },
     manage: {
@@ -44,7 +44,7 @@ export const listing = dict({
     },
     report: {
       open: 'Пожаловаться', title: 'Что не так с объявлением?', reason: 'Причина', body: 'Комментарий', bodyHint: 'Коротко опишите, что вы заметили', optional: 'необязательно',
-      reasons: { fake: 'Такого дома нет', sold: 'Уже занято', price: 'Цена неправда', photos: 'Фото другого дома', duplicate: 'Повторное объявление', other: 'Другая причина' },
+      reasons: { fake: 'Такого жилья нет', sold: 'Уже продано или сдано', price: 'Цена указана неверно', photos: 'Фото другого жилья', duplicate: 'Повторное объявление', other: 'Другая причина' },
       done: 'Спасибо. Мы проверим объявление',
     },
     manage: {
@@ -61,7 +61,7 @@ export const listing = dict({
     place: 'Location', noPin: 'The exact spot is not marked on the map. Ask the seller for the address.', around: (place: string) => `${place}: more listings`,
     monthly: {
       title: 'With a mortgage', about: (sum: string) => `About ${sum} a month`,
-      note: 'With 30% down, a 15-year term and 18% a year. The bank will give you the exact terms.', open: 'Work it out with my own terms',
+      note: 'Based on 30% down, a 15-year term and 18% a year. The bank will give you the exact terms.', open: 'Work it out with my own terms',
     },
     seller: { title: 'Seller', owner: 'Owner', agent: 'Agent', noRating: 'No ratings yet', all: 'Seller’s page' },
     contact: {
@@ -70,7 +70,7 @@ export const listing = dict({
     },
     report: {
       open: 'Report', title: 'What is wrong with this listing?', reason: 'Reason', body: 'Comment', bodyHint: 'Briefly describe what you noticed', optional: 'optional',
-      reasons: { fake: 'This home does not exist', sold: 'Already taken', price: 'The price is false', photos: 'Photos of another home', duplicate: 'Duplicate listing', other: 'Something else' },
+      reasons: { fake: 'This home does not exist', sold: 'Already sold or rented', price: 'The price is wrong', photos: 'Photos of another home', duplicate: 'Duplicate listing', other: 'Something else' },
       done: 'Thank you. We will check the listing',
     },
     manage: {

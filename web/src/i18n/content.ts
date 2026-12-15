@@ -8,7 +8,7 @@ export const lead = /*#__PURE__*/ dict({
     consent: "Ismim va raqamim shu ariza bo'yicha men bilan bog'lanish uchun ishlatilishiga roziman.", consentMore: "Ma'lumotlar qanday saqlanadi", consentError: "Bu roziliksiz sizga qo'ng'iroq qila olmaymiz",
     share: "Arizam 30 kun davomida Darchadagi rieltorlarga ham ko'rinsin. Ular o'zlari qo'ng'iroq qilishi mumkin.",
     tooMany: "Bir soatda 5 tagacha ariza yuborish mumkin. Keyinroq qayta urinib ko'ring.",
-    sent: 'Ariza qabul qilindi', sentTo: (phone: string) => `Siz bilan ${phone} raqami orqali bog'lanamiz. Raqam xato bo'lsa, yangi ariza yuboring.`,
+    sent: 'Ariza qabul qilindi', sentTo: (phone: string) => `Bog'lanish uchun raqam: ${phone}. Raqam xato bo'lsa, yangi ariza yuboring.`,
     shared: "Rieltorlar ham 30 kun ichida qo'ng'iroq qilishi mumkin. Keyin ariza ularga ko'rinmay qoladi.", again: 'Yangi ariza',
   },
   ru: {
@@ -16,15 +16,15 @@ export const lead = /*#__PURE__*/ dict({
     consent: 'Разрешаю использовать моё имя и номер, чтобы связаться со мной по этой заявке.', consentMore: 'Как хранятся данные', consentError: 'Без этого согласия мы не сможем вам позвонить',
     share: 'Показать мою заявку риелторам Darcha на 30 дней. Они смогут позвонить мне сами.',
     tooMany: 'За час можно отправить не больше 5 заявок. Попробуйте позже.',
-    sent: 'Заявка принята', sentTo: (phone: string) => `Мы свяжемся с вами по номеру ${phone}. Если в нём ошибка, отправьте новую заявку.`,
+    sent: 'Заявка принята', sentTo: (phone: string) => `Номер для связи: ${phone}. Если в нём ошибка, отправьте новую заявку.`,
     shared: 'В течение 30 дней могут позвонить и риелторы. Потом заявка перестанет быть им видна.', again: 'Новая заявка',
   },
   en: {
     name: 'Your name', phone: 'Your phone number', optional: 'optional',
-    consent: 'I agree that my name and number may be used to contact me about this request.', consentMore: 'How we keep your data', consentError: 'Without this we cannot call you back',
+    consent: 'I agree that my name and number may be used to contact me about this request.', consentMore: 'How we keep your data', consentError: 'Without this consent we cannot contact you',
     share: 'Also show my request to agents on Darcha for 30 days. They may call me themselves.',
     tooMany: 'You can send up to 5 requests an hour. Please try again later.',
-    sent: 'We have your request', sentTo: (phone: string) => `We will contact you on ${phone}. If the number is wrong, send a new request.`,
+    sent: 'We have your request', sentTo: (phone: string) => `Number for contact: ${phone}. If it is wrong, send a new request.`,
     shared: 'Agents may also call you during the next 30 days. After that they can no longer see the request.', again: 'New request',
   },
 });
@@ -42,7 +42,7 @@ export const mortgage = /*#__PURE__*/ dict({
     terms: (years: string, rate: string) => `Muddat: ${years}. Foiz: ${rate}%.`,
     comment: "Qo'shimcha", commentHint: 'Masalan: daromad turi, qaysi bank bilan ishlagansiz, qachon gaplashish qulay',
     submit: 'Arizani yuborish',
-    next: ["Darcha xodimi arizani o'qib, sizga qo'ng'iroq qiladi.", "Uy narxi, boshlang'ich to'lov va muddatni birga aniqlashtirasiz.", "Qaysi bankka murojaat qilishni o'zingiz tanlaysiz. Arizangiz roziligingizsiz hech qaysi bankka berilmaydi."],
+    next: ["Darcha xodimi arizani o'qib, siz bilan bog'lanishga harakat qiladi.", "Uy narxi, boshlang'ich to'lov va muddatni birga aniqlashtirasiz.", "Qaysi bankka murojaat qilishni o'zingiz tanlaysiz. Arizangiz roziligingizsiz hech qaysi bankka berilmaydi."],
   },
   ru: {
     title: 'Ипотечный калькулятор', description: 'Введите цену жилья, первый взнос, срок и ставку: увидите платёж в месяц и разбивку по годам.',
@@ -56,51 +56,51 @@ export const mortgage = /*#__PURE__*/ dict({
     terms: (years: string, rate: string) => `Срок: ${years}. Ставка: ${rate}%.`,
     comment: 'Дополнительно', commentHint: 'Например: вид дохода, с каким банком уже работали, когда удобно говорить',
     submit: 'Отправить заявку',
-    next: ['Сотрудник Darcha прочитает заявку и позвонит вам.', 'Вместе уточните цену, первый взнос и срок.', 'В какой банк обращаться, выбираете вы. Без вашего согласия заявку не передадут ни в один банк.'],
+    next: ['Сотрудник Darcha прочитает заявку и постарается с вами связаться.', 'Вместе уточните цену, первый взнос и срок.', 'В какой банк обращаться, выбираете вы. Без вашего согласия заявку не передадут ни в один банк.'],
   },
   en: {
-    title: 'Mortgage calculator', description: 'Enter the home price, deposit, term and rate to see the monthly payment and a year-by-year breakdown.',
+    title: 'Mortgage calculator', description: 'Enter the home price, down payment, term and rate to see the monthly payment and a year-by-year breakdown.',
     lead: 'Change the numbers and the result updates at once. Take the rate from the terms your bank gave you.',
     downIs: (sum: string) => `That is ${sum}`, rateHint: 'Darcha does not list bank rates because they change quickly. Enter the one your bank quoted.',
-    total: 'Total paid to the bank', principal: 'The loan itself',
+    total: 'Total paid to the bank', principal: 'Principal',
     breakdown: 'Year by year', caption: 'Amounts in millions of UZS. The payment is the same every month, but interest takes a bigger share at the start.', year: 'Year', interestCol: 'Interest', principalCol: 'Loan', left: 'Remaining',
     note: 'This is an estimate. Insurance, valuation and bank fees are not included.',
     formTitle: 'Leave a request', formLead: 'The calculation above is attached to your request. Darcha is not a bank: the bank decides whether to lend and at what rate.',
-    attached: (cost: string, down: number, years: string, rate: string) => `Home price ${cost}, deposit ${down}%, term ${years}, rate ${rate}%`,
+    attached: (cost: string, down: number, years: string, rate: string) => `Home price ${cost}, down payment ${down}%, term ${years}, rate ${rate}%`,
     terms: (years: string, rate: string) => `Term: ${years}. Rate: ${rate}%.`,
     comment: 'Anything else', commentHint: 'For example: your type of income, a bank you already use, a good time to call',
     submit: 'Send request',
-    next: ['Someone at Darcha reads your request and calls you.', 'You go over the price, deposit and term together.', 'You choose which bank to apply to. Your request is not passed to any bank without your consent.'],
+    next: ['Someone at Darcha reads your request and will try to get in touch.', 'Together you go over the price, the down payment and the term.', 'You choose which bank to apply to. Your request is not passed to any bank without your consent.'],
   },
 });
 
 export const consultation = /*#__PURE__*/ dict({
   uz: {
-    title: 'Bepul maslahat', description: "Uy olish, sotish yoki ijara bo'yicha savolingizni yozing. Darcha xodimi qo'ng'iroq qilib yordam beradi.",
-    lead: "Nima qilmoqchi ekaningizni yozing, biz qo'ng'iroq qilamiz. Maslahat uchun pul olinmaydi.",
-    canTitle: 'Nimada yordam beramiz', can: ['Byudjetingizga mos tuman va uy turini tanlash', "E'lonni qanday yozish va narxni nima bilan solishtirish", "Uyni ko'rganda va zakladdan oldin nimani so'rash"],
+    title: 'Bepul maslahat', description: "Uy olish, sotish yoki ijara bo'yicha savolingizni yozing. Darcha xodimi o'qib chiqib, siz bilan bog'lanishga harakat qiladi.",
+    lead: "Nima qilmoqchi ekaningizni yozing, biz siz bilan bog'lanishga harakat qilamiz. Maslahat uchun pul olinmaydi.",
+    canTitle: 'Nimada yordam beramiz', can: ['Byudjetingizga mos tuman va uy turini tanlash', "E'lonni qanday yozish va narxni nima bilan solishtirish", "Uyni ko'rganda va zakalat berishdan oldin nimani so'rash"],
     cantTitle: 'Nimani qilmaymiz', cant: "Hujjat haqiqiyligini tasdiqlamaymiz va bitimda qatnashmaymiz. Buning uchun notarius va kadastr organiga murojaat qiling.",
     intent: 'Nima qilmoqchisiz?', type: 'Uy turi', unsure: 'Hali aniq emas', region: 'Viloyat yoki shahar', district: 'Tuman', anyDistrict: 'Istalgan tuman', budget: 'Byudjet yoki narx', currency: 'Valyuta', usd: 'AQSh dollari',
     comment: 'Savolingiz', commentHint: "Masalan: necha kishi yashaydi, qaysi joyga yaqin bo'lsin, qachon ko'chmoqchisiz", submit: 'Maslahat olish',
-    next: ["Darcha xodimi arizani o'qib, sizga qo'ng'iroq qiladi.", 'Suhbatda shartlaringizni aniqlashtirib, keyingi qadamni kelishasiz.', "Qo'ng'iroqni kutib o'tirmang: e'lonlarni hozirdanoq ko'rishingiz mumkin."],
+    next: ["Darcha xodimi arizani o'qib, siz bilan bog'lanishga harakat qiladi.", 'Suhbatda shartlaringizni aniqlashtirib, keyingi qadamni kelishasiz.', "Qo'ng'iroqni kutib o'tirmang: e'lonlarni hozirdanoq ko'rishingiz mumkin."],
   },
   ru: {
-    title: 'Бесплатная консультация', description: 'Напишите, что хотите: купить, продать, снять или сдать. Сотрудник Darcha позвонит и поможет разобраться.',
-    lead: 'Напишите, что собираетесь сделать, и мы позвоним. Денег за консультацию не берём.',
+    title: 'Бесплатная консультация', description: 'Напишите, что хотите: купить, продать, снять или сдать. Сотрудник Darcha прочитает вопрос и постарается с вами связаться.',
+    lead: 'Напишите, что собираетесь сделать, и мы постараемся с вами связаться. Денег за консультацию не берём.',
     canTitle: 'С чем поможем', can: ['Выбрать район и тип жилья под ваш бюджет', 'Понять, как составить объявление и с чем сравнить цену', 'Решить, что спросить на просмотре и до задатка'],
     cantTitle: 'Чего не делаем', cant: 'Не подтверждаем подлинность документов и не участвуем в сделке. Для этого обратитесь к нотариусу и в кадастровый орган.',
     intent: 'Что хотите сделать?', type: 'Тип жилья', unsure: 'Пока не знаю', region: 'Область или город', district: 'Район', anyDistrict: 'Любой район', budget: 'Бюджет или цена', currency: 'Валюта', usd: 'доллары США',
     comment: 'Ваш вопрос', commentHint: 'Например: сколько человек будет жить, рядом с чем, когда планируете переезд', submit: 'Получить консультацию',
-    next: ['Сотрудник Darcha прочитает заявку и позвонит вам.', 'В разговоре уточните условия и договоритесь о следующем шаге.', 'Ждать звонка не обязательно: объявления можно смотреть уже сейчас.'],
+    next: ['Сотрудник Darcha прочитает заявку и постарается с вами связаться.', 'В разговоре уточните условия и договоритесь о следующем шаге.', 'Ждать звонка не обязательно: объявления можно смотреть уже сейчас.'],
   },
   en: {
-    title: 'Free advice', description: 'Tell us whether you want to buy, sell, rent or let. Someone at Darcha will call and help you work it out.',
-    lead: 'Tell us what you plan to do and we will call you. There is no charge for advice.',
+    title: 'Free advice', description: 'Tell us whether you want to buy, sell, rent or let. Someone at Darcha will read it and try to get in touch.',
+    lead: 'Tell us what you plan to do and we will try to get in touch. There is no charge for advice.',
     canTitle: 'What we can help with', can: ['Choosing an area and type of home that fits your budget', 'Writing a listing and knowing what to compare your price with', 'Deciding what to ask at a viewing and before paying a deposit'],
     cantTitle: 'What we do not do', cant: 'We do not confirm that documents are genuine and we take no part in the deal. For that, see a notary and the cadastre office.',
     intent: 'What do you want to do?', type: 'Type of home', unsure: 'Not sure yet', region: 'Region or city', district: 'District', anyDistrict: 'Any district', budget: 'Budget or price', currency: 'Currency', usd: 'US dollars',
     comment: 'Your question', commentHint: 'For example: how many people will live there, what it should be close to, when you plan to move', submit: 'Get advice',
-    next: ['Someone at Darcha reads your request and calls you.', 'On the call you go over what you need and agree on the next step.', 'No need to wait for the call: you can browse listings right now.'],
+    next: ['Someone at Darcha reads your request and will try to get in touch.', 'On the call you go over what you need and agree on the next step.', 'No need to wait for the call: you can browse listings right now.'],
   },
 });
 
@@ -136,7 +136,7 @@ export const agents = /*#__PURE__*/ dict({
     listings: "Faol e'lonlari", noListings: "Hozir faol e'loni yo'q", noListingsHint: "Boshqa sotuvchilarning e'lonlarini ko'rib turing.",
     reviews: 'Sharhlar', noReviewsHint: "Bu sotuvchi bilan gaplashgan bo'lsangiz, birinchi bo'lib yozing.",
     form: {
-      title: 'Sharh qoldirish', mine: 'Sizning sharhingiz', rating: 'Baho', stars: (n: number) => `5 dan ${n}`, body: 'Qanday gaplashdingiz?', hint: "Masalan: vaqtida javob berdimi, e'lon haqiqatga mos keldimi", pick: 'Bahoni tanlang', save: 'Sharhni yuborish', update: "Sharhni o'zgartirish", saved: 'Sharhingiz chiqdi',
+      title: 'Sharh qoldirish', mine: 'Sizning sharhingiz', rating: 'Baho', stars: (n: number) => `5 balldan ${n}`, body: 'Qanday gaplashdingiz?', hint: "Masalan: vaqtida javob berdimi, e'lon haqiqatga mos keldimi", pick: 'Bahoni tanlang', save: 'Sharhni yuborish', update: "Sharhni o'zgartirish", saved: 'Sharhingiz chiqdi',
       removeAsk: "Sharhingiz o'chirilsinmi?", removeHint: 'Baho va matn sahifadan olib tashlanadi.', removed: "Sharh o'chirildi",
       login: 'Sharh yozish uchun avval kiring.', noContact: "Sharhni shu sotuvchiga yozgan yoki raqamini ochgan odamgina qoldira oladi. E'lonlaridan birini ochib bog'laning, keyin bu yerga qayting.", toListings: "E'lonlarini ko'rish",
     },
@@ -176,7 +176,7 @@ export const agents = /*#__PURE__*/ dict({
 export const supporters = /*#__PURE__*/ dict({
   uz: {
     title: "Darcha chirog'ini yoqib turganlar", description: "Darchaga ixtiyoriy yordam bergan odamlar va ularga qo'shilish yo'li.",
-    lead: "E'lonlarni odam tekshiradi, suratlar serverda turadi, kirish kodi SMS orqali boradi. Bularning hammasi pul turadi. Xohlasangiz, shu xarajatga qo'shiling.",
+    lead: "E'lonlarni odam tekshiradi, suratlar serverda turadi, kirish kodi SMS orqali boradi. Bularning hammasi xarajat talab qiladi. Xohlasangiz, shu xarajatga hissa qo'shing.",
     fair: "Bu sovg'a: evaziga e'loningiz yuqoriga chiqmaydi, tekshiruv ham yumshamaydi. Darchadan avvalgidek foydalanaverasiz.",
     formTitle: "Qo'shilish", amount: 'Summa', other: 'Boshqa', otherLabel: "Summa, so'mda", range: "1 000 so'mdan 50 000 000 so'mgacha yozing", anonymous: "Ismim ko'rinmasin", balance: (s: string) => `Balansingizda ${s} bor.`,
     give: (s: string) => `Balansdan ${s} berish`, thanks: 'Rahmat! Yana bitta deraza yondi', poor: "Balansda buncha mablag' yo'q. Avval to'ldiring, keyin shu yerga qayting.", topUp: "Balansni to'ldirish", login: 'Balansdan berish uchun avval kiring.',
@@ -214,7 +214,7 @@ export const partners = /*#__PURE__*/ dict({
     rulesTitle: 'Qoidamiz', rules: ["Reklama e'londan ajralib turadi va reklama ekani yozib qo'yiladi.", "Yo'q uy, soxta chegirma va bajarilmaydigan va'da chiqmaydi.", 'Foydalanuvchining raqami uning roziligisiz berilmaydi.', 'Narx va muddat joylashuvga bog\'liq, yozma kelishiladi.'],
     soloTitle: "Bitta uyni ko'proq odamga ko'rsatmoqchimisiz?", solo: "Bu ariza kerak emas: [e'lon bering](/post) va kabinetda VIP yoki TOP xizmatini yoqing.",
     formTitle: 'Taklifingizni yozing', comment: 'Kompaniya va taklif', commentHint: 'Kompaniya nomi, nimani reklama qilmoqchisiz, qachon va qaysi hududda', submit: 'Taklifni yuborish',
-    next: ["Darcha xodimi taklifni o'qib, sizga qo'ng'iroq qiladi.", 'Joylashuv, muddat va narxni kelishasiz.', 'Kelishuv yozma rasmiylashtiriladi, reklama shundan keyin chiqadi.'],
+    next: ["Darcha xodimi taklifni o'qib chiqadi va kelishish mumkin bo'lsa, siz bilan bog'lanadi.", 'Joylashuv, muddat va narxni kelishasiz.', 'Kelishuv yozma rasmiylashtiriladi, reklama shundan keyin chiqadi.'],
   },
   ru: {
     title: 'Реклама и партнёрство', description: 'Что можно рекламировать на Darcha и как предложить сотрудничество.',
@@ -229,7 +229,7 @@ export const partners = /*#__PURE__*/ dict({
     rulesTitle: 'Наши правила', rules: ['Реклама отличается от объявлений и подписана как реклама.', 'Несуществующее жильё, ложные скидки и пустые обещания не выходят.', 'Номер пользователя без его согласия не передаём.', 'Цена и срок зависят от размещения и согласуются письменно.'],
     soloTitle: 'Хотите показать одну квартиру большему числу людей?', solo: 'Эта заявка не нужна: [разместите объявление](/post) и включите VIP или TOP в кабинете.',
     formTitle: 'Напишите предложение', comment: 'Компания и предложение', commentHint: 'Название компании, что хотите рекламировать, когда и в каком регионе', submit: 'Отправить предложение',
-    next: ['Сотрудник Darcha прочитает предложение и позвонит вам.', 'Согласуете размещение, срок и цену.', 'Договорённость оформим письменно, после этого реклама выйдет.'],
+    next: ['Сотрудник Darcha прочитает предложение и, если сотрудничество возможно, свяжется с вами.', 'Согласуете размещение, срок и цену.', 'Договорённость оформим письменно, после этого реклама выйдет.'],
   },
   en: {
     title: 'Advertising and partnership', description: 'What you can advertise on Darcha and how to propose working together.',
@@ -244,7 +244,7 @@ export const partners = /*#__PURE__*/ dict({
     rulesTitle: 'Our rules', rules: ['Advertising looks different from listings and is labelled as advertising.', 'Homes that do not exist, fake discounts and empty promises are not published.', 'We do not hand over a user\'s number without their consent.', 'Price and dates depend on the placement and are agreed in writing.'],
     soloTitle: 'Want more people to see one home?', solo: 'You do not need this form: [list the home](/post) and switch on VIP or TOP in your account.',
     formTitle: 'Write your proposal', comment: 'Company and proposal', commentHint: 'Company name, what you want to advertise, when and in which region', submit: 'Send proposal',
-    next: ['Someone at Darcha reads your proposal and calls you.', 'You agree on placement, dates and price.', 'The agreement is put in writing, and then the advertising goes live.'],
+    next: ['Someone at Darcha reads your proposal and gets in touch if it is a fit.', 'You agree on placement, dates and price.', 'The agreement is put in writing, and then the advertising goes live.'],
   },
 });
 
@@ -281,13 +281,13 @@ export const help = /*#__PURE__*/ dict({
     title: 'Yordam', description: "E'lon berish, qidiruv, to'lov va xavfsizlik bo'yicha savollarga javoblar.",
     lead: "Savolingizni yozing yoki ro'yxatdan toping.", search: 'Savollar ichidan qidirish', none: 'Bunday savol topilmadi', noneHint: 'Boshqacha yozib ko\'ring yoki savolingizni bizga yuboring.', toForm: 'Savol yuborish', found: (n: number) => `${n} ta javob topildi`,
     formTitle: 'Javob topilmadimi?', formLead: "Nima bo'lganini yozing. E'lon haqida bo'lsa, uning havolasini, to'lov haqida bo'lsa, vaqti va summasini qo'shing.", comment: 'Savolingiz', submit: 'Savolni yuborish',
-    next: ["Darcha xodimi savolingizni o'qib, sizga qo'ng'iroq qiladi.", "Tekshirish uchun SMS kod yoki parol so'ralmaydi. Kimdir so'rasa, aytmang."],
+    next: ["Darcha xodimi savolingizni o'qib, siz bilan bog'lanishga harakat qiladi.", "Tekshirish uchun SMS kod yoki parol so'ralmaydi. Kimdir so'rasa, aytmang."],
     groups: [
       { title: "E'lon berish", items: [
         { q: "E'lon berish pullikmi?", a: "Yo'q. Bir vaqtda beshtagacha e'lon bepul: faol turgani ham, tekshiruvda turgani ham hisobga kiradi. Ko'proq kerak bo'lsa, eskisini arxivlang yoki kabinetda tarif oling." },
         { q: "E'lonim nega darrov chiqmadi?", a: "Har bir e'lonni avval moderator ko'radi. Shu paytda kabinetda uning holati \"Tekshiruvda\" bo'ladi. Natija haqida bildirishnoma keladi." },
         { q: "E'lonim rad etildi. Endi nima qilaman?", a: "Sababi kabinetda, shu e'lonning yonida yozilgan. Aytilgan joyini tuzatib saqlang: e'lon yana tekshiruvga ketadi." },
-        { q: "E'lon necha kun turadi?", a: "Tasdiqlangan kundan 30 kun. Tugashiga uch kun qolganda eslatamiz. Uy hali bo'sh bo'lsa, kabinetda muddatini uzaytiring: yana 30 kun qo'shiladi, qayta tekshiruv bo'lmaydi. O'zingiz arxivga olgan e'lon esa qaytarilganda yana tekshiriladi." },
+        { q: "E'lon necha kun turadi?", a: "Tasdiqlangan kundan 30 kun. Tugashiga uch kun qolganda eslatamiz. Uy hali bo'sh bo'lsa, kabinetda muddatini uzaytiring: yana 30 kun qo'shiladi (lekin bugundan boshlab 60 kundan oshmaydi), qayta tekshiruv bo'lmaydi. O'zingiz arxivga olgan e'lon esa qaytarilganda yana tekshiriladi." },
         { q: "Narxni o'zgartirsam, e'lon yo'qolib qoladimi?", a: "Yo'q. Faqat narx o'zgarsa, e'lon joyida turaveradi. Matn, surat yoki manzil o'zgarsa, qayta tekshiruvdan o'tadi va shu vaqtda ko'rinmaydi." },
         { q: 'Qanday suratlar yuklash mumkin?', a: "1 tadan 20 tagacha, har biri 12 MB dan oshmasin. JPEG, PNG, WebP va AVIF bo'ladi. iPhone suratni o'zi JPEG qilib yuboradi. Surat ichidagi joylashuv ma'lumoti yuklash paytida o'chiriladi." },
       ] },
@@ -295,17 +295,18 @@ export const help = /*#__PURE__*/ dict({
         { q: 'Sotuvchining raqamini qanday ko\'raman?', a: "Hisobingizga kiring va e'lon sahifasida raqamni ochish tugmasini bosing. Qo'ng'iroq qilishni istamasangiz, o'sha yerdan xabar yozing: suhbat kabinetda saqlanadi." },
         { q: "Yangi e'lon chiqqanda xabar olsam bo'ladimi?", a: "Ha. [Qidiruvda](/search) shartlarni tanlab, qidiruvni saqlang va xabar berishni yoqing. Mos e'lon chiqsa, Darcha bildirishnomalarida ko'rasiz." },
         { q: "E'lon shubhali ko'rinsa, nima qilay?", a: "E'lon sahifasidagi shikoyat tugmasini bosing va sababini tanlang: uy yo'q, sotilgan, narxi yoki surati boshqa. Moderator tekshiradi. Buning uchun ro'yxatdan o'tish shart emas." },
-        { q: 'Zaklad berishdan oldin nimani tekshiray?', a: "Uyni o'z ko'zingiz bilan ko'ring, egasining hujjatini va uy hujjatlarini so'rang, kelishuvni notariusda rasmiylashtiring. Darcha bitimda qatnashmaydi va pulni ushlab turmaydi. Batafsil: [hujjatlar haqidagi maqolalar](/news?category=documents)." },
+        { q: 'Zakalat berishdan oldin nimani tekshiray?', a: "Uyni o'z ko'zingiz bilan ko'ring, egasining hujjatini va uy hujjatlarini so'rang, kelishuvni notariusda rasmiylashtiring. Darcha bitimda qatnashmaydi va pulni ushlab turmaydi. Batafsil: [hujjatlar haqidagi maqolalar](/news?category=documents)." },
       ] },
       { title: "To'lov va xizmatlar", items: [
         { q: 'VIP, TOP va yangilash nimasi bilan farq qiladi?', a: "- **VIP**: e'longa belgi qo'yiladi va u bosh sahifada alohida ko'rsatiladi.\n- **TOP**: mos qidiruvda boshqa e'lonlardan oldin turadi.\n- **Yangilash**: e'lon \"yangilari\" ro'yxatida bir marta yuqoriga chiqadi.\n\nNarxi va necha kun ishlashi to'lovdan oldin yoziladi. Xizmatlar faqat faol e'lon uchun." },
+        { q: 'Ipoteka kalkulyatori qanday hisoblaydi?', a: "Uy narxi, boshlang'ich to'lov, muddat va yillik foizni o'zingiz kiritasiz, kalkulyator oylik to'lovni taxminan hisoblaydi. E'lon sahifasidagi \"Ipotekaga olinsa\" bloki ham shu usulda ishlaydi. Bu bank taklifi emas: aniq foiz, boshlang'ich to'lov va qo'shimcha xarajatlarni bank aytadi." },
         { q: "Qanday to'layman?", a: "Kabinetda balansni Payme yoki Click orqali to'ldirasiz, xizmat puli shu balansdan yechiladi. Karta raqamini Darcha ko'rmaydi: u to'lov tizimining o'z sahifasida yoziladi." },
         { q: 'Pul yechildi, balansga tushmadi', a: "Bir necha daqiqa kutib, sahifani yangilang. Baribir tushmasa, pastdagi shakl orqali yozing: to'lov vaqti, summasi va qaysi tizim orqali to'laganingiz kerak bo'ladi." },
       ] },
       { title: 'Hisob va xavfsizlik', items: [
         { q: 'Parolsiz qanday kiriladi?', a: "Telefon raqamingizni yozasiz, SMS orqali kod keladi. Birinchi marta kirganda hisob o'zi ochiladi. Kodni hech kimga aytmang, Darcha xodimi ham uni so'ramaydi." },
-        { q: 'Ikki bosqichli himoya nima?', a: "Yoqsangiz, SMS koddan keyin parol ham so'raladi. Yoqqan paytda bir martalik tiklash kodi beriladi: uni telefondan boshqa joyda saqlang. Parol esdan chiqsa, shu kod bilan kirasiz, shunda himoya o'chadi va uni qaytadan yoqasiz." },
-        { q: "Telefonim yo'qoldi yoki boshqa odam kirgan", a: "Boshqa qurilmadan kirib, kabinetdagi faol kirishlar ro'yxatidan begonasini yoki hammasini tugating. Keyin ikki bosqichli himoyani yoqing." },
+        { q: 'Ikki bosqichli kirish nima?', a: "Yoqsangiz, SMS koddan keyin parol ham so'raladi. Yoqqan paytda bir martalik tiklash kodi beriladi: uni telefondan boshqa joyda saqlang. Parol esdan chiqsa, shu kod bilan kirasiz, shunda himoya o'chadi va uni qaytadan yoqasiz." },
+        { q: "Telefonim yo'qoldi yoki boshqa odam kirgan", a: "Boshqa qurilmadan kirib, kabinetdagi «Kirilgan qurilmalar» ro'yxatidan begonasini yoki hammasini chiqaring. Keyin ikki bosqichli kirishni yoqing." },
         { q: '"Tasdiqlangan" belgisi nimani bildiradi?', a: "Odam yoki agentlik hujjatini yuborgan va xodimimiz uni ko'rib chiqqan. Bu uyning hujjatlari tekshirilganini bildirmaydi. Belgini kabinetda so'rash mumkin, hujjat suratini faqat xodimlar ko'radi." },
       ] },
       { title: 'Rieltorlar uchun', items: [
@@ -319,13 +320,13 @@ export const help = /*#__PURE__*/ dict({
     title: 'Помощь', description: 'Ответы о размещении объявлений, поиске, оплате и безопасности аккаунта.',
     lead: 'Напишите вопрос или найдите его в списке.', search: 'Поиск по вопросам', none: 'Такого вопроса не нашлось', noneHint: 'Попробуйте сказать иначе или отправьте вопрос нам.', toForm: 'Задать вопрос', found: (n: number) => `Найдено ответов: ${n}`,
     formTitle: 'Не нашли ответ?', formLead: 'Опишите, что случилось. Если речь об объявлении, добавьте ссылку; если об оплате, укажите время и сумму.', comment: 'Ваш вопрос', submit: 'Отправить вопрос',
-    next: ['Сотрудник Darcha прочитает вопрос и позвонит вам.', 'Код из SMS и пароль для проверки не нужны. Если кто-то их просит, не называйте.'],
+    next: ['Сотрудник Darcha прочитает вопрос и постарается с вами связаться.', 'Код из SMS и пароль для проверки не нужны. Если кто-то их просит, не называйте.'],
     groups: [
       { title: 'Размещение объявлений', items: [
         { q: 'Размещение платное?', a: 'Нет. Одновременно можно держать до пяти объявлений бесплатно: считаются и опубликованные, и те, что на проверке. Нужно больше: уберите старое в архив или возьмите тариф в кабинете.' },
         { q: 'Почему объявление не появилось сразу?', a: 'Каждое объявление сначала смотрит модератор. В это время в кабинете у него статус «На проверке». О результате придёт уведомление.' },
         { q: 'Объявление отклонили. Что делать?', a: 'Причина указана в кабинете рядом с объявлением. Исправьте то, о чём написано, и сохраните: объявление снова уйдёт на проверку.' },
-        { q: 'Сколько дней висит объявление?', a: '30 дней со дня одобрения. За три дня до конца напомним. Если жильё ещё свободно, продлите срок в кабинете: добавится ещё 30 дней, без новой проверки. Объявление, которое вы сами убрали в архив, при возвращении проверят заново.' },
+        { q: 'Сколько дней висит объявление?', a: '30 дней со дня одобрения. За три дня до конца напомним. Если жильё ещё свободно, продлите срок в кабинете: добавится ещё 30 дней (но не больше 60 дней от сегодняшнего), без новой проверки. Объявление, которое вы сами убрали в архив, при возвращении проверят заново.' },
         { q: 'Если изменить цену, объявление пропадёт?', a: 'Нет. Когда меняется только цена, объявление остаётся на месте. Если изменить текст, фото или адрес, оно снова пройдёт проверку и на это время скроется.' },
         { q: 'Какие фото можно загрузить?', a: 'От 1 до 20 штук, каждое не больше 12 МБ. Подходят JPEG, PNG, WebP и AVIF. iPhone сам отправит фото в JPEG. Данные о месте съёмки удаляются из фото при загрузке.' },
       ] },
@@ -336,14 +337,15 @@ export const help = /*#__PURE__*/ dict({
         { q: 'Что проверить до задатка?', a: 'Посмотрите жильё своими глазами, попросите документы владельца и на само жильё, оформляйте договорённость у нотариуса. Darcha не участвует в сделке и не держит деньги. Подробнее: [статьи о документах](/news?category=documents).' },
       ] },
       { title: 'Оплата и услуги', items: [
-        { q: 'Чем отличаются VIP, TOP и поднятие?', a: '- **VIP**: объявление получает метку и отдельное место на главной.\n- **TOP**: в подходящем поиске стоит раньше остальных.\n- **Поднятие**: объявление один раз возвращается наверх в списке новых.\n\nЦена и число дней указаны до оплаты. Услуги работают только для опубликованных объявлений.' },
+        { q: 'Чем отличаются VIP, TOP и обновление?', a: '- **VIP**: объявление получает метку и отдельное место на главной.\n- **TOP**: в подходящем поиске стоит раньше остальных.\n- **Обновление**: объявление один раз возвращается наверх в списке новых.\n\nЦена и число дней указаны до оплаты. Услуги работают только для опубликованных объявлений.' },
+        { q: 'Как считает ипотечный калькулятор?', a: 'Вы вводите цену жилья, первый взнос, срок и годовую ставку, а калькулятор примерно считает ежемесячный платёж. Блок «Если брать в ипотеку» на странице объявления считает так же. Это не предложение банка: точную ставку, первый взнос и дополнительные расходы называет банк.' },
         { q: 'Как платить?', a: 'Пополните баланс в кабинете через Payme или Click, стоимость услуг спишется с него. Номер карты Darcha не видит: вы вводите его на странице платёжной системы.' },
         { q: 'Деньги списались, а баланс не пополнился', a: 'Подождите несколько минут и обновите страницу. Если не помогло, напишите через форму ниже: понадобятся время, сумма и система, через которую вы платили.' },
       ] },
       { title: 'Аккаунт и безопасность', items: [
         { q: 'Как войти без пароля?', a: 'Введите номер телефона, придёт SMS с кодом. При первом входе аккаунт создастся сам. Никому не говорите код, сотрудники Darcha его тоже не спрашивают.' },
-        { q: 'Что такое двухэтапная защита?', a: 'Если её включить, после кода из SMS понадобится ещё и пароль. При включении вы получите одноразовый код восстановления: храните его не в телефоне. Забыли пароль, войдите с этим кодом: защита отключится, и её можно будет включить заново.' },
-        { q: 'Потерял телефон, или в аккаунт вошёл кто-то другой', a: 'Войдите с другого устройства и завершите чужой вход или сразу все в списке активных входов в кабинете. Потом включите двухэтапную защиту.' },
+        { q: 'Что такое двухэтапный вход?', a: 'Если его включить, после кода из SMS понадобится ещё и пароль. При включении вы получите одноразовый код восстановления: храните его не в телефоне. Забыли пароль, войдите с этим кодом: защита отключится, и её можно будет включить заново.' },
+        { q: 'Потерял телефон, или в аккаунт вошёл кто-то другой', a: 'Войдите с другого устройства и в кабинете, в списке «Где выполнен вход», завершите чужой сеанс или сразу все. Потом включите двухэтапный вход.' },
         { q: 'Что значит отметка «Проверен»?', a: 'Человек или агентство прислали документ, и наш сотрудник его посмотрел. Это не значит, что проверены документы на жильё. Запросить отметку можно в кабинете, фото документа видят только сотрудники.' },
       ] },
       { title: 'Для риелторов', items: [
@@ -357,13 +359,13 @@ export const help = /*#__PURE__*/ dict({
     title: 'Help', description: 'Answers about listing a home, searching, payments and keeping your account safe.',
     lead: 'Type your question or find it in the list.', search: 'Search the questions', none: 'No question like that', noneHint: 'Try other words, or send us the question.', toForm: 'Ask a question', found: (n: number) => (n === 1 ? '1 answer found' : `${n} answers found`),
     formTitle: 'No answer here?', formLead: 'Tell us what happened. If it is about a listing, add its link. If it is about a payment, add the time and the amount.', comment: 'Your question', submit: 'Send question',
-    next: ['Someone at Darcha reads your question and calls you.', 'We will never ask for your SMS code or password. If someone does, do not share them.'],
+    next: ['Someone at Darcha reads your question and will try to get in touch.', 'We will never ask for your SMS code or password. If someone does, do not share them.'],
     groups: [
       { title: 'Listing a home', items: [
         { q: 'Does it cost money to list?', a: 'No. You can have up to five listings at a time for free, counting both live ones and those in review. If you need more, archive an old one or take a plan in your account.' },
         { q: 'Why did my listing not appear at once?', a: 'A moderator looks at every listing first. Until then your account shows it as "In review". You get a notification with the result.' },
         { q: 'My listing was rejected. What now?', a: 'The reason is shown next to the listing in your account. Fix what it mentions and save: the listing goes back for review.' },
-        { q: 'How long does a listing stay up?', a: '30 days from the day it is approved. We remind you three days before the end. If the home is still available, extend it in your account: you get another 30 days with no new review. A listing you archived yourself is reviewed again when you bring it back.' },
+        { q: 'How long does a listing stay up?', a: '30 days from the day it is approved. We remind you three days before the end. If the home is still available, extend it in your account: you get another 30 days (but never more than 60 days from today), with no new review. A listing you archived yourself is reviewed again when you bring it back.' },
         { q: 'If I change the price, does the listing disappear?', a: 'No. When only the price changes, the listing stays where it is. If you change the text, photos or address, it is reviewed again and hidden meanwhile.' },
         { q: 'What photos can I upload?', a: 'From 1 to 20, each up to 12 MB. JPEG, PNG, WebP and AVIF all work. An iPhone sends photos as JPEG by itself. Location data stored inside a photo is removed on upload.' },
       ] },
@@ -374,19 +376,20 @@ export const help = /*#__PURE__*/ dict({
         { q: 'What should I check before paying a deposit?', a: 'See the home in person, ask for the owner\'s documents and the papers for the home, and put the agreement through a notary. Darcha takes no part in the deal and does not hold your money. More in our [articles about documents](/news?category=documents).' },
       ] },
       { title: 'Payments and services', items: [
-        { q: 'What is the difference between VIP, TOP and bump?', a: '- **VIP**: the listing gets a badge and its own place on the home page.\n- **TOP**: it comes before others in searches it matches.\n- **Bump**: it returns once to the top of the newest listings.\n\nThe price and number of days are shown before you pay. These services work only for live listings.' },
+        { q: 'What is the difference between VIP, TOP and Refresh?', a: '- **VIP**: the listing gets a badge and its own place on the home page.\n- **TOP**: it comes before others in searches it matches.\n- **Refresh**: it returns once to the top of the newest listings.\n\nThe price and number of days are shown before you pay. These services work only for live listings.' },
+        { q: 'How does the mortgage calculator work?', a: 'You enter the price, down payment, term and yearly interest rate, and the calculator estimates the monthly payment. The "With a mortgage" block on a listing page works the same way. It is not an offer from a bank: the bank sets the exact rate, down payment and extra costs.' },
         { q: 'How do I pay?', a: 'Top up your balance in your account with Payme or Click, and services are charged to that balance. Darcha never sees your card number: you enter it on the payment provider\'s own page.' },
         { q: 'I was charged but my balance did not change', a: 'Wait a few minutes and refresh the page. If that does not help, write to us with the form below and include the time, the amount and which provider you used.' },
       ] },
       { title: 'Account and security', items: [
         { q: 'How do I log in without a password?', a: 'Enter your phone number and you get a code by SMS. An account is created the first time you log in. Do not share the code with anyone. Darcha staff never ask for it.' },
-        { q: 'What is two-step protection?', a: 'When it is on, you enter a password after the SMS code. When you switch it on you get a one-time recovery code: keep it somewhere other than your phone. If you forget the password, log in with that code. Protection then switches off and you can set it up again.' },
-        { q: 'I lost my phone, or someone else logged in', a: 'Log in from another device and end the unknown session, or all of them, in the list of active sessions in your account. Then switch on two-step protection.' },
+        { q: 'What is two-step login?', a: 'When it is on, you enter a password after the SMS code. When you switch it on you get a one-time recovery code: keep it somewhere other than your phone. If you forget the password, log in with that code. Protection then switches off and you can set it up again.' },
+        { q: 'I lost my phone, or someone else logged in', a: 'Log in from another device and end the unknown session, or all of them, under “Where you are logged in” in your account. Then switch on two-step login.' },
         { q: 'What does the "Verified" badge mean?', a: 'The person or agency sent us a document and someone on our staff checked it. It does not mean the papers for a home were checked. You can ask for the badge in your account. Only staff can see the photo of your document.' },
       ] },
       { title: 'For agents', items: [
         { q: 'How do I join the list of agents?', a: 'Change your account type to agent in your profile. Your name then appears on the [agents page](/agents). A photo and a few words about yourself make you easier to find.' },
-        { q: 'What does a plan give me?', a: 'More listings at a time, a few free VIP promotions each period and full phone numbers in customer requests. Requests come only from people who agreed to be shown.' },
+        { q: 'What does a plan give me?', a: 'More listings at a time, a few free VIPs each period and full phone numbers in customer requests. Only people who agreed to share their number appear in requests.' },
         { q: 'Can I have a review removed?', a: 'Only someone who contacted you through Darcha can write a review, and they can delete it themselves. If a review is abusive or false, write to us with the form below and we will look into it. A low rating alone is not a reason to remove it.' },
       ] },
     ],
@@ -417,13 +420,13 @@ Darcha uy-joy e'lonlarini joylaydi va odamlarni bir-biri bilan bog'laydi. Biz uy
 - Bitta uy uchun bitta e'lon bering. Uy sotilgan yoki band bo'lsa, e'lonni yoping.
 - E'londa haqorat, kamsitish yoki boshqa saytning reklamasi bo'lmasin.
 
-Har bir e'lon chiqishidan oldin tekshiriladi. Qoidaga to'g'ri kelmasa, sababini yozib qaytaramiz. Bir vaqtda 5 tagacha e'lon bepul, e'lon 30 kun turadi.
+Har bir e'lon chiqishidan oldin tekshiriladi. Qoidaga to'g'ri kelmasa, sababini yozib qaytaramiz. Bir vaqtda 5 tagacha e'lon bepul, har bir e'lon 30 kun turadi.
 
 ## Pullik xizmatlar
 
 - Balans Payme yoki Click orqali to'ldiriladi. VIP, TOP, yangilash va tariflar shu balansdan to'lanadi.
 - Narx va muddat tugmani bosishdan oldin ko'rsatiladi. Xizmat to'lovdan keyin darrov boshlanadi.
-- Xizmat bizning xatomiz tufayli ishlamasa, puli balansga qaytariladi.
+- Xizmat bizning xatomiz tufayli ishlamasa, yordam sahifasi orqali yozing: ko'rib chiqamiz va xato tasdiqlansa, puli balansga qaytariladi.
 - Ko'proq odam ko'rishiga harakat qilamiz, lekin uy sotilishiga kafolat bermaymiz.
 - Darchani qo'llab-quvvatlash uchun berilgan pul sovg'a hisoblanadi va evaziga imtiyoz bermaydi.
 
@@ -495,9 +498,9 @@ Darcha размещает объявления о жилье и связывае
 
 ## Платные услуги
 
-- Баланс пополняется через Payme или Click. С него оплачиваются VIP, TOP, поднятие и тарифы.
+- Баланс пополняется через Payme или Click. С него оплачиваются VIP, TOP, обновление и тарифы.
 - Цена и срок видны до нажатия кнопки. Услуга начинается сразу после оплаты.
-- Если услуга не сработала по нашей вине, деньги вернутся на баланс.
+- Если услуга не сработала по нашей вине, напишите через страницу помощи: мы разберёмся и, если ошибка подтвердится, вернём деньги на баланс.
 - Мы стараемся, чтобы объявление увидело больше людей, но не гарантируем продажу.
 - Деньги, отданные в поддержку Darcha, считаются подарком и не дают преимуществ.
 
@@ -569,9 +572,9 @@ Every listing is checked before it is published. If it does not fit the rules we
 
 ## Paid services
 
-- You top up your balance with Payme or Click. VIP, TOP, bump and plans are paid from it.
+- You top up your balance with Payme or Click. VIP, TOP, Refresh and plans are paid from it.
 - The price and duration are shown before you press the button. The service starts as soon as you pay.
-- If a service fails because of our mistake, the money returns to your balance.
+- If a service fails because of our mistake, write to us from the help page. We will look into it, and if the mistake is confirmed, the money goes back to your balance.
 - We try to get your listing seen by more people, but we do not guarantee a sale.
 - Money given to support Darcha is a gift and brings no advantage in return.
 

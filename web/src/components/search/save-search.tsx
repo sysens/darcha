@@ -25,6 +25,7 @@ export function SaveSearch({ q }: { q: ListingQuery }) {
 
   async function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     const form = new FormData(e.currentTarget);
     setBusy(true); setErrors({});
     try {

@@ -49,6 +49,6 @@ export async function setup(): Promise<Ctx> {
       const { rows: [u] } = await db.query('update users set role = $2, name = coalesce(name, $3) where phone = $1 returning id', [phone, role, `Test ${phone.slice(-4)}`]);
       return client(cookie, u!.id);
     },
-    async close() { await app.close(); await db.close(); },
+    async close() { app.server.closeAllConnections(); await app.close(); await db.close(); },
   };
 }

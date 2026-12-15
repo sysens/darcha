@@ -1,7 +1,8 @@
 'use client';
 import { CircleAlert, CircleCheck } from 'lucide-react';
-import { createContext, type ReactNode, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { common } from '@/i18n/common';
+import { serverErrors } from '@/i18n/errors';
 import { ApiFail } from '@/lib/api';
 import { useLocale } from '../link';
 
@@ -23,14 +24,27 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     const t = common[locale].error;
     return {
       ok: (text: string) => add(text, false),
-      // shortcut: server xabarlari o'zbekcha; boshqa tillarda umumiy matn chiqadi. To'liq tarjima kerak bo'lsa, xato kodlarini lug'atga qo'shing.
-      fail: (e: unknown) => { if (!(e instanceof ApiFail)) console.error(e); add(e instanceof ApiFail ? (e.code === 'network' ? t.network : locale === 'uz' && e.message ? e.message : t.generic) : t.generic, true); },
+      // Server matni o'zbekcha; rus va ingliz tilida xato kodi bo'yicha lug'atdan olinadi, lug'atda bo'lmasa umumiy matn.
+      fail: (e: unknown) => {
+        if (!(e instanceof ApiFail)) { console.error(e); return add(t.generic, true); }
+        add(e.code === 'network' ? t.network : (locale === 'uz' ? e.message : serverErrors[locale][e.code]) || t.generic, true);
+      },
     };
   }, [add, locale]);
+  // Xabarlar `popover` qatlamida: ochiq <dialog> ham yuqori qatlamda, oddiy z-index uning ustiga chiqolmaydi.
+  // Har yangi xabarda qayta ochiladi, shunda keyin ochilgan oynadan ham yuqorida turadi.
+  const layer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = layer.current;
+    if (!el?.showPopover) return;
+    if (el.matches(':popover-open')) el.hidePopover();
+    if (list.length) el.showPopover();
+  }, [list]);
   return (
     <Ctx value={value}>
       {children}
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-20 z-50 grid justify-items-center gap-2 md:bottom-6">
+      <div ref={layer} popover="manual" role="status" aria-live="polite"
+        className="pointer-events-none fixed inset-x-4 top-auto bottom-20 m-0 grid h-auto w-auto justify-items-center gap-2 overflow-visible border-0 bg-transparent p-0 md:bottom-6">
         {list.map((x) => (
           <p key={x.id} className={`flex items-center gap-2.5 rounded-control px-4 py-3 shadow-float ${x.bad ? 'bg-err-soft text-err' : 'bg-ink text-bg'}`}>
             {x.bad ? <CircleAlert size={20} strokeWidth={1.75} aria-hidden /> : <CircleCheck size={20} strokeWidth={1.75} aria-hidden />}{x.text}

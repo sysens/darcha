@@ -85,7 +85,7 @@ export const contentRoutes: Route = (app, db) => {
     const b = parse(z.object({ kind: z.enum(['person', 'agency']), files: z.array(privateKey).min(1, 'required').max(6, 'too_many') }), req.body);
     const { count } = await db.query(
       `insert into verifications(user_id, kind, files) values ($1,$2,$3) on conflict (user_id) where status = 'pending' do nothing returning id`, [me.id, b.kind, b.files]);
-    if (!count) throw conflict('verification_pending', "Arizangiz allaqachon ko'rib chiqilmoqda");
+    if (!count) throw conflict('verification_pending', "Hujjatlaringiz allaqachon ko'rib chiqilmoqda");
     return { ok: true };
   });
 

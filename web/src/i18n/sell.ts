@@ -11,18 +11,18 @@ const days = (n: number) => `${n} ${nOf(n, 'день', 'дня', 'дней')}`;
 
 export const sell = dict({
   uz: {
-    post: { title: "E'lon berish", lead: "Hudud, narx, sarlavha va bitta surat shart. Qolganini ham to'ldirsangiz, odamlar sizga aniqroq savol bilan qo'ng'iroq qiladi." },
+    post: { title: "E'lon berish", lead: "Hudud, narx, sarlavha va bitta surat shart. Qolganini ham to'ldirsangiz, qiziqqanlarning savoli kamroq va aniqroq bo'ladi." },
     edit: {
       title: "E'lonni tahrirlash", reason: 'Rad etish sababi',
       lead: {
         draft: "Qoralamani faqat siz ko'rasiz. Tayyor bo'lgach, tekshiruvga yuboring.", pending: "E'lon hozir tekshiruvda. O'zgarishlar ham shu tekshiruvga kiradi.",
         active: "Faqat narxni o'zgartirsangiz, e'lon joyida qoladi. Boshqa narsani o'zgartirsangiz, u qayta tekshiriladi va shu vaqtda qidiruvda ko'rinmaydi.",
-        rejected: "Sababni tuzatib saqlang, e'lon yana tekshiruvga ketadi.", archived: "E'lon arxivda. Saqlaganingizdan keyin uni e'lonlarim sahifasidan qayta joylang.",
+        rejected: "Sababni tuzatib saqlang, e'lon yana tekshiruvga ketadi.", archived: "E'lon arxivda. Saqlaganingizdan keyin uni «E'lonlarim» sahifasidan qayta joylang.",
       },
     },
     restored: 'Oldin yozganlaringizni tikladik.', clear: 'Hammasini tozalash', clearText: "Formaga yozganlaringiz va qo'shgan suratlaringiz o'chadi.",
     section: { deal: 'Nima qilmoqchisiz?', place: 'Qayerda joylashgan?', facts: "Ma'lumotlari", price: "Qancha so'raysiz?", photos: 'Suratlar', text: 'Sarlavha va tavsif', contact: "Bog'lanish" },
-    deal: { sale: 'Sotaman', rent: 'Ijaraga beraman', daily: 'Kunlik beraman' },
+    deal: { sale: 'Sotaman', rent: 'Ijaraga beraman', daily: 'Kunlik ijaraga beraman' },
     f: {
       deal: 'Bitim turi', type: 'Mulk turi', region: 'Hudud', district: 'Tuman yoki shahar', choose: 'Tanlang', address: "Ko'cha yoki mo'ljal", addressHint: "Uy raqami shart emas, taniqli mo'ljal yetadi",
       area: 'Maydoni', sotix: (n: string) => `${n} sotix`, rooms: 'Xonalar soni', floor: 'Qavati', floors: 'Binodagi qavatlar', storeys: 'Uydagi qavatlar', condition: "Ta'miri", noCondition: "Ko'rsatilmagan", amenities: 'Nimalari bor',
@@ -45,7 +45,7 @@ export const sell = dict({
       summary: "Ba'zi joylar to'ldirilmagan yoki noto'g'ri. Har birining yonida izoh bor.",
     },
     side: {
-      preview: "Qidiruvda shunday ko'rinadi", noTitle: 'Sarlavha hali yozilmagan', noPrice: 'Narx hali yozilmagan', need: 'Shart', nice: "Qo'ng'iroqni ko'paytiradi", done: 'tayyor', todo: "to'ldirilmagan",
+      preview: "Qidiruvda shunday ko'rinadi", noTitle: 'Sarlavha hali yozilmagan', noPrice: 'Narx hali yozilmagan', need: 'Shart', nice: 'Tavsiya etiladi', done: 'tayyor', todo: "to'ldirilmagan",
       place: 'Hudud', price: 'Narx', photo: 'Bitta surat', title: 'Sarlavha', pin: 'Xaritadagi joyi', area: 'Maydoni', photos5: "5 ta yoki ko'proq surat", text: 'Batafsil tavsif',
       send: 'Tekshiruvga yuborish', draft: 'Qoralama saqlash', save: "O'zgarishlarni saqlash", note: "Tekshiruvdan o'tgach, e'lon 30 kun ko'rinib turadi.", keep: "Yozganlaringiz shu brauzerda o'zi saqlanib boradi.", same: "Hali hech narsa o'zgarmadi.",
     },
@@ -53,7 +53,7 @@ export const sell = dict({
     limit: { title: "E'lonlar soni chegaraga yetdi", text: "Bir vaqtda joylash mumkin bo'lgan hamma o'rin band. Keraksiz e'lonni arxivlang yoki ko'proq o'rin beradigan tarifga o'ting. Yangi e'lonni hozircha qoralama qilib saqlash ham mumkin.", plans: "Tariflarni ko'rish", mine: "E'lonlarimni ochish" },
     mine: {
       title: "E'lonlarim", tabs: "E'lonlar holati", views: (n: number, text: string) => `${text} marta ko'rilgan`, until: (d: string) => `${gacha(d)} ko'rinadi`, ended: (d: string) => `Muddati tugagan: ${d}`, vip: (d: string) => `VIP ${gacha(d)}`, top: (d: string) => `TOP ${gacha(d)}`,
-      reason: 'Rad etish sababi', empty: "Hali e'loningiz yo'q", emptyHint: "Birinchi e'lon uch daqiqada tayyor bo'ladi. Bir vaqtda beshtagacha e'lon bepul.", none: "Bu bo'limda e'lon yo'q", noneHint: "Boshqa holatdagi e'lonlaringiz joyida turibdi.", showAll: "Hamma e'lonlarim",
+      reason: 'Rad etish sababi', empty: "Hali e'loningiz yo'q", emptyHint: "Birinchi e'lon taxminan uch daqiqada tayyor bo'ladi. Bir vaqtda beshtagacha e'lon bepul.", none: "Bu bo'limda e'lon yo'q", noneHint: "Boshqa holatdagi e'lonlaringiz joyida turibdi.", showAll: "Hamma e'lonlarim",
       promote: "Ko'tarish", publish: 'Tekshiruvga yuborish', again: 'Qayta joylash', renew: 'Muddatni uzaytirish', archive: 'Arxivlash',
       deleteTitle: "E'lonni o'chirasizmi?", deleteText: (title: string) => `"${title}" suratlari bilan birga butunlay o'chadi, uni qaytarib bo'lmaydi.`, deleteHint: "Uyni vaqtincha yashirmoqchi bo'lsangiz, arxivlash yetarli.",
     },
@@ -65,18 +65,18 @@ export const sell = dict({
         top: (d: number) => `${d} kun davomida mos qidiruvlarda oddiy e'lonlardan yuqorida turadi, odam qaysi tartibni tanlashidan qat'i nazar. Suratda TOP belgisi chiqadi.`,
         bump: (_: number) => "E'lon hozirgina qo'shilgandek bo'ladi va yangilari orasida birinchi chiqadi. Bu bir martalik: boshqalar e'lon bergan sari u yana pastga tushadi.",
       },
-      days: (d: number) => `${d} kunga`, once: 'bir marta', buy: 'Sotib olish', credit: "Tarifdagi bepul VIP'ni ishlatish", active: (d: string) => `Hozir yoqilgan, ${gacha(d)}. Yana olsangiz, muddat ustiga qo'shiladi.`, short: (s: string) => `Yana ${s} kerak`,
+      days: (d: number) => `${d} kunga`, once: 'bir marta', buy: 'Sotib olish', credit: "Tarifdagi bepul VIP'ni ishlatish", active: (d: string) => `${gacha(d)} yoqilgan. Yana olsangiz, muddat ustiga qo'shiladi.`, short: (s: string) => `Yana ${s} kerak`,
       pays: (p: string, rest: string) => `Balansdan ${p} yechiladi, ${rest} qoladi.`, usesCredit: "Tarifingizdagi bepul VIP'lardan bittasi ishlatiladi, balans o'zgarmaydi.",
       done: "Tayyor, e'lon ko'tarildi", noCredit: "Tarifdagi bepul VIP'lar tugagan. Balansdan olishingiz mumkin.", off: "Bu e'lon hozir qidiruvda emas", offHint: "Faqat e'londa turgan uyni ko'tarish mumkin. Avval uni joylang va tekshiruvdan o'tishini kuting.",
     },
     people: {
-      title: 'Qiziqqanlar', lead: "E'loningizdagi raqamni ochgan, uni saqlagan yoki sizga yozgan odamlar. Yozganlarga javob bera olasiz, qolganlari o'zi qo'ng'iroq qiladi yoki yozadi.",
+      title: 'Qiziqqanlar', lead: "E'loningizdagi raqamni ochgan, uni saqlagan yoki sizga yozgan odamlar. Yozganlarga javob bera olasiz, qolganlari xohlasa o'zi qo'ng'iroq qiladi yoki yozadi.",
       kind: { phone: 'raqamingizni ochdi', favorite: "e'lonni saqlab qo'ydi", message: 'sizga yozdi' }, reply: 'Suhbatni ochish',
       empty: "Hozircha hech kim ko'rinmadi", emptyHint: "Kimdir raqamingizni ochsa, e'lonni saqlasa yoki yozsa, shu yerda chiqadi. Ko'proq surat va aniq narx bunga yordam beradi.", toMine: "E'lonlarimni ochish",
     },
   },
   ru: {
-    post: { title: 'Новое объявление', lead: 'Обязательны регион, цена, заголовок и хотя бы одно фото. Если заполнить остальное, вам будут звонить с более точными вопросами.' },
+    post: { title: 'Новое объявление', lead: 'Обязательны регион, цена, заголовок и хотя бы одно фото. Если заполнить остальное, вопросов будет меньше и они будут точнее.' },
     edit: {
       title: 'Изменить объявление', reason: 'Причина отказа',
       lead: {
@@ -110,12 +110,12 @@ export const sell = dict({
       summary: 'Некоторые поля пустые или заполнены неверно. Рядом с каждым есть пояснение.',
     },
     side: {
-      preview: 'Так это выглядит в поиске', noTitle: 'Заголовка пока нет', noPrice: 'Цена пока не указана', need: 'Обязательно', nice: 'Приносит больше звонков', done: 'готово', todo: 'не заполнено',
+      preview: 'Так это выглядит в поиске', noTitle: 'Заголовка пока нет', noPrice: 'Цена пока не указана', need: 'Обязательно', nice: 'Желательно', done: 'готово', todo: 'не заполнено',
       place: 'Регион', price: 'Цена', photo: 'Одно фото', title: 'Заголовок', pin: 'Место на карте', area: 'Площадь', photos5: '5 фото и больше', text: 'Подробное описание',
       send: 'Отправить на проверку', draft: 'Сохранить черновик', save: 'Сохранить изменения', note: 'После проверки объявление будет видно 30 дней.', keep: 'Всё, что вы пишете, само сохраняется в этом браузере.', same: 'Вы пока ничего не изменили.',
     },
     toast: { sent: 'Объявление отправлено на проверку', drafted: 'Черновик сохранён', saved: 'Изменения сохранены', archive: 'Объявление в архиве', renew: 'Срок продлён', delete: 'Объявление удалено' },
-    limit: { title: 'Достигнут предел объявлений', text: 'Все места для одновременного размещения заняты. Отправьте ненужное объявление в архив или перейдите на тариф, где мест больше. Новое объявление можно пока сохранить как черновик.', plans: 'Посмотреть тарифы', mine: 'Мои объявления' },
+    limit: { title: 'Достигнут лимит объявлений', text: 'Все места для одновременного размещения заняты. Отправьте ненужное объявление в архив или перейдите на тариф, где мест больше. Новое объявление можно пока сохранить как черновик.', plans: 'Посмотреть тарифы', mine: 'Мои объявления' },
     mine: {
       title: 'Мои объявления', tabs: 'Состояние объявлений', views: (n: number, text: string) => `${text} ${nOf(n, 'просмотр', 'просмотра', 'просмотров')}`, until: (d: string) => `Видно до ${d}`, ended: (d: string) => `Срок истёк ${d}`, vip: (d: string) => `VIP до ${d}`, top: (d: string) => `TOP до ${d}`,
       reason: 'Причина отказа', empty: 'У вас пока нет объявлений', emptyHint: 'Первое объявление занимает около трёх минут. До пяти объявлений одновременно можно разместить бесплатно.', none: 'Здесь объявлений нет', noneHint: 'Объявления в других состояниях на месте.', showAll: 'Все мои объявления',
@@ -132,16 +132,16 @@ export const sell = dict({
       },
       days: (d: number) => `на ${days(d)}`, once: 'один раз', buy: 'Купить', credit: 'Взять бесплатный VIP из тарифа', active: (d: string) => `Сейчас действует до ${d}. При новой покупке срок прибавится.`, short: (s: string) => `Не хватает ${s}`,
       pays: (p: string, rest: string) => `С баланса спишется ${p}, останется ${rest}.`, usesCredit: 'Будет использован один бесплатный VIP из вашего тарифа, баланс не изменится.',
-      done: 'Готово, объявление продвигается', noCredit: 'Бесплатные VIP в тарифе закончились. Можно оплатить с баланса.', off: 'Этого объявления сейчас нет в поиске', offHint: 'Продвигать можно только опубликованное объявление. Сначала разместите его и дождитесь проверки.',
+      done: 'Готово, продвижение включено', noCredit: 'Бесплатные VIP в тарифе закончились. Можно оплатить с баланса.', off: 'Этого объявления сейчас нет в поиске', offHint: 'Продвигать можно только опубликованное объявление. Сначала разместите его и дождитесь проверки.',
     },
     people: {
-      title: 'Кто интересовался', lead: 'Люди, которые открыли ваш номер, сохранили объявление или написали вам. Написавшим можно ответить, остальные позвонят или напишут сами.',
+      title: 'Кто интересовался', lead: 'Люди, которые открыли ваш номер, сохранили объявление или написали вам. Написавшим можно ответить, остальные, если захотят, позвонят или напишут сами.',
       kind: { phone: 'просмотр номера', favorite: 'объявление в избранном', message: 'есть сообщение' }, reply: 'Открыть переписку',
       empty: 'Пока никого нет', emptyHint: 'Когда кто-то откроет ваш номер, сохранит объявление или напишет, он появится здесь. Помогают точная цена и больше фотографий.', toMine: 'Мои объявления',
     },
   },
   en: {
-    post: { title: 'List a home', lead: 'Region, price, title and one photo are required. Fill in the rest and people will call with better questions.' },
+    post: { title: 'List a home', lead: 'Region, price, title and one photo are required. Fill in the rest and people will have fewer, more precise questions.' },
     edit: {
       title: 'Edit listing', reason: 'Why it was rejected',
       lead: {
@@ -155,7 +155,7 @@ export const sell = dict({
     deal: { sale: 'Sell', rent: 'Rent out', daily: 'Rent by the day' },
     f: {
       deal: 'Deal', type: 'Property type', region: 'Region', district: 'District or city', choose: 'Choose', address: 'Street or landmark', addressHint: 'No house number needed, a known landmark is enough',
-      area: 'Area', sotix: (n: string) => `${n} sotix`, rooms: 'Rooms', floor: 'Floor', floors: 'Building floors', storeys: 'House floors', condition: 'Renovation', noCondition: 'Not stated', amenities: 'What it has',
+      area: 'Area', sotix: (n: string) => `${n} sotix`, rooms: 'Rooms', floor: 'Floor', floors: 'Floors in the building', storeys: 'Floors in the house', condition: 'Renovation', noCondition: 'Not stated', amenities: 'What it has',
       price: { sale: 'Price', rent: 'Price per month', daily: 'Price per day' }, currency: 'Currency', mortgage: 'Can be bought with a mortgage', byOwner: 'I own this home, I am not an agent',
       title: 'Title', suggestion: 'Suggested', use: 'Use this', description: 'Description', descriptionHint: 'Documents, access road, school, neighbours, why you are selling: people ask about these first.',
       phone: 'Number to call', phoneHint: 'Leave it empty to show the number from your account',
@@ -171,18 +171,18 @@ export const sell = dict({
     },
     err: {
       regionId: 'Choose a region', districtId: 'This district is not in the chosen region', price: 'Enter a price', title: 'Write at least 5 characters', photos: 'Add at least one photo', area: 'Check the area',
-      rooms: 'Enter a number from 1 to 50', floor: 'The floor cannot be higher than the building', floors: 'Enter a number from 1 to 100',
+      rooms: 'Enter a number from 1 to 50', floor: 'The floor cannot be higher than the number of floors in the building', floors: 'Enter a number from 1 to 100',
       summary: 'Some fields are empty or not valid. Each one has a note next to it.',
     },
     side: {
-      preview: 'How it looks in search', noTitle: 'No title yet', noPrice: 'No price yet', need: 'Required', nice: 'Brings more calls', done: 'done', todo: 'not filled in',
+      preview: 'How it looks in search', noTitle: 'No title yet', noPrice: 'No price yet', need: 'Required', nice: 'Recommended', done: 'done', todo: 'not filled in',
       place: 'Region', price: 'Price', photo: 'One photo', title: 'Title', pin: 'Place on the map', area: 'Area', photos5: '5 photos or more', text: 'Detailed description',
       send: 'Send for review', draft: 'Save draft', save: 'Save changes', note: 'After review the listing stays up for 30 days.', keep: 'What you write is kept in this browser as you go.', same: 'You have not changed anything yet.',
     },
     toast: { sent: 'Listing sent for review', drafted: 'Draft saved', saved: 'Changes saved', archive: 'Listing archived', renew: 'Listing extended', delete: 'Listing deleted' },
     limit: { title: 'You have reached your listing limit', text: 'All the listings you can have at once are in use. Archive one you no longer need or move to a plan with more room. You can save the new one as a draft for now.', plans: 'See plans', mine: 'My listings' },
     mine: {
-      title: 'My listings', tabs: 'Listing status', views: (n: number, text: string) => `${text} ${n === 1 ? 'view' : 'views'}`, until: (d: string) => `Up until ${d}`, ended: (d: string) => `Expired on ${d}`, vip: (d: string) => `VIP until ${d}`, top: (d: string) => `TOP until ${d}`,
+      title: 'My listings', tabs: 'Listing status', views: (n: number, text: string) => `${text} ${n === 1 ? 'view' : 'views'}`, until: (d: string) => `Live until ${d}`, ended: (d: string) => `Expired on ${d}`, vip: (d: string) => `VIP until ${d}`, top: (d: string) => `TOP until ${d}`,
       reason: 'Why it was rejected', empty: 'You have no listings yet', emptyHint: 'The first one takes about three minutes. Up to five listings at a time are free.', none: 'No listings here', noneHint: 'Your listings in other states are still in place.', showAll: 'All my listings',
       promote: 'Promote', publish: 'Send for review', again: 'Publish again', renew: 'Extend', archive: 'Archive',
       deleteTitle: 'Delete this listing?', deleteText: (title: string) => `“${title}” and its photos will be gone for good. This cannot be undone.`, deleteHint: 'To hide the home for a while, archiving is enough.',
@@ -191,16 +191,16 @@ export const sell = dict({
       title: 'Promote listing', back: 'Back to my listings', balance: (s: string) => `Balance: ${s}`, topUp: 'Top up balance',
       name: { vip: 'VIP: a brighter window', top: 'TOP: higher in search', bump: 'Refresh: first again' },
       text: {
-        vip: (d: number) => `For ${d} days the photo carries a VIP mark. The home joins the highlighted row on the home page and glows brighter on the facade. Its place in search does not change.`,
-        top: (d: number) => `For ${d} days it stands above ordinary listings in every matching search, whichever order people choose. The photo carries a TOP mark.`,
+        vip: (d: number) => `For ${d} ${d === 1 ? 'day' : 'days'} the photo carries a VIP mark. The home joins the highlighted row on the home page and glows brighter on the facade. Its place in search does not change.`,
+        top: (d: number) => `For ${d} ${d === 1 ? 'day' : 'days'} it stands above ordinary listings in every matching search, whichever order people choose. The photo carries a TOP mark.`,
         bump: (_: number) => 'The listing counts as just added and comes first among the newest. This happens once: as others post, it moves down again.',
       },
-      days: (d: number) => `for ${d} days`, once: 'one time', buy: 'Buy', credit: 'Use a free VIP from your plan', active: (d: string) => `On now, until ${d}. Buying again adds to that.`, short: (s: string) => `${s} more needed`,
+      days: (d: number) => `for ${d} ${d === 1 ? 'day' : 'days'}`, once: 'one time', buy: 'Buy', credit: 'Use a free VIP from your plan', active: (d: string) => `On until ${d}. Buying again extends it.`, short: (s: string) => `${s} more needed`,
       pays: (p: string, rest: string) => `${p} will be taken from your balance, leaving ${rest}.`, usesCredit: 'This uses one of the free VIPs in your plan. Your balance stays the same.',
-      done: 'Done, the listing is promoted', noCredit: 'You have used all the free VIPs in your plan. You can pay from your balance.', off: 'This listing is not in search right now', offHint: 'Only a live listing can be promoted. Publish it first and wait for the review.',
+      done: 'Done, the promotion is on', noCredit: 'You have used all the free VIPs in your plan. You can pay from your balance.', off: 'This listing is not in search right now', offHint: 'Only a live listing can be promoted. Publish it first and wait for the review.',
     },
     people: {
-      title: 'Interested people', lead: 'People who opened your number, saved the listing or wrote to you. You can reply to those who wrote; the others will call or write themselves.',
+      title: 'Interested people', lead: 'People who opened your number, saved the listing or wrote to you. You can reply to those who wrote; the others may call or write on their own.',
       kind: { phone: 'opened your number', favorite: 'saved the listing', message: 'wrote to you' }, reply: 'Open the chat',
       empty: 'Nobody yet', emptyHint: 'When someone opens your number, saves the listing or writes to you, they appear here. An exact price and more photos help.', toMine: 'My listings',
     },

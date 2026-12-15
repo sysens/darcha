@@ -40,6 +40,7 @@ ListingInput: `{ deal, type, title(5..120), description(0..5000), price, currenc
 - 👤 `GET /conversations/:id/messages` `?before=` → `Message[]` (50 ta, eskidan yangiga); `POST …/messages` `{ body }` → `Message`; `POST …/read`
 - 👤 `GET /notifications` → `Notification[]` (50 ta); `POST /notifications/read`
 - 👤 `GET /events` — SSE: `event: message` → `Message`, `event: notification` → `Notification`; har 25 s da `: ping`
+  - `message` hodisasida `mine: true` va `readAt` bo'lsa, bu yangi xabar emas: suhbatdosh shu xabargacha hammasini o'qidi. Mijoz shu `id` gacha bo'lgan o'z xabarlarini "o'qildi" deb belgilaydi.
 - 🧑‍💼 `GET|POST /me/clients`, `PATCH|DELETE /me/clients/:id` → `AgentClient`
 - 🧑‍💼 `GET /me/leads` `?kind=&region=&page=` → `Page<Lead>` — rozilik berilgan arizalar; faol tarifsiz telefon yashirin (`+998 90 *** ** 12`)
 

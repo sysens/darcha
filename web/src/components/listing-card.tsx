@@ -29,15 +29,16 @@ export function ListingCard({ l, layout = 'grid' }: { l: Card; layout?: 'grid' |
   const locale = useLocale(), t = common[locale], place = usePlace(l.regionId, l.districtId), facts = useFacts(l);
   const row = layout === 'row';
   return (
-    <article className={`group relative ${row ? 'grid grid-cols-[8.5rem_1fr] gap-4 border-b py-4 sm:grid-cols-[15rem_1fr] sm:gap-6' : 'grid content-start gap-3'}`}>
+    <article className={`group relative ${row ? 'grid grid-cols-[7.5rem_1fr] gap-3 border-b py-4 sm:grid-cols-[15rem_1fr] sm:gap-6' : 'grid content-start gap-3'}`}>
       <div className="relative">
         <Panes photos={l.photos} alt="" className="aspect-[4/3]" />
         <div className="absolute left-2 top-2 flex gap-1.5">{l.vip && <Badge tone="lit">VIP</Badge>}{l.top && <Badge>TOP</Badge>}</div>
         {!row && <FavoriteButton id={l.id} initial={l.favorite} className="absolute right-2 top-2 z-10" />}
       </div>
-      <div className={`grid min-w-0 content-start gap-1 ${row ? 'pr-12' : ''}`}>
-        <p className="font-display text-xl font-semibold tracking-tight">{price(l.price, l.currency, locale, l.deal)}</p>
-        <h3 className="truncate font-sans text-base font-medium tracking-normal"><Link href={`/listing/${l.id}`} className="after:absolute after:inset-0 group-hover:text-anor-ink">{l.title}</Link></h3>
+      <div className="grid min-w-0 content-start gap-1">
+        {/* Raqam bo'linmaydi, "so'm" esa tor qatorda keyingi qatorga o'tishi mumkin. */}
+        <p className={`font-display font-semibold tracking-tight ${row ? 'pr-12 text-lg sm:text-xl' : 'text-xl'}`}>{price(l.price, l.currency, locale, l.deal).replace(/\u00a0(?=\D)/, ' ')}</p>
+        <h3 className={`truncate font-sans text-base font-medium tracking-normal ${row ? 'pr-12' : ''}`}><Link href={`/listing/${l.id}`} className="after:absolute after:inset-0 group-hover:text-anor-ink">{l.title}</Link></h3>
         <p className="text-ink-2">{facts}</p>
         <p className="truncate text-sm text-ink-3">{place}</p>
         {row && <p className="mt-1 hidden flex-wrap gap-1.5 sm:flex">{l.mortgage && <Badge tone="ok">{t.mortgageOk}</Badge>}<Badge>{l.byOwner ? t.owner : t.agent}</Badge></p>}

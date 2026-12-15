@@ -14,8 +14,12 @@ const sizes = { sm: 'h-9 px-3 text-sm', md: 'h-11 px-4', lg: 'h-13 px-6 text-lg'
 type Look = { kind?: keyof typeof kinds; size?: keyof typeof sizes; className?: string };
 export const buttonClass = ({ kind = 'primary', size = 'md', className = '' }: Look = {}) => `${base} ${kinds[kind]} ${sizes[size]} ${className}`;
 
-export function Button({ kind, size, className, busy, type = 'button', ...p }: ComponentProps<'button'> & Look & { busy?: boolean }) {
-  return <button type={type} aria-busy={busy || undefined} className={`${buttonClass({ kind, size, className })} ${busy ? 'opacity-60' : ''}`} {...p} />;
+/** `busy` paytida tugma o'chirilmaydi (fokus yo'qolmasin), lekin bosish ham, Enter bilan formani yuborish ham to'xtatiladi. */
+export function Button({ kind, size, className, busy, type = 'button', onClick, ...p }: ComponentProps<'button'> & Look & { busy?: boolean }) {
+  return (
+    <button type={type} aria-busy={busy || undefined} className={`${buttonClass({ kind, size, className })} ${busy ? 'opacity-60' : ''}`}
+      onClick={busy ? (e) => e.preventDefault() : onClick} {...p} />
+  );
 }
 export function ButtonLink({ kind, size, className, ...p }: ComponentProps<typeof Link> & Look) {
   return <Link className={buttonClass({ kind, size, className })} {...p} />;

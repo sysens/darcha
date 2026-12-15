@@ -217,7 +217,7 @@ export const adminRoutes: Route = (root, db) => void root.register(async (app) =
     return db.tx(async (q) => {
       const { rows: [v] } = await q.query('select id, user_id, kind, status from verifications where id = $1 for update', [idParam(req)]);
       if (!v) throw notFound('Ariza');
-      if (v.status !== 'pending') throw conflict('already_decided', "Bu ariza allaqachon ko'rib chiqilgan");
+      if (v.status !== 'pending') throw conflict('already_decided', "Bu hujjat allaqachon ko'rib chiqilgan");
       await q.query('update verifications set status = $2, note = $3 where id = $1', [v.id, b.status, note]);
       if (b.status === 'approved') {
         // Faqat oddiy foydalanuvchi rieltorga aylanadi: admin o'z rolini yo'qotmasin.

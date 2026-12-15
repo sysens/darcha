@@ -12,7 +12,8 @@ export const Badge = ({ tone = 'neutral', children }: { tone?: Tone; children: R
   <span className={`inline-flex items-center gap-1 rounded-badge px-2 py-0.5 text-sm font-medium whitespace-nowrap ${tones[tone]}`}>{children}</span>
 );
 
-export const Skeleton = ({ className = '' }: { className?: string }) => <div aria-hidden className={`animate-pulse rounded-pane bg-line ${className}`} />;
+/** Radius berilmasa — oyna (3px); `rounded-frame` va boshqalar ustidan yozilmaydi. */
+export const Skeleton = ({ className = '' }: { className?: string }) => <div aria-hidden className={`animate-pulse bg-line ${/\brounded-/.test(className) ? '' : 'rounded-pane'} ${className}`} />;
 
 /** Bo'sh holat: nima uchun bo'sh va keyingi qadam. `page` — sahifada boshqa sarlavha yo'q (404, xato), matn h1 bo'ladi. */
 export const Empty = ({ title, hint, page, children }: { title: string; hint?: string; page?: boolean; children?: ReactNode }) => (

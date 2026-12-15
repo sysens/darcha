@@ -8,7 +8,7 @@ const nOf = (n: number, one: string, few: string, many: string) => {
 export const common = dict({
   uz: {
     brand: 'Darcha', tagline: "O'zbekistonda uy-joy topish va e'lon berish",
-    nav: { buy: 'Sotib olish', rent: 'Ijara', daily: 'Kunlik', agents: 'Rieltorlar', news: 'Yangiliklar', mortgage: 'Ipoteka', consultation: 'Bepul maslahat', map: 'Xarita', home: 'Bosh sahifa', search: 'Qidiruv', post: "E'lon berish", messages: 'Xabarlar', account: 'Kabinet', favorites: 'Saqlanganlar', login: 'Kirish', logout: 'Chiqish', admin: 'Boshqaruv', help: 'Yordam', partners: 'Reklama va hamkorlik', supporters: "Qo'llab-quvvatlovchilar", terms: 'Foydalanish shartlari', app: 'Ilova', notifications: 'Bildirishnomalar', menu: 'Menyu', skip: "Asosiy qismga o'tish" },
+    nav: { buy: 'Sotib olish', rent: 'Ijara', daily: 'Kunlik', agents: 'Rieltorlar', news: 'Yangiliklar', mortgage: 'Ipoteka', consultation: 'Bepul maslahat', map: 'Xarita', home: 'Bosh sahifa', search: 'Qidiruv', post: "E'lon berish", messages: 'Xabarlar', account: 'Kabinet', favorites: 'Saqlanganlar', favoritesShort: 'Saqlangan', login: 'Kirish', logout: 'Chiqish', admin: 'Boshqaruv', help: 'Yordam', partners: 'Reklama va hamkorlik', supporters: "Qo'llab-quvvatlovchilar", terms: 'Foydalanish shartlari', app: 'Ilova', notifications: 'Bildirishnomalar', menu: 'Menyu', skip: "Asosiy qismga o'tish" },
     theme: { toDark: "Tungi ko'rinish", toLight: "Yorug' ko'rinish" }, language: 'Til',
     deal: { sale: 'Sotuv', rent: 'Ijara', daily: 'Kunlik ijara' },
     type: { apartment: 'Kvartira', house: 'Hovli', land: 'Yer', commercial: 'Tijorat binosi' },
@@ -28,7 +28,7 @@ export const common = dict({
   },
   ru: {
     brand: 'Darcha', tagline: 'Поиск и размещение недвижимости в Узбекистане',
-    nav: { buy: 'Купить', rent: 'Снять', daily: 'Посуточно', agents: 'Риелторы', news: 'Новости', mortgage: 'Ипотека', consultation: 'Консультация', map: 'Карта', home: 'Главная', search: 'Поиск', post: 'Разместить', messages: 'Сообщения', account: 'Кабинет', favorites: 'Избранное', login: 'Войти', logout: 'Выйти', admin: 'Управление', help: 'Помощь', partners: 'Реклама и партнёрство', supporters: 'Поддержавшие', terms: 'Условия использования', app: 'Приложение', notifications: 'Уведомления', menu: 'Меню', skip: 'К основному содержимому' },
+    nav: { buy: 'Купить', rent: 'Снять', daily: 'Посуточно', agents: 'Риелторы', news: 'Новости', mortgage: 'Ипотека', consultation: 'Консультация', map: 'Карта', home: 'Главная', search: 'Поиск', post: 'Разместить', messages: 'Сообщения', account: 'Кабинет', favorites: 'Избранное', favoritesShort: 'Избранное', login: 'Войти', logout: 'Выйти', admin: 'Управление', help: 'Помощь', partners: 'Реклама и партнёрство', supporters: 'Поддержавшие', terms: 'Условия использования', app: 'Приложение', notifications: 'Уведомления', menu: 'Меню', skip: 'К основному содержимому' },
     theme: { toDark: 'Тёмное оформление', toLight: 'Светлое оформление' }, language: 'Язык',
     deal: { sale: 'Продажа', rent: 'Аренда', daily: 'Посуточная аренда' },
     type: { apartment: 'Квартира', house: 'Дом', land: 'Участок', commercial: 'Коммерческое' },
@@ -48,7 +48,7 @@ export const common = dict({
   },
   en: {
     brand: 'Darcha', tagline: 'Find and list homes in Uzbekistan',
-    nav: { buy: 'Buy', rent: 'Rent', daily: 'Daily', agents: 'Agents', news: 'News', mortgage: 'Mortgage', consultation: 'Free advice', map: 'Map', home: 'Home', search: 'Search', post: 'List a home', messages: 'Messages', account: 'Account', favorites: 'Saved', login: 'Log in', logout: 'Log out', admin: 'Admin', help: 'Help', partners: 'Advertising', supporters: 'Supporters', terms: 'Terms of use', app: 'App', notifications: 'Notifications', menu: 'Menu', skip: 'Skip to content' },
+    nav: { buy: 'Buy', rent: 'Rent', daily: 'Daily', agents: 'Agents', news: 'News', mortgage: 'Mortgage', consultation: 'Free advice', map: 'Map', home: 'Home', search: 'Search', post: 'List a home', messages: 'Messages', account: 'Account', favorites: 'Saved', favoritesShort: 'Saved', login: 'Log in', logout: 'Log out', admin: 'Admin', help: 'Help', partners: 'Advertising', supporters: 'Supporters', terms: 'Terms of use', app: 'App', notifications: 'Notifications', menu: 'Menu', skip: 'Skip to content' },
     theme: { toDark: 'Dark theme', toLight: 'Light theme' }, language: 'Language',
     deal: { sale: 'For sale', rent: 'For rent', daily: 'Daily rent' },
     type: { apartment: 'Apartment', house: 'House', land: 'Land', commercial: 'Commercial' },

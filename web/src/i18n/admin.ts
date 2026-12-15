@@ -2,13 +2,13 @@ import { dict } from './index';
 
 export const admin = dict({
   uz: {
-    nav: { label: "Boshqaruv bo'limlari", overview: 'Boshqaruv', listings: "E'lonlar", reports: 'Shikoyatlar', verifications: 'Hujjatlar tekshiruvi', leads: 'Murojaatlar', users: 'Foydalanuvchilar', articles: 'Maqolalar', waiting: 'kutmoqda' },
+    nav: { label: "Boshqaruv bo'limlari", overview: 'Boshqaruv', listings: "E'lonlar", reports: 'Shikoyatlar', verifications: 'Hujjatlar tekshiruvi', leads: 'Arizalar', users: 'Foydalanuvchilar', articles: 'Maqolalar', waiting: 'kutmoqda' },
     queue: {
-      title: 'Navbatda turganlar', clear: "Navbatda hech narsa yo'q", clearHint: "Hamma e'lon, shikoyat va murojaat ko'rib chiqilgan. Yangisi kelsa, shu yerda chiqadi.", none: "yo'q",
+      title: 'Navbatda turganlar', clear: "Navbatda hech narsa yo'q", clearHint: "Hamma e'lon, shikoyat va ariza ko'rib chiqilgan. Yangisi kelsa, shu yerda chiqadi.", none: "yo'q",
       listings: { title: "Tekshiruvdagi e'lonlar", hint: "Surat, narx va tavsifni ko'ring, keyin tasdiqlang yoki sababini yozib rad eting" },
       reports: { title: 'Ochiq shikoyatlar', hint: "E'lonni tekshiring, kerak bo'lsa arxivga oling" },
-      verifications: { title: 'Hujjat yuborganlar', hint: "Hujjatni ko'rib, tasdiqlangan belgisini bering" },
-      leads: { title: 'Yangi murojaatlar', hint: "Qo'ng'iroq qiling va holatini o'zgartiring" },
+      verifications: { title: 'Hujjat yuborganlar', hint: "Hujjatni ko'rib chiqing va tasdiqlangan belgisini bering" },
+      leads: { title: 'Yangi arizalar', hint: "Qo'ng'iroq qiling va holatini o'zgartiring" },
     },
     totals: { title: 'Hozirgi holat', active: "E'londa turgan uylar", users: 'Foydalanuvchilar', agents: 'Ulardan rieltorlar', revenue: '30 kunlik tushum' },
     chart: { title: 'Oxirgi 30 kun', listings: "Yangi e'lonlar", users: 'Yangi foydalanuvchilar', pick: 'Kunni tanlang', at: (day: string, l: string, u: string) => `${day}: ${l} ta e'lon, ${u} ta foydalanuvchi`, table: "Jadval ko'rinishi", day: 'Kun' },
@@ -48,7 +48,7 @@ export const admin = dict({
       verified: 'Tasdiqlangan belgisi', verifiedOn: "Belgi bor: odamlar profilida va e'lonlarida ko'radi.", verifiedOff: "Belgi yo'q.", verify: 'Belgi berish', unverify: 'Belgini olib tashlash',
       access: 'Kirish', block: 'Bloklash', unblock: 'Blokdan chiqarish', blockTitle: 'Foydalanuvchini bloklaysizmi?', blockText: "U hamma qurilmadan chiqariladi va qayta kira olmaydi. E'londa turgan uylari arxivga o'tadi va blokdan chiqarilganda o'zi qaytmaydi.", blockedText: "Bloklangan: kira olmaydi, e'lonlari arxivda.", activeText: 'Saytga odatdagidek kira oladi.',
     },
-    balance: { title: "Balansni o'zgartirish", way: "Nima qilamiz", plus: "Qo'shish", minus: 'Ayirish', amount: 'Summa', note: 'Izoh', noteHint: "Foydalanuvchi buni hisob tarixida ko'radi.", now: 'Hozir', change: "O'zgarish", after: 'Keyin', negative: 'Balans noldan past tushib ketadi', tooBig: "Bir martada 50 000 000 so'mgacha", add: (s: string) => `${s} qo'shish`, take: (s: string) => `${s} ayirish`, submit: "Balansni o'zgartirish", done: "Balans o'zgardi" },
+    balance: { title: "Balansni o'zgartirish", way: "Nima qilamiz", plus: "Qo'shish", minus: 'Ayirish', amount: 'Summa', note: 'Izoh', noteHint: "Foydalanuvchi buni balans tarixida ko'radi.", now: 'Hozir', change: "O'zgarish", after: 'Keyin', negative: 'Balans noldan past tushib ketadi', tooBig: "Bir martada 50 000 000 so'mgacha", add: (s: string) => `${s} qo'shish`, take: (s: string) => `${s} ayirish`, submit: "Balansni o'zgartirish", done: "Balans o'zgardi" },
     report: {
       status: { open: 'Ochiq', resolved: 'Hal qilingan', dismissed: 'Asossiz', all: 'Hammasi' }, reason: { fake: "Soxta e'lon", sold: 'Sotilgan yoki berilgan', price: "Narxi noto'g'ri", photos: 'Suratlari boshqa uyniki', duplicate: "Takroriy e'lon", other: 'Boshqa sabab' },
       by: 'Yuborgan', resolve: 'Hal qilindi', dismiss: 'Asossiz', reopen: 'Qayta ochish', archive: "E'lonni arxivlash", archiveTitle: "E'lonni arxivga olasizmi?", archiveText: "E'lon qidiruvdan yo'qoladi, shikoyat yopiladi. Egasi uni kabinetidan qayta yuborishi mumkin.", archived: "E'lon arxivga olindi",
@@ -113,7 +113,7 @@ export const admin = dict({
       verified: 'Отметка о проверке', verifiedOn: 'Отметка есть: её видно в профиле и объявлениях.', verifiedOff: 'Отметки нет.', verify: 'Выдать отметку', unverify: 'Снять отметку',
       access: 'Доступ', block: 'Заблокировать', unblock: 'Разблокировать', blockTitle: 'Заблокировать пользователя?', blockText: 'Он выйдет на всех устройствах и не сможет войти снова. Его опубликованные объявления уйдут в архив и после разблокировки сами не вернутся.', blockedText: 'Заблокирован: войти не может, объявления в архиве.', activeText: 'Заходит на сайт как обычно.',
     },
-    balance: { title: 'Изменить баланс', way: 'Что сделать', plus: 'Пополнить', minus: 'Списать', amount: 'Сумма', note: 'Комментарий', noteHint: 'Пользователь увидит его в истории счёта.', now: 'Сейчас', change: 'Изменение', after: 'Станет', negative: 'Баланс уйдёт ниже нуля', tooBig: 'Не больше 50 000 000 сум за раз', add: (s: string) => `Пополнить на ${s}`, take: (s: string) => `Списать ${s}`, submit: 'Изменить баланс', done: 'Баланс изменён' },
+    balance: { title: 'Изменить баланс', way: 'Что сделать', plus: 'Пополнить', minus: 'Списать', amount: 'Сумма', note: 'Комментарий', noteHint: 'Пользователь увидит его в истории баланса.', now: 'Сейчас', change: 'Изменение', after: 'Станет', negative: 'Баланс уйдёт ниже нуля', tooBig: 'Не больше 50 000 000 сум за раз', add: (s: string) => `Пополнить на ${s}`, take: (s: string) => `Списать ${s}`, submit: 'Изменить баланс', done: 'Баланс изменён' },
     report: {
       status: { open: 'Открытые', resolved: 'Решённые', dismissed: 'Необоснованные', all: 'Все' }, reason: { fake: 'Фальшивое объявление', sold: 'Уже продано или сдано', price: 'Неверная цена', photos: 'Фото другого жилья', duplicate: 'Дубль объявления', other: 'Другая причина' },
       by: 'Отправил', resolve: 'Решено', dismiss: 'Необоснованно', reopen: 'Открыть снова', archive: 'Убрать в архив', archiveTitle: 'Убрать объявление в архив?', archiveText: 'Объявление пропадёт из поиска, жалоба закроется. Владелец сможет отправить его заново из кабинета.', archived: 'Объявление в архиве',
@@ -140,7 +140,7 @@ export const admin = dict({
       verifications: { title: 'Documents sent in', hint: 'Look at the document and grant the verified mark' },
       leads: { title: 'New requests', hint: 'Call the person and update the status' },
     },
-    totals: { title: 'On the site now', active: 'Live listings', users: 'Users', agents: 'Of them agents', revenue: 'Income over 30 days' },
+    totals: { title: 'On the site now', active: 'Live listings', users: 'Users', agents: 'Agents among them', revenue: 'Income over 30 days' },
     chart: { title: 'Last 30 days', listings: 'New listings', users: 'New users', pick: 'Choose a day', at: (day: string, l: string, u: string) => `${day}: listings ${l}, users ${u}`, table: 'Show as a table', day: 'Day' },
     list: { total: (n: string) => `Total: ${n}`, find: 'Find', notFound: 'Nothing found', notFoundHint: 'Try another word or clear the search.', empty: 'Nothing here', emptyHint: 'Choose another status or go back to the queue.', toQueue: 'Back to the queue', status: 'Status', kind: 'Type', role: 'Role', changed: 'Change saved', guest: 'Guest' },
     listing: {
@@ -178,12 +178,12 @@ export const admin = dict({
       verified: 'Verified mark', verifiedOn: 'They have the mark: it shows on their profile and listings.', verifiedOff: 'No mark.', verify: 'Grant the mark', unverify: 'Remove the mark',
       access: 'Access', block: 'Block', unblock: 'Unblock', blockTitle: 'Block this user?', blockText: 'They will be signed out on every device and cannot log in again. Their live listings move to the archive and do not come back on their own after unblocking.', blockedText: 'Blocked: cannot log in, listings are archived.', activeText: 'Can use the site as usual.',
     },
-    balance: { title: 'Adjust balance', way: 'What to do', plus: 'Add', minus: 'Take away', amount: 'Amount', note: 'Note', noteHint: 'The user will see it in their account history.', now: 'Now', change: 'Change', after: 'After', negative: 'The balance would go below zero', tooBig: 'No more than 50,000,000 UZS at a time', add: (s: string) => `Add ${s}`, take: (s: string) => `Take away ${s}`, submit: 'Adjust balance', done: 'Balance adjusted' },
+    balance: { title: 'Adjust balance', way: 'What to do', plus: 'Add', minus: 'Take away', amount: 'Amount', note: 'Note', noteHint: 'The user will see it in their balance history.', now: 'Now', change: 'Change', after: 'After', negative: 'The balance would go below zero', tooBig: 'No more than 50,000,000 UZS at a time', add: (s: string) => `Add ${s}`, take: (s: string) => `Take away ${s}`, submit: 'Adjust balance', done: 'Balance adjusted' },
     report: {
       status: { open: 'Open', resolved: 'Resolved', dismissed: 'Dismissed', all: 'All' }, reason: { fake: 'Fake listing', sold: 'Already sold or rented', price: 'Wrong price', photos: 'Photos of another home', duplicate: 'Duplicate listing', other: 'Another reason' },
       by: 'Sent by', resolve: 'Resolved', dismiss: 'Dismiss', reopen: 'Reopen', archive: 'Archive listing', archiveTitle: 'Archive this listing?', archiveText: 'It will disappear from search and the report will be closed. The owner can send it again from their account.', archived: 'Listing archived',
     },
-    lead: { kind: { all: 'All', mortgage: 'Mortgage', consultation: 'Advice', partnership: 'Partnership', support: 'Support' }, status: (name: string) => `${name}: status`, down: (n: number) => `${n}% deposit`, upTo: (s: string) => `about ${s}` },
+    lead: { kind: { all: 'All', mortgage: 'Mortgage', consultation: 'Advice', partnership: 'Partnership', support: 'Support' }, status: (name: string) => `${name}: status`, down: (n: number) => `${n}% down payment`, upTo: (s: string) => `about ${s}` },
     verification: {
       status: { pending: 'Waiting', approved: 'Approved', rejected: 'Rejected', all: 'All' }, kind: { person: 'Personal document', agency: 'Agency document' }, agencyHint: 'Approving this also gives them the agent role.', file: (i: number) => `Document ${i}, open full size`, note: 'Note',
       approve: 'Approve', reject: 'Reject', approved: 'Document approved', rejected: 'Document rejected', rejectTitle: 'Reject the document',
