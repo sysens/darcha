@@ -96,7 +96,7 @@ async function idsOf(list: string, mark: unknown): Promise<number[]> {
   return [...ids];
 }
 
-/** joymee'dagi VIP, TOP va rieltorlarni darcha'ga o'tkazadi. VIP'lar umumiy ro'yxatda chiqmaydi, shuning uchun alohida olinadi. */
+/** joymee'dagi VIP, TOP va rieltorlarni darcha'ga o'tkazadi. Umumiy ro'yxatda VIP ham TOP (2) bo'lib keladi, shuning uchun VIP'lar alohida ro'yxatdan olinadi. */
 export async function refreshJoymee(db: Db) {
   const vip = await idsOf(VIP, 'VIP'), top = await idsOf(TOP, 2); // 3 — shunchaki ko'tarilgan, belgi emas
   const { rows: [have] } = await db.query('select count(*) n from joymee_listings where joymee_id = any($1)', [vip]);
