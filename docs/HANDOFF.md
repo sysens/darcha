@@ -34,7 +34,7 @@ node scripts/qa/shot.mjs http://localhost:3000/ scripts/qa/out/home.png --w 390 
 - GHCR paketlarining ko'rinishi (ochiq/yopiq) bu sessiyadan tekshirilmagan — GitHub'da profil → Packages.
 
 ## Demo rejim
-`DEMO_MODE=1` — production'da ham SMS/Payme/Click kalitlarisiz ishlaydi: kod ekranda, sinov to'lovi, namuna seed, banner va `noindex`. Batafsil: `docs/DEPLOY.md` → "Demo rejim".
+`DEMO_MODE=1` — production'da ham SMS/Payme/Click kalitlarisiz ishlaydi: kod ekranda, sinov to'lovi, namuna seed va `noindex`. Batafsil: `docs/DEPLOY.md` → "Demo rejim".
 
 ## Polish'da nima qilindi (qisqa)
 - **Umumiy:** `Button busy` bosish va Enter bilan qayta yuborishni to'xtatadi; toast `popover` qatlamida (ochiq `<dialog>` ustida);
