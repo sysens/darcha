@@ -16,7 +16,7 @@ export type Route = (app: FastifyInstance, db: Db) => void;
 export async function buildApp(db: Db, opts: { logger?: boolean; rateLimit?: boolean } = {}) {
   const app = Fastify({
     logger: opts.logger ? { redact: ['req.headers.cookie', 'req.headers.authorization'] } : false,
-    trustProxy: env.prod ? (_addr: string, hop: number) => hop < 1 : false, // faqat oldimizdagi bitta proksi (Caddy yoki web)
+    trustProxy: env.prod ? (_addr: string, hop: number) => hop < env.proxyHops : false, // faqat oldimizdagi proksilar (Caddy yoki web)
     bodyLimit: 1_000_000,
   });
 

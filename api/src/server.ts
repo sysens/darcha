@@ -6,7 +6,7 @@ import { startJobs } from './lib/jobs.ts';
 const db = await createDb(env.databaseUrl);
 const app = await buildApp(db, { logger: env.prod });
 const stopJobs = startJobs(db);
-await app.listen({ port: env.port, host: '0.0.0.0' });
+await app.listen({ port: env.port, host: env.host });
 console.log(`API: http://localhost:${env.port}`);
 
 for (const sig of ['SIGINT', 'SIGTERM'] as const) process.once(sig, async () => {

@@ -1,3 +1,10 @@
+{
+	# Caddy oldida yana proksi bo'lsa (Railway), mijoz IP'si X-Forwarded-For dan olinadi
+	servers {
+		trusted_proxies static {$TRUSTED_PROXIES:127.0.0.1/32}
+	}
+}
+
 {$SITE_ADDRESS} {
 	encode zstd gzip
 	request_body {
@@ -22,10 +29,10 @@
 
 	@api path /api/* /uploads/*
 	handle @api {
-		reverse_proxy api:4000
+		reverse_proxy {$API_UPSTREAM:api:4000}
 	}
 	handle {
-		reverse_proxy web:3000 {
+		reverse_proxy {$WEB_UPSTREAM:web:3000} {
 			header_up Content-Security-Policy {vars.csp}
 		}
 	}
