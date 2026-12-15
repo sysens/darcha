@@ -1,124 +1,113 @@
-// joymee.uz ochiq API'sidan haqiqiy e'lonlarni darcha bazasiga oladi (lokal uchun, ixtiyoriy).
-//   node seed/run.ts joymee [count]   — taxminan `count` ta faol e'lon (standart 60)
-// Qayta ishga tushirish xavfsiz: avval oldingi import o'chiriladi (sotuvchilar +99888… bandida), keyin yangisi yoziladi.
+// joymee.uz ochiq API'sidan haqiqiy e'lonlarni darcha bazasiga oladi (lokal va demo rejim uchun, ixtiyoriy).
+//   node seed/run.ts joymee [count]   — `count` ta YANGI e'lon qo'shadi (standart 60)
+// Olinganlari joymee_listings'da turadi va qayta so'ralmaydi. Har e'lon alohida yoziladi: uzilib qolsa, olingani qoladi.
 import { createHash } from 'node:crypto';
 import { mkdir, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 import type { Condition, Deal, PropertyType } from '../../shared/types.ts';
 import type { Db } from '../src/db.ts';
+import { env } from '../src/env.ts';
 import { REGIONS } from './geo.ts';
 
 const API = 'https://api.joymee.uz/api/v1';
 const HEADERS = { 'X-Platform': '3', Accept: 'application/json', 'User-Agent': 'Mozilla/5.0' };
 
-// joymee hudud nomi → darcha region id. BAA/Istanbul hududlari tashlab ketiladi.
-const REGION_BY_NAME = new Map(REGIONS.map((r) => [r.name.uz, r.id]));
-const DEAL: Record<number, Deal> = { 3: 'sale', 2: 'rent', 1: 'daily' };
-const TYPE: Record<number, PropertyType> = { 1: 'apartment', 2: 'land', 3: 'house', 4: 'commercial' };
-const REPAIR: Record<number, Condition> = { 1: 'euro', 2: 'cosmetic' };
-// id → doim haqiqiy +998XXXXXXXXX telefon (regex va yagonalik uchun). Haqiqiy raqam contact_phone'da saqlanadi.
-const synthPhone = (sellerId: number) => `+99888${String(sellerId % 10_000_000).padStart(7, '0')}`;
-const clamp = (v: unknown, lo: number, hi: number) => {
-  const n = Math.round(Number(v));
-  return Number.isFinite(n) && n >= lo && n <= hi ? n : null;
+// Kodlar joymee.uz saytining o'z skriptlaridan olingan (2026-12). 2 = "ta'mir talab emas": darcha'da mos holat yo'q.
+const DEAL: Record<number, Deal> = { 1: 'daily', 2: 'rent', 3: 'sale' };
+const REPAIR: Record<number, Condition> = { 1: 'needs', 3: 'cosmetic', 4: 'euro', 5: 'designer', 6: 'capital' };
+const HOUSE = /hovli|xovli|ҳовли|ховли|(^|\s)(uy|уй|дом)(\s|$)|kott?ed[jz]|коттедж|villa|вилла|dacha|дача/i;
+const LAND = /(^|\s)(yer|ер)(\s|$)|земл|участ|uchast/i;
+
+/** joymee'da hovli va yer bitta tur (2), mehmonxona (3) esa darcha'da yo'q. */
+function typeOf(d: any, deal: Deal): PropertyType | null {
+  if (d.property_type === 1) return 'apartment';
+  if (d.property_type === 4) return 'commercial';
+  if (d.property_type !== 2) return null;
+  return deal !== 'sale' || d.detail?.floors_count || (HOUSE.test(d.title) && !LAND.test(d.title)) ? 'house' : 'land';
+}
+
+/** Hovli uchun joymee faqat yer maydonini beradi, uyniki noma'lum — null. Yer sotixda, lekin ba'zilar m² yozadi (300 = 3 sotix). */
+function areaOf(type: PropertyType, raw: unknown) {
+  const n = Number(raw);
+  if (!(n > 0) || type === 'house') return null;
+  return type === 'land' && n < 100 ? Math.round(n * 100) : n;
+}
+
+const int = (v: unknown, lo: number, hi: number) => {
+  const n = Math.round(Number(v ?? NaN));
+  return n >= lo && n <= hi ? n : null;
 };
 
-async function getJson(url: string) {
-  const r = await fetch(url, { headers: HEADERS });
-  if (!r.ok) throw new Error(`${url} → ${r.status}`);
-  return r.json();
+/** joymee e'loni → listings ustunlari. Darcha'da ko'rsatib bo'lmaydigan e'lon (chet el, narxsiz, raqamsiz, mehmonxona) — null. */
+export function toListing(d: any) {
+  const region = REGIONS.find((r) => r.name.uz === d.region?.name), deal = DEAL[d.deal_type], type = deal && typeOf(d, deal);
+  const price = Math.round(Number(d.pricing?.price)), det = d.detail ?? {}, at = new Date(d.ads_at ?? Date.now());
+  if (!region || !deal || !type || !(price > 0) || !d.phone_number || !d.seller || !d.title) return null;
+  return {
+    deal, type, title: String(d.title).slice(0, 200), description: String(d.description ?? ''),
+    price, currency: d.pricing.currency === 1 ? 'uzs' : 'usd', area: areaOf(type, det.area_m2), rooms: int(det.room_quantity, 1, 50),
+    floor: int(det.floor_number, -2, 100), floors: int(det.floors_count, 1, 100), condition: REPAIR[det.repair] ?? null,
+    mortgage: !!d.mortgage_available, by_owner: d.advertiser_type === 1,
+    region_id: region.id, district_id: region.districts.find((x) => x.name.uz === d.district?.name)?.id ?? null,
+    address: d.address_line || null, lat: d.location?.latitude ?? null, lng: d.location?.longitude ?? null,
+    contact_phone: d.phone_number as string, views: d.stats?.views ?? 0, published_at: at, bumped_at: at, created_at: at,
+  };
 }
 
+async function get(url: string) {
+  const r = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(25_000) });
+  if (!r.ok) throw new Error(`${url} → ${r.status}`);
+  return r;
+}
+const getJson = async (path: string): Promise<any> => (await get(API + path)).json();
+const skip = (e: unknown) => void console.error('joymee: o\'tkazib yuborildi —', e instanceof Error ? e.message : e);
 const exists = (p: string) => stat(p).then(() => true, () => false);
 
-/** CDN suratini yuklab, webp'ga o'tkazadi (katta + 640px `_s`), `/uploads/joymee/<hash>.webp` qaytaradi. */
-async function savePhoto(uploadDir: string, srcUrl: string): Promise<string | null> {
-  const hash = createHash('sha1').update(srcUrl).digest('hex');
-  const dir = join(uploadDir, 'joymee');
-  const big = join(dir, `${hash}.webp`), small = join(dir, `${hash}_s.webp`);
-  const rel = `/uploads/joymee/${hash}.webp`;
-  if ((await exists(big)) && (await exists(small))) return rel;
-  try {
-    const r = await fetch(srcUrl, { headers: { 'User-Agent': HEADERS['User-Agent'] } });
-    if (!r.ok) return null;
-    const buf = Buffer.from(await r.arrayBuffer());
+/** CDN boshqa saytga surat bermaydi, shuning uchun nusxasi olinadi: katta + 640 pikselli `_s`. */
+async function savePhoto(src: string): Promise<string> {
+  const name = createHash('sha1').update(src).digest('hex'), dir = resolve(env.uploadDir, 'joymee');
+  const big = join(dir, `${name}.webp`), small = join(dir, `${name}_s.webp`);
+  if (!(await exists(big)) || !(await exists(small))) {
+    const img = sharp(Buffer.from(await (await get(src)).arrayBuffer()), { limitInputPixels: 60_000_000 }).autoOrient();
     await mkdir(dir, { recursive: true });
-    const img = sharp(buf, { limitInputPixels: 60_000_000 }).autoOrient();
     await img.clone().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(big);
     await img.clone().resize(640).webp({ quality: 80 }).toFile(small);
-    return rel;
-  } catch {
-    return null;
   }
+  return `/uploads/joymee/${name}.webp`;
 }
 
+/** Sotuvchi akkaunti uchun raqam: +99800 — O'zbekistonda yo'q kod, haqiqiy odamnikiga tushmaydi. Haqiqiysi contact_phone'da. */
+const sellerPhone = (id: number) => `+99800${String(id).padStart(7, '0')}`;
+
 export async function seedJoymee(db: Db, target = 60): Promise<number> {
-  const uploadDir = resolve(process.env.UPLOAD_DIR ?? 'uploads');
-  const sellers = new Map<number, number>(); // joymee seller id → darcha user id
-  // id'siz olingan eski importni tozalaymiz (bir marta); kuzatilganlari qoladi va qayta olinmaydi.
-  await db.query(`delete from listings where user_id in (select id from users where phone like '+99888%')
-    and id not in (select listing_id from joymee_listings)`);
-  // Avval olingan e'lonlar qayta olinmaydi: faqat yangilarini qo'shamiz (incremental).
-  const seen = new Set((await db.query<{ joymee_id: number }>('select joymee_id from joymee_listings')).rows.map((r) => Number(r.joymee_id)));
+  const seen = new Set((await db.query<{ joymee_id: number }>('select joymee_id from joymee_listings')).rows.map((r) => r.joymee_id));
   let imported = 0;
+  for (let page = 1, pages = 1; imported < target && page <= pages; page++) {
+    const list = await getJson(`/announcement/?page=${page}`);
+    pages = list.total_pages;
+    for (const { id } of list.results) {
+      if (imported >= target) break;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const d = await getJson(`/announcement/${id}/`).catch(skip), listing = d && toListing(d);
+      if (!listing) continue;
+      const photos = (await Promise.all((d.media ?? []).slice(0, 6).map((m: any) => savePhoto(m.file.url).catch(skip)))).filter(Boolean);
 
-  await db.tx(async (q) => {
-    const user = async (s: { id: number; first_name?: string; last_name?: string; username?: string; bio?: string }) => {
-      const hit = sellers.get(s.id);
-      if (hit) return hit;
-      const name = [s.first_name, s.last_name].filter(Boolean).join(' ').trim() || s.username || 'joymee';
-      const { rows } = await q.query<{ id: number }>(
-        `insert into users(phone, name, about, verified_at) values ($1,$2,$3,now())
-           on conflict (phone) do update set name = excluded.name returning id`,
-        [synthPhone(s.id), name, s.bio || null]);
-      sellers.set(s.id, rows[0]!.id);
-      return rows[0]!.id;
-    };
-
-    // joymee region id'lari darcha'nikidan boshqa, shuning uchun filtrsiz ro'yxatni varaqlab, har e'lonni nom orqali bog'laymiz.
-    let page = 1;
-    while (imported < target) {
-      {
-        const list = (await getJson(`${API}/announcement/?page=${page}`).catch(() => null)) as { results?: { id: number }[]; total_pages?: number } | null;
-        if (!list?.results?.length) break;
-        for (const row of list.results) {
-          if (imported >= target) break;
-          if (seen.has(row.id)) continue; // allaqachon olingan — detal ham so'ramaymiz
-          const d = (await getJson(`${API}/announcement/${row.id}/`).catch(() => null)) as any;
-          if (!d) continue;
-          const regionId = REGION_BY_NAME.get(d.region?.name);
-          const price = Math.round(Number(d.pricing?.price));
-          if (!regionId || !(price > 0)) continue; // darcha'da yo'q hudud yoki narxsiz e'lon — o'tkazib yuboramiz
-
-          const region = REGIONS.find((r) => r.id === regionId)!;
-          const district = region.districts.find((x) => x.name.uz === d.district?.name);
-          const det = d.detail ?? {};
-          const uid = await user(d.seller ?? d.created_by ?? { id: row.id });
-          const area = Number(det.area_m2);
-          // media elementi — ba'zan matn (url), ba'zan { file: { url } } ko'rinishida
-          const urls = (d.media ?? []).map((m: any) => (typeof m === 'string' ? m : m?.file?.url)).filter(Boolean).slice(0, 6);
-          const photos = (await Promise.all(urls.map((u: string) => savePhoto(uploadDir, u)))).filter(Boolean) as string[];
-
-          const { rows } = await q.query<{ id: number }>(
-            `insert into listings(user_id, deal, type, title, description, price, currency, area, rooms, floor, floors, condition, amenities, mortgage, by_owner,
-               region_id, district_id, address, lat, lng, contact_phone, status, views, published_at, bumped_at, expires_at, created_at)
-             values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'{}',$13,$14,$15,$16,$17,$18,$19,$20,'active',$21,$22,$22,$23,$22) returning id`,
-            [uid, DEAL[d.deal_type] ?? 'sale', TYPE[d.property_type] ?? 'apartment', String(d.title || "E'lon").slice(0, 200), String(d.description || ''),
-              price, d.pricing?.currency === 1 ? 'uzs' : 'usd', area > 0 ? area : null, clamp(det.room_quantity, 1, 50),
-              clamp(det.floor_number, -2, 100), clamp(det.floors_count, 1, 100), REPAIR[det.repair] ?? (det.repair ? 'needs' : null),
-              !!d.mortgage_available, d.advertiser_type === 1, regionId, district?.id ?? null, d.address_line || null,
-              d.location?.latitude ?? null, d.location?.longitude ?? null, d.phone_number || null, d.stats?.views ?? 0,
-              d.ads_at ? new Date(d.ads_at) : new Date(), new Date(Date.now() + 30 * 86_400_000)]);
-          for (const [i, url] of photos.entries()) await q.query('insert into listing_photos(listing_id, url, position) values ($1,$2,$3)', [rows[0]!.id, url, i]);
-          await q.query('insert into joymee_listings(joymee_id, listing_id) values ($1,$2) on conflict do nothing', [row.id, rows[0]!.id]);
-          seen.add(row.id);
-          imported++;
-        }
-        if (page >= (list.total_pages ?? 1)) break;
-        page++;
-      }
+      await db.tx(async (q) => {
+        const s = d.seller, name = [s.first_name, s.last_name].filter(Boolean).join(' ').trim() || s.username;
+        const { rows: [user] } = await q.query(
+          `insert into users(phone, name, about, verified_at) values ($1, $2, $3, case when $4::boolean then now() end)
+           on conflict (phone) do update set name = excluded.name, verified_at = excluded.verified_at returning id`,
+          [sellerPhone(s.id), name, s.bio || null, !!s.is_verified]);
+        const row = { ...listing, user_id: user!.id, status: 'active', expires_at: new Date(Date.now() + 30 * 86_400_000) }, cols = Object.keys(row);
+        const { rows: [l] } = await q.query(
+          `insert into listings(${cols.join(', ')}) values (${cols.map((_, i) => `$${i + 1}`).join(', ')}) returning id`, Object.values(row));
+        for (const [i, url] of photos.entries()) await q.query('insert into listing_photos(listing_id, url, position) values ($1,$2,$3)', [l!.id, url, i]);
+        await q.query('insert into joymee_listings(joymee_id, listing_id) values ($1,$2)', [id, l!.id]);
+      });
+      imported++;
     }
-  });
+  }
   return imported;
 }
