@@ -1,9 +1,13 @@
-# Davom ettirish: Polish bosqichi
+# Davom ettirish
 
-Holat: backend, frontend, DevOps tayyor va birlashtirilgan; uchta foydalanuvchi yo'li (uy qidirish, sotish, moderatsiya va chat)
-haqiqiy brauzerda sinalgan. Qolgani — quyidagi umumiy tuzatishlar, dizayn ko'rigi, matn ko'rigi, yakuniy production tekshiruvi.
+Holat (2026-12-15): backend, frontend va DevOps tayyor, `main`'da. Polish bosqichi tugadi va birlashtirildi (PR #1, #2, #3):
+umumiy tuzatishlar, dizayn ko'rigi (390/820/1440px, yorug' va tungi), uch tildagi matn ko'rigi. `main`'dagi CI yashil, `api` va `web`
+Docker obrazlari GHCR'ga nashr qilingan. Repo ochiq (public).
+
+Oxirgi tekshiruv: typecheck toza, API 41/41, web 30/30, `crawl.mjs` 151 sahifa — 0 muammo, `npm run build` o'tadi.
 
 ## Muhitni ko'tarish (toza mashina yoki bulut)
+**Node 24 kerak** (`engines`). Node 22 da API dev rejimi (`node --watch`) EPIPE bilan yiqiladi va bitta test fayli osilib qoladi.
 ```sh
 npm ci
 npm run seed          # demo baza va suratlar: api/.data, api/uploads (git'da yo'q)
@@ -13,35 +17,37 @@ node scripts/qa/login.mjs +998900000001 > scripts/qa/admin.ck   # admin
 node scripts/qa/crawl.mjs <e'lon id> <rieltorning o'z e'loni id> <suhbat id>   # hamma sahifa: status, konsol, siljish
 node scripts/qa/shot.mjs http://localhost:3000/ scripts/qa/out/home.png --w 390 --h 844 [--dark] [--full] [--cookie "$(cat scripts/qa/agent.ck)"]
 ```
-Chrome kerak (`CHROME=/yo'l` bilan ko'rsatsa bo'ladi; bo'lmasa `npx playwright install --with-deps chromium`). Kirish kodi so'rovi: 10 daqiqada 10 ta.
-Tekshiruv: `npm run typecheck && npm test && npm run build`.
+- Yangi seed'dan keyin id'lar odatda: e'lon `228`, rieltorning e'loni `249`, suhbat `2` (API'dan tekshiring: `/api/listings?limit=1`,
+  `/api/me/listings`, `/api/conversations`).
+- Chrome: `CHROME=/yo'l`. Root sifatida (bulut konteyner) Chrome `--no-sandbox` siz ochilmaydi — ichida
+  `exec /yo'l/chrome --no-sandbox "$@"` bo'lgan kichik skriptni `CHROME` ga bering.
+- Kirish kodi so'rovi: 10 daqiqada 10 ta.
+- Agar crawl birdan ko'p sahifada `fetch failed` / 500 ko'rsatsa — avval API tirikligini tekshiring (`/api/health`). Dev server
+  keskin o'ldirilsa, PGlite bazasi (`api/.data`) shikastlanib, `PGlite failed to initialize properly` bilan ochilmay qolishi mumkin.
+  Lokal demo baza bo'lsa: serverlarni to'xtating, `api/.data` ni olib tashlang, `npm run seed`, qayta `login.mjs`.
+- Tekshiruv: `npm run typecheck && npm test && npm run build` (build'ni dev server ishlayotganda yurgizmang — `.next` umumiy).
 
-## 1. Avval umumiy tuzatishlar (bitta odam/agent, parallel emas)
-- `web/src/components/ui/button.tsx`: `busy` faqat sichqonchani to'xtatadi, Enter ikki marta bosilsa amal ikki marta ketadi. `busy` paytida
-  bosishni ham to'xtating (fokus yo'qolmasin). `confirm.tsx` va `listing-form.tsx` da alohida tuzatilgan; `listing/contact.tsx`,
-  `listing/actions.tsx`, `search/save-search.tsx` hali himoyasiz.
-- `web/src/components/ui/toast.tsx`: xabarlar ochiq `<dialog>` ortida qoladi, telefonda umuman ko'rinmaydi. Yechim: `popover="manual"` + ro'yxat
-  o'zgarganda `showPopover()`.
-- `toast.tsx`: rus va ingliz tilida har qanday server xatosi umumiy matn bo'lib chiqadi — xato kodlarini lug'atga qo'shing.
-- `web/src/app/[locale]/error.tsx`: `reset()` eski ma'lumotni qaytaradi; Next'ning `retry` prop'iga o'ting.
-- `docs/API.md`: SSE `message` hodisasida `readAt` bo'lsa — "suhbatdosh shu xabargacha o'qidi".
-- 600 so'rov/daqiqa/IP umumiy chegara: bir IP ortidagi ko'p odam (mobil tarmoq) uchun kamlik qilishi mumkin; `/account/listings` bitta ochilishda ~8 so'rov.
+## CI va nashr
+- `ci.yml`: PR'da faqat testlar; `main`'ga push bo'lganda testlar + Docker obrazlari GHCR'ga (`images (api)`, `images (web)`).
+- `deploy.yml`: faqat qo'lda (`workflow_dispatch`), serverga hali sozlanmagan — `docs/DEPLOY.md`.
+- Repo yopiq bo'lganida Actions hisobdagi to'lov muammosi tufayli umuman ishga tushmagan; ochiq repoda bepul ishlaydi.
+- GHCR paketlarining ko'rinishi (ochiq/yopiq) bu sessiyadan tekshirilmagan — GitHub'da profil → Packages.
 
-## 2. Polish (shundan keyin, ikkitasi parallel bo'lsa bo'ladi)
-**Dizayn** (`web/src` dagi .tsx va .css, i18n'dan tashqari): `DESIGN.md` qoidalari ustun. 390, 820, 1440px da, yorug' va tungi ko'rinishda haqiqiy
-skrinshotlarga qarab: bosh sahifa, qidiruv (kartalar, ro'yxat, xarita, filtr paneli), e'lon va surat ko'rgich, kirish, e'lon berish, kabinet, mening
-e'lonlarim, ko'tarish, xabarlar, balans, tariflar, admin, moderatsiya, ipoteka, maslahat, yangiliklar, rieltorlar, homiylar, yordam, ilova, 404.
-Iyerarxiya, ritm, bo'limlar orasidagi izchillik, kontrast, tungi mavzu, noqulay qator bo'linishi, mazmunni yopib qo'yadigan panellar, fokus.
-G'oya o'zgarmaydi: yoritilgan derazali fasad, anor/o'rik/pista/siyoh ranglar, surat "oyna"lari. Ma'lum: `/ru/account/plans` 1024px da 2px siljiydi.
+## Demo rejim
+`DEMO_MODE=1` — production'da ham SMS/Payme/Click kalitlarisiz ishlaydi: kod ekranda, sinov to'lovi, namuna seed, banner va `noindex`. Batafsil: `docs/DEPLOY.md` → "Demo rejim".
 
-**Matn** (`web/src/i18n/*.ts`, `api/seed/articles.ts`, API'dagi o'zbekcha xabarlar): uch tilda ona tili muharriri kabi. Grammatika, kalka,
-o'zgaruvchiga yopishgan qo'shimchalar (-ni, -dan, -ga), rus va ingliz ko'plik shakllari, bitta narsaga bitta atama, mahsulot bajara olmaydigan
-va'dalar (qayta qo'ng'iroq, pul qaytarish, muddatlar). Kalitlar va tiplar o'zgarmaydi.
-
-Originallik: matn, rasm va joylashuv boshqa saytlardan ko'chirilmaydi; hammasi Darcha'ning o'ziniki.
-
-## 3. Yakuniy tekshiruv
-Docker bilan to'liq muhit (`docs/DEPLOY.md`), `crawl.mjs` muammosiz, testlar PGlite va haqiqiy PostgreSQL'da (`TEST_DATABASE_URL`).
+## Polish'da nima qilindi (qisqa)
+- **Umumiy:** `Button busy` bosish va Enter bilan qayta yuborishni to'xtatadi; toast `popover` qatlamida (ochiq `<dialog>` ustida);
+  ru/en server xatolari kod bo'yicha (`web/src/i18n/errors.ts`); `error.tsx` Next'ning `retry` prop'ida; API testlari yopishda SSE
+  ulanishlarini uzadi; `docs/API.md` da SSE `readAt`.
+- **Dizayn:** tariflar jadvali 1024px da sig'adi; telefonda ro'yxat kartasi; hududlar ro'yxati 390px; admin menyusi va "Mening
+  e'lonlarim" tablari; e'lon berish oldindan ko'rinishi; pastki menyu (`nav.favoritesShort`); footer telefonda ikki ustun;
+  yangiliklar tablari kabinet uslubida.
+- **Tungi rejim:** yangi `soft` / `soft-strong` tokenlari — tugma, tanlangan holat, hover, neytral belgi. `sunken` faqat maydon va
+  quduqlar uchun (qoida `DESIGN.md` da).
+- **Matn (uz/ru/en):** o'zgaruvchiga yopishgan qo'shimchalar, ko'plik shakllari, yagona atamalar (ko'tarish/продвижение/promote,
+  ariza/заявка/request, surat), bajarib bo'lmaydigan va'dalar yumshatildi (qo'ng'iroq, pul qaytarish). Yordamga ipoteka kalkulyatori
+  haqida savol. SMS matni o'zgartirilmagan (eskiz.uz shablonni oldindan tasdiqlashi mumkin).
 
 ## Ochiq qolgan mayda masalalar
 - 60 kunlik chegaradagi e'lonni uzaytirish "uzaytirildi" deydi, sana esa o'zgarmaydi.
@@ -49,13 +55,15 @@ Docker bilan to'liq muhit (`docs/DEPLOY.md`), `crawl.mjs` muammosiz, testlar PGl
 - Shikoyat bo'yicha e'lon arxivlansa, egasiga bildirishnoma bormaydi (yangi bildirishnoma turi kerak).
 - Rad etishda "eskirgan nusxa" tekshiruvi yo'q, faqat tasdiqlashda bor.
 - Bir marta tarif sotib olish balans sahifasiga o'tmay qoldi, sababi topilmadi (keyingi 5 urinish to'g'ri).
+- O'chirilgan yoki almashtirilgan e'lon suratlari diskda qoladi.
+- 600 so'rov/daqiqa/IP umumiy chegara bir IP ortidagi ko'p odam (mobil tarmoq) uchun kamlik qilishi mumkin; ko'p skrinshot olishda
+  bir marta `network` xatosi ko'rindi.
+- `rate_limited` kodi ikki ma'noda (SMS kodlari soatiga va umumiy daqiqalik chegara); ru/en matni ikkalasini umumiy qamraydi.
+- Sinalmagan: haqiqiy Payme/Click sandbox, haqiqiy SMS-login, real SSE ko'p instansiyada, haqiqiy Postgres'da parallel yuklama,
+  Safari/Firefox, xarita plitkalari (bulut tarmog'ida `tiles.openfreemap.org` yopiq edi).
 
 ## Ishga tushirishdan oldin egasidan
 Payme/Click kalitlari va ularning sandbox sinovi; eskiz.uz hisobi (usiz production'da hech kim kira olmaydi); domen; `/terms` ni yurist
 ko'rigi; tasdiqlash hujjatlarini saqlash muddati; "Darcha" nomini tovar belgisi bo'yicha tekshirish.
 
-## "Uy qidirish" yo'li haqida
-Agent oxirgi qayta tekshiruv paytida to'xtatilgan: tuzatishlari kodda bor, tip tekshiruvi va testlar o'tgan, lekin yakuniy hisoboti yo'q.
-U tekshirib bo'lgani (o'z yozuvlariga ko'ra): filtrlar, xarita, e'lon sahifasi va galereya, ipoteka hisobi, rieltorlar, til almashtirish.
-Polish'dan oldin `crawl.mjs` ni bir marta yuriting va quyidagilarni qo'lda ko'ring: yordam qidiruvida "ipoteka" so'zi, telefonda ro'yxat
-ko'rinishi, bosh sahifadagi hududlar ro'yxati 390px da.
+Originallik: matn, rasm va joylashuv boshqa saytlardan ko'chirilmaydi; hammasi Darcha'ning o'ziniki.

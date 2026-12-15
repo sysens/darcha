@@ -16,6 +16,12 @@ Birinchi bo'lib `ADMIN_PHONES` dagi raqam bilan kiring — `/admin` ochiladi.
 
 Qo'lda yangilash: yangi fayllarni oling, `docker compose up -d --build --wait`. `Caddyfile` o'zgargan bo'lsa, `docker compose restart caddy` ham kerak.
 
+## Demo rejim
+Eskiz, Payme va Click kalitlari hali yo'q bo'lsa, ko'rsatish uchun: `.env` ga `DEMO_MODE=1` yozing, `ESKIZ_*` ni bo'sh qoldiring, so'ng `docker compose exec api node seed/run.ts` (namuna e'lonlar bilan to'liq seed).
+- Kirish kodi SMS o'rniga ekranda chiqadi; to'lov sinov sahifasi orqali "to'landi" bo'ladi.
+- Har sahifa tepasida "Demo rejim" yozuvi turadi, sayt qidiruv tizimlaridan yopiq (`noindex`, `robots.txt` → `Disallow: /`).
+- Haqiqiy foydalanuvchilar uchun emas: ishga tushirishdan oldin `DEMO_MODE` ni olib tashlang, bazani tozalang va kalitlarni yozing.
+
 ## GitHub orqali
 `main` ga push → CI testlar → obrazlar GHCR'ga. Keyin Actions → **Deploy**. Sozlamalar:
 - Secrets: `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` (`ssh-keyscan server`), `DEPLOY_USER`, `DEPLOY_HOST`

@@ -7,7 +7,7 @@ export const auth = dict({
     code: {
       title: 'SMSdagi kodni yozing', lead: (phone: string) => `${phone} raqamiga 6 xonali kod yubordik.`, label: 'Kod', submit: 'Kirish', change: "Raqamni o'zgartirish",
       resend: 'Yangi kod olish', wait: (s: number) => `Kod kelmadimi? ${s} soniyadan keyin yangisini so'rash mumkin.`, resent: 'Yangi kod yuborildi',
-      recent: "Bu raqamga kod hozirgina yuborilgan. O'sha kodni yozing.", dev: 'Faqat lokal muhit uchun. SMS yuborilmadi, kod:',
+      recent: "Bu raqamga kod hozirgina yuborilgan. O'sha kodni yozing.", dev: 'Sinov rejimi: SMS yuborilmadi, kod:',
     },
     password: { title: 'Parolni yozing', lead: "Bu hisobda SMS koddan keyin parol ham so'raladi.", label: 'Parol', submit: 'Kirish', other: "Parol esimda yo'q, tiklash kodim bor" },
     recovery: { title: 'Tiklash kodi bilan kirish', lead: "Parol o'rnatganingizda berilgan kodni yozing. Kirganingizdan keyin parol o'chadi, uni sozlamalarda qayta o'rnatishingiz mumkin.", label: 'Tiklash kodi', submit: "Parolni o'chirib kirish", other: 'Parol bilan kirish' },
@@ -20,7 +20,7 @@ export const auth = dict({
     code: {
       title: 'Введите код из SMS', lead: (phone: string) => `Мы отправили шестизначный код на номер ${phone}.`, label: 'Код', submit: 'Войти', change: 'Изменить номер',
       resend: 'Получить новый код', wait: (s: number) => `Код не пришёл? Новый можно запросить через ${s} сек.`, resent: 'Новый код отправлен',
-      recent: 'На этот номер только что отправили код. Введите его.', dev: 'Только для локальной разработки. SMS не отправлено, код:',
+      recent: 'На этот номер только что отправили код. Введите его.', dev: 'Тестовый режим: SMS не отправлено, код:',
     },
     password: { title: 'Введите пароль', lead: 'В этом аккаунте после кода из SMS нужен ещё и пароль.', label: 'Пароль', submit: 'Войти', other: 'Не помню пароль, есть код восстановления' },
     recovery: { title: 'Вход с кодом восстановления', lead: 'Введите код, который вы получили при установке пароля. После входа пароль отключится, новый можно задать в настройках.', label: 'Код восстановления', submit: 'Отключить пароль и войти', other: 'Войти с паролем' },
@@ -33,7 +33,7 @@ export const auth = dict({
     code: {
       title: 'Enter the code from the text', lead: (phone: string) => `We sent a 6-digit code to ${phone}.`, label: 'Code', submit: 'Log in', change: 'Change number',
       resend: 'Get a new code', wait: (s: number) => `No code yet? You can request a new one in ${s} s.`, resent: 'New code sent',
-      recent: 'A code was sent to this number a moment ago. Enter that one.', dev: 'Local development only. No text was sent, the code is:',
+      recent: 'A code was sent to this number a moment ago. Enter that one.', dev: 'Test mode: no text was sent, the code is:',
     },
     password: { title: 'Enter your password', lead: 'This account asks for a password after the text code.', label: 'Password', submit: 'Log in', other: 'I forgot it, but I have a recovery code' },
     recovery: { title: 'Log in with a recovery code', lead: 'Enter the code you were given when you set the password. Logging in this way turns the password off; you can set a new one in settings.', label: 'Recovery code', submit: 'Turn off password and log in', other: 'Use the password instead' },

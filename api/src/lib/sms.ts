@@ -19,10 +19,10 @@ async function login() {
 
 export const smsEnabled = () => !!env.eskiz.email;
 
-/** false — SMS sozlanmagan (faqat lokalda mumkin). */
+/** false — SMS sozlanmagan (lokalda yoki demo rejimda). */
 export async function sendSms(phone: string, message: string): Promise<boolean> {
   if (!smsEnabled()) {
-    if (env.prod) throw new Error('ESKIZ_EMAIL sozlanmagan: SMS yuborib bo\'lmaydi');
+    if (env.prod && !env.demo) throw new Error('ESKIZ_EMAIL sozlanmagan: SMS yuborib bo\'lmaydi');
     console.log(`[SMS ${phone}] ${message}`);
     return false;
   }
