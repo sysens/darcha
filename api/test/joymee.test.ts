@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { seedGeo } from '../seed/geo.ts';
-import { seedJoymee, toListing } from '../seed/joymee.ts';
+import { refreshJoymee, seedJoymee, toListing } from '../seed/joymee.ts';
 import { createDb } from '../src/db.ts';
 
 const ad = (over: object = {}) => ({
@@ -52,5 +52,27 @@ test("qayta ishga tushsa faqat yangisi qo'shiladi, boshqalarning e'loniga tegilm
   assert.deepEqual(rows.map((r) => r.joymee_id), [null, 1, 3]);
   const { rows: sellers } = await db.query(`select verified_at is not null verified from users where phone like '+99800%' order by phone`);
   assert.deepEqual(sellers.map((r) => r.verified), [false, true], "belgi faqat joymee'da tasdiqlanganga beriladi");
+  await db.close();
+});
+
+test("VIP, TOP va rieltorlar joymee'dan olinadi, eskirgan belgi yechiladi", async (t) => {
+  const ads = [ad({ id: 1 }), ad({ id: 2 }), ad({ id: 3 }), ad({ id: 9, advertiser_type: 2, seller: { ...ad().seller, id: 77 } })];
+  let top = [{ id: 1, subscription: 2 }, { id: 2, subscription: 3 }];
+  t.mock.method(globalThis, 'fetch', async (url: string) => {
+    const id = Number(/announcement\/(\d+)\//.exec(url)?.[1]);
+    if (id) return Response.json(ads.find((a) => a.id === id));
+    return Response.json({ total_pages: 1, results: url.includes('/vip/') ? [{ id: 9, subscription: 'VIP' }] : url.includes('is_top') ? top : [{ id: 1 }, { id: 2 }, { id: 3 }] });
+  });
+  const db = await createDb('pglite://memory');
+  await seedGeo(db);
+  await seedJoymee(db, 3);
+  const marks = async () => (await db.query(`select j.joymee_id id, l.vip_until is not null vip, l.top_until is not null top, u.role from listings l
+    join joymee_listings j on j.listing_id = l.id join users u on u.id = l.user_id where l.vip_until is not null or l.top_until is not null order by 1`)).rows;
+
+  assert.deepEqual(await refreshJoymee(db), { vip: 1, top: 1, agents: 1 });
+  assert.deepEqual(await marks(), [{ id: 1, vip: false, top: true, role: 'user' }, { id: 9, vip: true, top: false, role: 'agent' }]);
+  top = [{ id: 3, subscription: 2 }];
+  assert.deepEqual(await refreshJoymee(db), { vip: 1, top: 1, agents: 1 });
+  assert.deepEqual((await marks()).map((r) => r.id), [3, 9]);
   await db.close();
 });
