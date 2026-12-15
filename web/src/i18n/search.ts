@@ -33,11 +33,11 @@ export const search = dict({
     region: 'Viloyat yoki shahar', anyRegion: "O'zbekiston bo'ylab", district: 'Tuman', anyDistrict: 'Hamma tumanlar', pickRegion: 'Avval viloyatni tanlang',
     from: 'Eng kami', to: "Ko'pi bilan", currency: 'Valyuta', usd: 'Dollar', uzs: "So'm",
     condition: "Ta'mir holati", anyCondition: 'Farqi yo\'q', days: "Qachon qo'yilgan", anyDays: 'Istalgan vaqt', lastDays: (n: number) => (n === 1 ? 'Oxirgi bir kunda' : `Oxirgi ${n} kunda`),
-    owner: 'Faqat egasidan', words: "Kalit so'z", wordsHint: 'Masalan: metro, yangi bino, bodring bozori',
+    owner: 'Faqat egasidan', words: "Kalit so'z", wordsHint: "Masalan: metro, yangi bino, tinch ko'cha",
     filters: 'Filtrlar', filtersOn: (n: number) => `Filtrlar, ${n} tasi yoqilgan`, sort: 'Tartib', show: (n: number) => `${num(n)} ta e'lonni ko'rish`, showAny: "Natijani ko'rish", showNone: "Mos e'lon yo'q",
     chip: {
       list: 'Yoqilgan filtrlar', remove: (f: string) => `${f}: filtrni olib tashlash`, clear: 'Hammasini tozalash',
-      upTo: (v: string) => `${v} gacha`, over: (v: string) => `${v} dan`, range: (a: string, b: string) => `${a} – ${b}`,
+      upTo: (v: string) => `ko'pi bilan ${v}`, over: (v: string) => `kamida ${v}`, range: (a: string, b: string) => `${a} – ${b}`,
       rooms: (list: string) => `${list} xona`, vip: 'VIP', seller: 'Bitta sotuvchi', bbox: 'Xaritadagi joy',
     },
     view: { label: "Ko'rinish", grid: 'Katak', list: "Ro'yxat", map: 'Xarita' },
@@ -71,7 +71,7 @@ export const search = dict({
     deal: 'Вид сделки', anyDeal: 'Продажа и аренда', type: 'Тип жилья', anyType: 'Любое жильё', price: 'Цена', rooms: 'Комнаты', place: 'Место', area: 'Площадь',
     region: 'Область или город', anyRegion: 'Весь Узбекистан', district: 'Район', anyDistrict: 'Все районы', pickRegion: 'Сначала выберите область',
     from: 'От', to: 'До', currency: 'Валюта', usd: 'Доллары', uzs: 'Сумы',
-    condition: 'Состояние ремонта', anyCondition: 'Не важно', days: 'Когда размещено', anyDays: 'За всё время', lastDays: (n: number) => (n === 1 ? 'За последние сутки' : `За ${n} ${n === 3 ? 'дня' : 'дней'}`),
+    condition: 'Состояние ремонта', anyCondition: 'Не важно', days: 'Когда размещено', anyDays: 'За всё время', lastDays: (n: number) => (n === 1 ? 'За последние сутки' : `За последние ${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'дня' : 'дней'}`),
     owner: 'Только от владельца', words: 'Ключевое слово', wordsHint: 'Например: метро, новый дом, первая линия',
     filters: 'Фильтры', filtersOn: (n: number) => `Фильтры, включено: ${n}`, sort: 'Порядок', show: (n: number) => `Показать ${num(n)} ${common.ru.homes(n)}`, showAny: 'Показать результат', showNone: 'Ничего не подходит',
     chip: {
@@ -81,7 +81,7 @@ export const search = dict({
     },
     view: { label: 'Вид', grid: 'Плитка', list: 'Список', map: 'Карта' },
     save: {
-      open: 'Сохранить поиск', name: 'Название', nameHint: 'Под этим именем поиск появится в кабинете', notify: 'Сообщать о новых подходящих объявлениях',
+      open: 'Сохранить поиск', name: 'Название', nameHint: 'Под этим названием поиск появится в кабинете', notify: 'Сообщать о новых подходящих объявлениях',
       done: 'Поиск сохранён. Он ждёт вас в кабинете',
     },
     empty: {
@@ -137,7 +137,7 @@ export const search = dict({
       auto: 'Update as I move the map', here: 'Search this area', cluster: (n: number) => `${n} listings, zoom in`, peek: 'Selected listings', loading: 'Loading the map',
     },
     homes: {
-      lead: (n: number) => (n ? `${num(n)} reviewed ${common.en.homes(n)} right now. The newest come first.` : 'There is nothing listed here yet. Look at places nearby, or be the first to list a home.'),
+      lead: (n: number) => (n ? `${num(n)} checked ${common.en.homes(n)} here right now. The newest come first.` : 'There is nothing listed here yet. Look at places nearby, or be the first to list a home.'),
       all: (n: number) => `See all ${num(n)}`, map: 'See on the map',
       kinds: 'Deal and type of home', regions: 'Regions and cities', districts: (place: string) => `${place}: districts and cities`, nearby: 'Nearby',
       description: (heading: string, n: number) => `${heading}: ${num(n)} ${common.en.homes(n)} with photos, prices and a place on the map. Darcha lists homes across Uzbekistan.`,

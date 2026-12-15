@@ -13,7 +13,7 @@ import { Badge } from '../ui/misc';
 import { useAct } from './use-act';
 
 const FREE_LIMIT = 5; // docs/API.md: tarifsiz 5 ta faol yoki kutilayotgan e'lon
-const cell = 'px-2 py-4 align-top sm:align-middle first:pl-0 last:pr-0 sm:px-4';
+const cell = 'px-2 py-4 align-top sm:align-middle first:pl-0 last:pr-0 sm:px-4 lg:px-3 xl:px-4'; // lg'da yon menyu bor: 1024px'da jadval ustunga sig'sin
 
 export function PlanTable({ plans, me }: { plans: Plan[]; me: Me }) {
   const locale = useLocale(), t = account[locale].plans, router = useRouter(), money = (n: number) => price(n, 'uzs', locale);

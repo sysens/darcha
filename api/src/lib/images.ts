@@ -12,9 +12,9 @@ const FORMATS = ['jpeg', 'png', 'webp', 'heif'];
 
 export async function readUpload(req: FastifyRequest): Promise<Buffer> {
   const file = req.isMultipart() ? await req.file() : undefined;
-  if (!file) throw new HttpError(422, 'invalid', 'Rasm tanlanmagan', { file: 'required' });
+  if (!file) throw new HttpError(422, 'invalid', 'Surat tanlanmagan', { file: 'required' });
   return file.toBuffer().catch((e) => {
-    throw e.statusCode === 413 ? new HttpError(413, 'too_large', 'Rasm hajmi 12 MB dan oshmasin', { file: 'too_large' }) : e;
+    throw e.statusCode === 413 ? new HttpError(413, 'too_large', 'Surat hajmi 12 MB dan oshmasin', { file: 'too_large' }) : e;
   });
 }
 
@@ -26,7 +26,7 @@ async function toWebp(buf: Buffer, sides: number[]): Promise<Buffer[]> {
     return await Promise.all(sides.map((side) =>
       img.clone().autoOrient().resize({ width: side, height: side, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer()));
   } catch {
-    throw new HttpError(422, 'invalid', "Rasmni o'qib bo'lmadi. JPEG, PNG, WebP yoki AVIF yuboring", { file: 'photo' });
+    throw new HttpError(422, 'invalid', "Suratni o'qib bo'lmadi. JPEG, PNG, WebP yoki AVIF yuboring", { file: 'photo' });
   }
 }
 

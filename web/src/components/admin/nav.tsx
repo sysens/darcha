@@ -13,8 +13,8 @@ export function AdminNav({ waiting }: { waiting: Partial<Record<(typeof SECTIONS
   useEffect(() => { const ul = list.current!; ul.scrollLeft = (ul.querySelector<HTMLElement>('[aria-current]')?.offsetLeft ?? 0) - 48; }, [here]);
   const item = (to: string, label: string, on: boolean, n = 0) => (
     <li key={to} className="shrink-0">
-      <Link href={to} aria-current={on ? 'page' : undefined} className={`flex min-h-11 items-center justify-between gap-2 rounded-control px-3 font-medium transition-colors duration-150 focus-visible:-outline-offset-2 ${on ? 'bg-sunken text-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>
-        {label}{n > 0 && <span className="rounded-badge bg-anor-soft px-1.5 text-sm text-anor-ink">{num(n)}<span className="sr-only"> {t.waiting}</span></span>}
+      <Link href={to} aria-current={on ? 'page' : undefined} className={`flex min-h-11 items-center justify-between gap-2 rounded-control px-3 font-medium transition-colors duration-150 focus-visible:-outline-offset-2 ${on ? 'bg-anor-soft text-anor-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>
+        {label}{n > 0 && <span className={`rounded-badge px-1.5 text-sm text-anor-ink ${on ? 'bg-surface' : 'bg-anor-soft'}`}>{num(n)}<span className="sr-only"> {t.waiting}</span></span>}
       </Link>
     </li>
   );

@@ -75,7 +75,7 @@ export function MobileNav() {
     <nav aria-label={t.menu} className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
       {items.map(({ to, label, I, main, n }) => {
         const on = path === to;
-        return <Link key={to} href={to} aria-current={on ? 'page' : undefined} className={`relative grid min-h-14 content-center justify-items-center gap-0.5 text-xs ${on ? 'text-anor-ink' : 'text-ink-2'}`}><span className={main ? 'rounded-control bg-anor p-1.5 text-on-anor' : 'p-0.5'}><I {...icon} /></span><span className="max-w-full truncate px-1">{label}</span>{!!n && <span className="absolute left-1/2 top-1.5 ml-2 size-2.5 rounded-full bg-anor" />}</Link>;
+        return <Link key={to} href={to} aria-current={on ? 'page' : undefined} className={`relative grid min-h-14 content-center justify-items-center gap-0.5 text-xs ${on ? 'text-anor-ink' : 'text-ink-2'}`}><span className={main ? 'rounded-control bg-anor p-1.5 text-on-anor' : 'p-0.5'}><I {...icon} /></span><span className="max-w-full truncate px-0.5 tracking-tight">{label}</span>{!!n && <span className="absolute left-1/2 top-1.5 ml-2 size-2.5 rounded-full bg-anor" />}</Link>;
       })}
     </nav>
   );

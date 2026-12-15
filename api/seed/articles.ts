@@ -8,12 +8,12 @@ export const ARTICLES: SeedArticle[] = [
     slug: 'uy-olishdan-oldin-hujjatlar', category: 'documents', cover: 'plan-3-1',
     title: { uz: 'Uy olishdan oldin qaysi hujjatlarni tekshirish kerak', ru: 'Какие документы проверить до покупки жилья', en: 'Which documents to check before you buy a home' },
     summary: {
-      uz: "Zaklad berishdan oldin sotuvchidan nima so'rash va uni qayerda tekshirish haqida.",
+      uz: "Zakalat berishdan oldin sotuvchidan nima so'rash va uni qayerda tekshirish haqida.",
       ru: 'Что попросить у продавца до задатка и где это проверить.',
       en: 'What to ask the seller for before paying a deposit, and where to verify it.',
     },
     body: {
-      uz: `Uy yoqqan kuni zaklad berib yuborish oson. Keyin hujjatda muammo chiqsa, pulni qaytarib olish qiyin. Shuning uchun avval hujjat, keyin pul.
+      uz: `Uy yoqqan kuni zakalat berib yuborish oson. Keyin hujjatda muammo chiqsa, pulni qaytarib olish qiyin. Shuning uchun avval hujjat, keyin pul.
 
 ## Sotuvchidan so'raladigan narsalar
 
@@ -38,9 +38,9 @@ Uy garovda yoki xatlovda bo'lishi mumkin. Sotuvchining "hammasi toza" degani yet
 
 "Uyda qolgan", "akam olib ketgan" degan javob bir marta bo'lishi mumkin. Ikkinchi marta ham shunday bo'lsa, boshqa uy qidiring. Halol sotuvchi hujjatni ko'rsatishga qarshi bo'lmaydi, nusxasida shaxsiy raqamlarini yopib qo'yishga esa haqli.
 
-## Zaklad bergandan oldin
+## Zakalat berishdan oldin
 
-Yuqoridagi savollarga javob olinmaguncha zaklad bermang. Berganda esa tilxat yozing: kim kimga, qancha, qaysi uy uchun, bitim qachon bo'ladi va kelishuv buzilsa pul nima bo'ladi.
+Yuqoridagi savollarga javob olinmaguncha zakalat bermang. Berganda esa tilxat yozing: kim kimga, qancha, qaysi uy uchun, bitim qachon bo'ladi va kelishuv buzilsa pul nima bo'ladi.
 
 Tartib va kerakli hujjatlar ro'yxati o'zgarib turadi. Bitimdan oldin o'zingiz tanlagan notariusga borib, aynan shu uy bo'yicha nima kerakligini aniqlang. Bir soatlik maslahat keyingi bir yillik tashvishdan arzon.`,
       ru: `В день, когда квартира понравилась, легко сразу отдать задаток. Если потом всплывёт проблема в документах, вернуть деньги будет трудно. Поэтому сначала документы, потом деньги.
@@ -127,7 +127,7 @@ Procedures and document lists change. Visit a notary you chose yourself before t
 
 Katta naqd pulni ko'tarib yurish xavfli, sanash ham vaqt oladi. Bankingizdan qanday xavfsiz usullar borligini so'rang: hisobdan hisobga o'tkazish, hisobvaraqda vaqtincha saqlash yoki seyf. Qaysi usul tanlanmasin, pul qachon va qaysi hujjatdan keyin o'tishini yozma kelishing.
 
-Sotuvchi "shartnomaga kamroq summa yozaylik" desa, rozi bo'lmang. Bitim bekor bo'lsa, siz faqat yozilgan summani talab qila olasiz.
+Sotuvchi "shartnomaga kamroq summa yozaylik" desa, rozi bo'lmang. Bitim bekor bo'lsa, yozilganidan ortiq summani qaytarib olish juda qiyin bo'ladi.
 
 ## Yoningizda kim bo'lsin
 
@@ -135,7 +135,7 @@ Ishonchli odamingizni birga olib boring. Siz shartnomani o'qiyotganda u pul va h
 
 ## Imzo oldidan
 
-Shartnomani oxirigacha o'qing. Shoshiltirishlariga yo'l qo'ymang. Ism, hujjat raqami va manzildagi bitta noto'g'ri harf ham keyin ovoragarchilik keltiradi. Savolingiz bo'lsa, imzodan oldin bering — notarius tushuntirib berishi kerak.
+Shartnomani oxirigacha o'qing. Shoshiltirishlariga yo'l qo'ymang. Ism, hujjat raqami va manzildagi bitta noto'g'ri harf ham keyin ovoragarchilik keltiradi. Savolingiz bo'lsa, imzodan oldin bering va notariusdan tushuntirib berishini so'rang.
 
 ## Kalit va topshirish hujjati
 
@@ -162,7 +162,7 @@ Mulk huquqi davlat ro'yxatidan o'tganini tekshirmaguncha ish tugadi deb hisoblam
 
 Носить крупную сумму наличными опасно, а пересчитывать долго. Спросите в своём банке о безопасных способах: перевод со счёта на счёт, временное хранение денег на счёте или ячейка. Какой бы способ вы ни выбрали, письменно зафиксируйте, когда и после какого документа деньги переходят продавцу.
 
-Если продавец предлагает указать в договоре меньшую сумму, не соглашайтесь. Если сделку отменят, требовать вы сможете только то, что написано.
+Если продавец предлагает указать в договоре меньшую сумму, не соглашайтесь. Если сделку отменят, вернуть больше, чем указано в договоре, будет очень трудно.
 
 ## Кого взять с собой
 
@@ -170,7 +170,7 @@ Mulk huquqi davlat ro'yxatidan o'tganini tekshirmaguncha ish tugadi deb hisoblam
 
 ## Перед подписью
 
-Прочитайте договор до конца и не давайте себя торопить. Одна неверная буква в имени, номере документа или адресе потом обернётся хлопотами. Вопросы задавайте до подписи: нотариус обязан объяснить.
+Прочитайте договор до конца и не давайте себя торопить. Одна неверная буква в имени, номере документа или адресе потом обернётся хлопотами. Вопросы задавайте до подписи и попросите нотариуса всё объяснить.
 
 ## Ключи и акт передачи
 
@@ -197,7 +197,7 @@ Mulk huquqi davlat ro'yxatidan o'tganini tekshirmaguncha ish tugadi deb hisoblam
 
 Carrying a large sum in cash is risky, and counting it takes time. Ask your bank what safe options it offers: a transfer between accounts, holding the money in an account for a while, or a safe deposit box. Whichever you choose, put in writing when the money passes to the seller and after which document.
 
-If the seller suggests writing a lower price in the contract, refuse. If the sale is cancelled, you can claim only the amount that is written down.
+If the seller suggests writing a lower price in the contract, refuse. If the sale is cancelled, getting back more than the written amount will be very hard.
 
 ## Who to bring
 
@@ -205,7 +205,7 @@ Come with someone you trust. While you read the contract, they can watch the mon
 
 ## Before you sign
 
-Read the contract to the end and do not let anyone rush you. One wrong letter in a name, a document number or an address means trouble later. Ask questions before signing; explaining the contract is the notary's job.
+Read the contract to the end and do not let anyone rush you. One wrong letter in a name, a document number or an address means trouble later. Ask your questions before signing, and ask the notary to explain anything unclear.
 
 ## Keys and the handover note
 
@@ -581,7 +581,7 @@ If you see cracks or expect major repairs, bring a builder before you discuss th
 - Uyni ko'rsatishdan oldin oldindan to'lov so'raydi.
 - Sizdan SMS kod yoki karta ma'lumotini so'raydi. Bunday kodni hech kimga aytmang.
 
-Bunday e'londa "Shikoyat" tugmasini bosing — boshqalar ham aldanmaydi.
+Bunday e'londa «Shikoyat qilish» tugmasini bosing, shunda boshqalar aldanib qolmaydi.
 
 ## Kim bilan gaplashyapsiz
 
@@ -718,7 +718,7 @@ Boshqa xaridor haqidagi gap rost bo'lishi ham, bosim bo'lishi ham mumkin. Uni te
 
 ## Kelishganingizdan keyin
 
-Og'zaki kelishuv ertasi kuni o'zgarishi mumkin. Narx, muddat, qoladigan jihozlar va zaklad shartlarini o'sha kuni yozib, ikkalangiz imzo qo'ying. Zakladdan oldin hujjatlar tekshirilgan bo'lsin.
+Og'zaki kelishuv ertasi kuni o'zgarishi mumkin. Narx, muddat, qoladigan jihozlar va zakalat shartlarini o'sha kuni yozib, ikkalangiz imzo qo'ying. Zakalat berishdan oldin hujjatlar tekshirilgan bo'lsin.
 
 Kelisha olmasangiz, xayrlashib, raqamingizni qoldiring. Bir-ikki haftadan keyin sotuvchining o'zi qo'ng'iroq qilishi ham mumkin.`,
       ru: `Просьба «уступите немного» работает редко. Продавцу нужна причина снизить цену, и подготовить её должны вы.
@@ -836,7 +836,7 @@ Uzoq turgan e'lon yomon uy degani emas, lekin so'rashga arziydi. Narx bir necha 
 
 ## Amalda
 
-Yoqqan e'lonlarni sevimlilarga saqlang va qidiruvni ham saqlab qo'ying — yangi mos e'lon chiqsa, xabar keladi. Uch-to'rt nomzod qolguncha jadvalni to'ldiring, keyin faqat o'shalarni borib ko'ring. Bu yerdagi raqamlar misol uchun, o'z hududingizdagi narxni e'lonlardan o'zingiz hisoblang.`,
+Yoqqan e'lonlarni saqlab qo'ying, qidiruvni ham saqlang: yangi mos e'lon chiqsa, xabar keladi. Uch-to'rt nomzod qolguncha jadvalni to'ldiring, keyin faqat o'shalarni borib ko'ring. Bu yerdagi raqamlar misol uchun, o'z hududingizdagi narxni e'lonlardan o'zingiz hisoblang.`,
       ru: `Две квартиры: одна стоит 52 000 долларов, другая 58 000. Первая кажется дешевле. После расчёта вывод может оказаться обратным.
 
 ## Приведите к одной мере
@@ -955,7 +955,7 @@ Pulni faqat shartnomada ko'rsatilgan hisobga o'tkazing va har bir to'lov hujjati
 Yorug' paytda boring. Ruletka, zaryadlovchi, marker va sath o'lchagich oling.
 
 - Xonalarni o'lchab, hujjatdagi maydon bilan solishtiring.
-- Derazalarni ochib yoping, oynada chizik va atrofida yoriq bormi, qarang.
+- Derazalarni ochib yoping, oynada chiziq va atrofida yoriq bormi, qarang.
 - Devor va burchaklar to'g'riligini sath o'lchagich bilan tekshiring.
 - Suv, kanalizatsiya, rozetka va isitishni ishlatib ko'ring.
 - Ventilyatsiya teshigiga qog'oz tuting: havo tortsa, u yopishib turadi.

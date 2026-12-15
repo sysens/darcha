@@ -197,11 +197,14 @@ export function ListingForm({ me, listing }: { me: Pick<Me, 'id' | 'phone' | 'ro
           <div className="grid grid-cols-1 gap-5 rounded-frame border bg-surface p-5 @3xl:sticky @3xl:top-20 @3xl:max-h-[calc(100dvh-6rem)] @3xl:overflow-y-auto">
             <div>
               <h2 className="mb-3 font-sans text-sm font-medium tracking-normal text-ink-3">{t.side.preview}</h2>
-              <p className={body.price ? 'font-display text-xl font-semibold tracking-tight wrap-anywhere' : 'text-ink-3'}>{body.price ? price(body.price, form.currency, locale, form.deal) : t.side.noPrice}</p>
-              <p className={`truncate ${body.title ? 'font-medium' : 'text-ink-3'}`}>{body.title || t.side.noTitle}</p>
-              <div className="mt-2 grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3">
+              {/* Qidiruvdagi ro'yxat qatori kabi: surat chapda, narx va sarlavha yonida. */}
+              <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3">
                 {urls[0] ? <img src={thumb(urls[0])} alt="" className="aspect-[4/3] w-full rounded-pane object-cover" /> : <span className="aspect-[4/3] rounded-pane bg-sunken" />}
-                <div className="min-w-0 text-sm">{facts && <p className="text-ink-2">{facts}</p>}{place && <p className="line-clamp-2 text-ink-3">{place}</p>}</div>
+                <div className="grid min-w-0 gap-0.5">
+                  <p className={body.price ? 'font-display text-lg font-semibold tracking-tight wrap-anywhere' : 'text-ink-3'}>{body.price ? price(body.price, form.currency, locale, form.deal) : t.side.noPrice}</p>
+                  <p className={`truncate ${body.title ? 'font-medium' : 'text-ink-3'}`}>{body.title || t.side.noTitle}</p>
+                  {facts && <p className="text-sm text-ink-2">{facts}</p>}{place && <p className="line-clamp-2 text-sm text-ink-3">{place}</p>}
+                </div>
               </div>
             </div>
             <div className="grid gap-4 @sm:@max-3xl:grid-cols-2">
