@@ -215,9 +215,21 @@ const LEADS: { kind: LeadKind; intent?: LeadIntent; type?: PropertyType; region?
   { kind: 'support', comment: "E'lonimdagi xaritada joy noto'g'ri ko'rinyapti.", share: false, status: 'done' },
 ];
 
+const agentPhone = (i: number) => `+9989000001${String(i + 1).padStart(2, '0')}`, ownerPhone = (i: number) => `+9989000002${String(i + 1).padStart(2, '0')}`;
+
+/** Demo odamlarni hamma e'lon, to'lov va arizalari bilan o'chiradi. Administrator, maqolalar va boshqalarning ma'lumoti qoladi. */
+export async function dropDemo(db: Db): Promise<number> {
+  const phones = [...AGENTS.map((_, i) => agentPhone(i)), ...OWNERS.map((_, i) => ownerPhone(i))];
+  return db.tx(async (q) => {
+    // Pul jadvallari foydalanuvchini o'chirishga yo'l qo'ymaydi (on delete restrict), shuning uchun avval ular
+    for (const table of ['donations', 'ledger', 'payments']) await q.query(`delete from ${table} where user_id in (select id from users where phone = any($1))`, [phones]);
+    await q.query('delete from leads where phone = any($1)', [phones]);
+    return (await q.query('delete from users where phone = any($1) returning id', [phones])).rows.length;
+  });
+}
+
 /** Demo ma'lumot bir marta yoziladi: demo admin bilan birinchi demo rieltor bor bo'lsa, hech narsa o'zgarmaydi. */
 export async function seedDemo(db: Db): Promise<boolean> {
-  const agentPhone = (i: number) => `+9989000001${String(i + 1).padStart(2, '0')}`, ownerPhone = (i: number) => `+9989000002${String(i + 1).padStart(2, '0')}`;
   if ((await db.query('select 1 from users where phone = $1', [agentPhone(0)])).rows.length) return false;
   const R = rng('darcha-demo-1');
   await db.tx(async (q) => {

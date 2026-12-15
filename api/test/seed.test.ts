@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { POOL, photoUrl } from '../seed/art.ts';
-import { seedDemo } from '../seed/demo.ts';
+import { dropDemo, seedDemo } from '../seed/demo.ts';
 import { REGIONS, seedGeo } from '../seed/geo.ts';
 import { createDb } from '../src/db.ts';
 
@@ -59,5 +59,15 @@ test("demo ma'lumot o'ziga zid emas: balans = daftar, rasm = xona soni, ikkinchi
   await seedGeo(db);
   assert.equal(await seedDemo(db), false);
   assert.equal(await count('listings'), before);
+
+  const articles = await count('articles');
+  await db.query(`insert into users(phone, name) values ('+998901234567', 'Haqiqiy odam')`);
+  await db.query(`insert into listings(user_id, deal, type, title, price, currency, region_id) select id, 'sale', 'house', 'Oniki', 1, 'usd', 1 from users where phone = '+998901234567'`);
+  assert.equal(await dropDemo(db), 39);
+  assert.deepEqual((await db.query('select phone from users order by phone')).rows.map((r) => r.phone), ['+998900000001', '+998901234567'], 'administrator va haqiqiy odam qoladi');
+  assert.deepEqual((await db.query('select title from listings')).rows.map((r) => r.title), ['Oniki']);
+  for (const table of ['payments', 'ledger', 'donations', 'leads', 'conversations', 'reviews']) assert.equal(await count(table), 0, table);
+  assert.equal(await count('articles'), articles);
+  assert.equal(await dropDemo(db), 0);
   await db.close();
 });
