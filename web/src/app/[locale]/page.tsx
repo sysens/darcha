@@ -35,7 +35,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {vip.items.length > 0 && (
         <Section className="mt-16">
           <Head title={t.vip} to="/search?vip=1" all={t.freshAll} />
-          <Carousel>{vip.items.map((l) => <div key={l.id} className="w-[82vw] max-w-[26rem] shrink-0 snap-start"><ListingCard l={l} /></div>)}</Carousel>
+          <Carousel>{vip.items.map((l) => <div key={l.id} className="w-[82vw] max-w-[26rem] shrink-0"><ListingCard l={l} /></div>)}</Carousel>
         </Section>
       )}
       <Places {...counts} />
