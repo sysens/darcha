@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import type { AgentProfile, ArticleCard, Facade, ListingCard as Card, Page } from '@shared';
+import { Carousel } from '@/components/home/carousel';
 import { FacadeHero } from '@/components/home/facade-hero';
 import { MortgageTeaser } from '@/components/home/mortgage-teaser';
 import { Places } from '@/components/home/places';
@@ -34,7 +35,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {vip.items.length > 0 && (
         <Section className="mt-16">
           <Head title={t.vip} to="/search?vip=1" all={t.freshAll} />
-          <div className="-mx-4 flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pb-3 md:-mx-8 md:scroll-px-8 md:px-8">{vip.items.map((l) => <div key={l.id} className="w-[82vw] max-w-[26rem] shrink-0 snap-start"><ListingCard l={l} /></div>)}</div>
+          <Carousel>{vip.items.map((l) => <div key={l.id} className="w-[82vw] max-w-[26rem] shrink-0 snap-start"><ListingCard l={l} /></div>)}</Carousel>
         </Section>
       )}
       <Places {...counts} />
