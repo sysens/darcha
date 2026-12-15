@@ -19,7 +19,7 @@ Qo'lda yangilash: yangi fayllarni oling, `docker compose up -d --build --wait`. 
 ## Demo rejim
 Eskiz, Payme va Click kalitlari hali yo'q bo'lsa, ko'rsatish uchun: `.env` ga `DEMO_MODE=1` yozing, `ESKIZ_*` ni bo'sh qoldiring, so'ng `docker compose exec api node seed/run.ts` (namuna e'lonlar bilan to'liq seed).
 - Kirish kodi SMS o'rniga ekranda chiqadi; to'lov sinov sahifasi orqali "to'landi" bo'ladi.
-- Har sahifa tepasida "Demo rejim" yozuvi turadi, sayt qidiruv tizimlaridan yopiq (`noindex`, `robots.txt` → `Disallow: /`).
+- Sayt qidiruv tizimlaridan yopiq (`noindex`, `robots.txt` → `Disallow: /`).
 - Haqiqiy foydalanuvchilar uchun emas: ishga tushirishdan oldin `DEMO_MODE` ni olib tashlang, bazani tozalang va kalitlarni yozing.
 
 ## GitHub orqali
