@@ -7,7 +7,7 @@ import { env } from '../src/env.ts';
 import { renderPool } from './art.ts';
 import { dropDemo, seedDemo } from './demo.ts';
 import { REGIONS, seedGeo } from './geo.ts';
-import { seedJoymee } from './joymee.ts';
+import { refreshJoymee, seedJoymee } from './joymee.ts';
 
 const mode = process.argv[2];
 if (env.prod && !env.demo && mode !== 'geo' && mode !== 'drop-demo') {
@@ -22,8 +22,9 @@ try {
   if (mode === 'drop-demo') {
     console.log(`Demo: ${await dropDemo(db)} ta odam e'lonlari bilan o'chirildi`);
   } else if (mode === 'joymee') {
-    const n = await seedJoymee(db, Number(process.argv[3]) || 60);
-    console.log(`joymee.uz'dan ${n} ta e'lon olindi`);
+    console.log(`joymee.uz'dan ${await seedJoymee(db, Number(process.argv[3] ?? 60))} ta e'lon olindi`);
+    const n = await refreshJoymee(db);
+    console.log(`joymee: ${n.vip} ta VIP, ${n.top} ta TOP e'lon, ${n.agents} ta rieltor`);
   } else if (mode !== 'geo') {
     console.log(`Rasmlar: ${await renderPool(env.uploadDir)} ta yangi`);
     console.log((await seedDemo(db)) ? "Demo ma'lumot yozildi. Admin: +998900000001" : "Demo ma'lumot avvaldan bor, o'zgartirilmadi");

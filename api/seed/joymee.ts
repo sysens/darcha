@@ -1,5 +1,6 @@
 // joymee.uz ochiq API'sidan haqiqiy e'lonlarni darcha bazasiga oladi (lokal va demo rejim uchun, ixtiyoriy).
-//   node seed/run.ts joymee [count]   — `count` ta YANGI e'lon qo'shadi (standart 60)
+//   node seed/run.ts joymee [count]   — `count` ta YANGI e'lon qo'shadi (standart 60), keyin VIP, TOP va rieltorlarni yangilaydi
+//   node seed/run.ts joymee 0         — faqat yangilaydi
 // Olinganlari joymee_listings'da turadi va qayta so'ralmaydi. Har e'lon alohida yoziladi: uzilib qolsa, olingani qoladi.
 import { createHash } from 'node:crypto';
 import { mkdir, stat } from 'node:fs/promises';
@@ -80,11 +81,43 @@ async function savePhoto(src: string): Promise<string> {
 /** Sotuvchi akkaunti uchun raqam: +99800 — O'zbekistonda yo'q kod, haqiqiy odamnikiga tushmaydi. Haqiqiysi contact_phone'da. */
 const sellerPhone = (id: number) => `+99800${String(id).padStart(7, '0')}`;
 
-export async function seedJoymee(db: Db, target = 60): Promise<number> {
+const ALL = '?', VIP = 'vip/?page_size=10&', TOP = '?is_top=true&';
+const VIP_SHOWN = 24;
+
+/** Ro'yxatda `subscription` belgisi `mark` bo'lgan e'lonlar. Yiqilgan sahifa o'tkazib yuboriladi, birinchisi yiqilsa — xato. */
+async function idsOf(list: string, mark: unknown): Promise<number[]> {
+  const ids = new Set<number>();
+  for (let page = 1, pages = 1; page <= pages; page++) {
+    const data = await getJson(`/announcement/${list}page=${page}`).catch((e) => { if (page === 1) throw e; skip(e); });
+    if (!data) continue;
+    pages = data.total_pages;
+    for (const r of data.results) if (r.subscription === mark) ids.add(r.id);
+  }
+  return [...ids];
+}
+
+/** joymee'dagi VIP, TOP va rieltorlarni darcha'ga o'tkazadi. Umumiy ro'yxatda VIP ham TOP (2) bo'lib keladi, shuning uchun VIP'lar alohida ro'yxatdan olinadi. */
+export async function refreshJoymee(db: Db) {
+  const vip = await idsOf(VIP, 'VIP'), top = await idsOf(TOP, 2); // 3 — shunchaki ko'tarilgan, belgi emas
+  const { rows: [have] } = await db.query('select count(*) n from joymee_listings where joymee_id = any($1)', [vip]);
+  await seedJoymee(db, VIP_SHOWN - have!.n, VIP);
+  // joymee muddatini aytmaydi: belgi e'lon muddatigacha turadi va har yangilashda qayta hisoblanadi
+  await db.query(
+    `update listings l set vip_until = case when j.joymee_id = any($1) then l.expires_at end, top_until = case when j.joymee_id = any($2) then l.expires_at end
+     from joymee_listings j where j.listing_id = l.id`, [vip, top]);
+  await db.query(
+    `update users set role = 'agent' where role = 'user' and id in (select l.user_id from listings l join joymee_listings j on j.listing_id = l.id where not l.by_owner)`);
+  const { rows: [n] } = await db.query(
+    `select count(l.vip_until) vip, count(l.top_until) top, count(distinct u.id) filter (where u.role = 'agent') agents
+     from joymee_listings j join listings l on l.id = j.listing_id join users u on u.id = l.user_id`);
+  return n as { vip: number; top: number; agents: number };
+}
+
+export async function seedJoymee(db: Db, target = 60, from = ALL): Promise<number> {
   const seen = new Set((await db.query<{ joymee_id: number }>('select joymee_id from joymee_listings')).rows.map((r) => r.joymee_id));
   let imported = 0;
   for (let page = 1, pages = 1; imported < target && page <= pages; page++) {
-    const list = await getJson(`/announcement/?page=${page}`);
+    const list = await getJson(`/announcement/${from}page=${page}`);
     pages = list.total_pages;
     for (const { id } of list.results) {
       if (imported >= target) break;
