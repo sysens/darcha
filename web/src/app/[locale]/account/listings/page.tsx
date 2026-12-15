@@ -31,7 +31,7 @@ export default async function MyListings({ params, searchParams }: AccountProps)
     <>
       <PageHead title={t.title}><ButtonLink href="/post">{c.nav.post}</ButtonLink></PageHead>
       <nav aria-label={t.tabs} className="-mx-4 mb-2 flex gap-1 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0">
-        {tabs.map((x) => <Link key={x.label} href={`/account/listings${x.s ? `?status=${x.s}` : ''}`} aria-current={x.s === status ? 'page' : undefined} className={`flex min-h-11 shrink-0 items-center gap-2 rounded-control px-3.5 font-medium transition-colors duration-150 ${x.s === status ? 'bg-anor-soft text-anor-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>{x.label}<span className="font-normal opacity-75">{num(x.n)}</span></Link>)}
+        {tabs.map((x) => <Link key={x.label} href={`/account/listings${x.s ? `?status=${x.s}` : ''}`} aria-current={x.s === status ? 'page' : undefined} className={`flex min-h-11 shrink-0 items-center gap-2 rounded-control px-3.5 font-medium transition-colors duration-150 ${x.s === status ? 'bg-anor-soft text-anor-ink' : 'text-ink-2 hover:bg-soft hover:text-ink'}`}>{x.label}<span className="font-normal opacity-75">{num(x.n)}</span></Link>)}
       </nav>
       {!rows.length ? <Empty title={t.none} hint={t.noneHint}><ButtonLink href="/account/listings" kind="outline">{t.showAll}</ButtonLink></Empty> : (
         <ul className="border-t">

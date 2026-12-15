@@ -44,13 +44,13 @@ export function AccountNav() {
         <div key={i}>
           {g.title && <p className="mb-1 px-3 text-sm text-ink-3">{g.title}</p>}
           <ul>{g.items.map(({ to, label, I, n }) => (
-            <li key={to}><Link href={to} aria-current={on(to) ? 'page' : undefined} className={`${line} ${on(to) ? 'bg-anor-soft font-medium text-anor-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>
+            <li key={to}><Link href={to} aria-current={on(to) ? 'page' : undefined} className={`${line} ${on(to) ? 'bg-anor-soft font-medium text-anor-ink' : 'text-ink-2 hover:bg-soft hover:text-ink'}`}>
               <I {...icon} /><span className="flex-1">{label}</span>{!!n && <span className="rounded-full bg-anor px-2 text-sm font-semibold text-on-anor">{n > 99 ? '99+' : n}</span>}
             </Link></li>
           ))}</ul>
         </div>
       ))}
-      <button type="button" onClick={logout} disabled={leaving} className={`${line} text-ink-2 hover:bg-sunken hover:text-ink disabled:opacity-50`}><LogOut {...icon} />{c.logout}</button>
+      <button type="button" onClick={logout} disabled={leaving} className={`${line} text-ink-2 hover:bg-soft hover:text-ink disabled:opacity-50`}><LogOut {...icon} />{c.logout}</button>
     </>
   );
   return (

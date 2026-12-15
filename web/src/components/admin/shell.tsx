@@ -39,7 +39,7 @@ export function ListShell({ locale, path, title, query, data, filters, search, c
           <nav key={f.param} aria-label={f.legend} className="-mx-3 flex flex-wrap gap-x-1">
             {f.values.map((v) => {
               const on = query[f.param] === v;
-              return <Link key={v} href={to({ [f.param]: v })} aria-current={on ? 'true' : undefined} className={`inline-flex min-h-11 items-center rounded-control px-3 font-medium transition-colors duration-150 ${on ? 'bg-anor-soft text-anor-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'}`}>{f.labels[v]}</Link>;
+              return <Link key={v} href={to({ [f.param]: v })} aria-current={on ? 'true' : undefined} className={`inline-flex min-h-11 items-center rounded-control px-3 font-medium transition-colors duration-150 ${on ? 'bg-anor-soft text-anor-ink' : 'text-ink-2 hover:bg-soft hover:text-ink'}`}>{f.labels[v]}</Link>;
             })}
           </nav>
         ))}

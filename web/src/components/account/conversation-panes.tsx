@@ -35,7 +35,7 @@ export function ConversationPanes({ initial, children }: { initial: Conversation
               const here = x.id === open, unread = here ? 0 : x.unread;
               return (
                 <li key={x.id} className="border-b">
-                  <Link href={`/account/messages/${x.id}`} aria-current={here ? 'page' : undefined} className={`flex items-center gap-3 py-3 transition-colors duration-150 md:px-4 ${here ? 'md:bg-anor-soft' : 'md:hover:bg-sunken'}`}>
+                  <Link href={`/account/messages/${x.id}`} aria-current={here ? 'page' : undefined} className={`flex items-center gap-3 py-3 transition-colors duration-150 md:px-4 ${here ? 'md:bg-anor-soft' : 'md:hover:bg-soft'}`}>
                     <Avatar src={x.peer.avatar} name={x.peer.name} />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-2"><b className="truncate font-medium">{x.peer.name}</b>{x.lastMessage && <time dateTime={x.lastMessage.createdAt} className="shrink-0 text-sm text-ink-3">{when(x.lastMessage.createdAt, locale)}</time>}</span>

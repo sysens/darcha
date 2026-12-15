@@ -63,7 +63,7 @@ export function Choice<T extends string>({ legend, name, value, options, onChang
       <legend className={hideLegend ? 'sr-only' : 'mb-1.5 text-sm font-medium text-ink-2'}>{legend}</legend>
       <div className="flex flex-wrap gap-1.5">
         {options.map((o) => (
-          <label key={o.value} className="cursor-pointer rounded-control border border-line-strong bg-surface px-3.5 py-2 transition-colors duration-150 hover:bg-sunken has-checked:border-anor has-checked:bg-anor has-checked:text-on-anor has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-anor-ink">
+          <label key={o.value} className="cursor-pointer rounded-control border border-line-strong bg-surface px-3.5 py-2 transition-colors duration-150 hover:bg-soft has-checked:border-anor has-checked:bg-anor has-checked:text-on-anor has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-anor-ink">
             <input type="radio" name={name} className="sr-only" checked={value === o.value} onChange={() => onChange(o.value)} />{o.label}
           </label>
         ))}
