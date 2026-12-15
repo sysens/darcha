@@ -20,7 +20,7 @@ import { SaveSearch } from './save-search';
 const ResultsMap = dynamic(() => import('../map/results-map').then((m) => m.ResultsMap), { ssr: false, loading: () => <Skeleton className="size-full" /> });
 
 const icon = { size: 20, strokeWidth: 1.75, 'aria-hidden': true } as const;
-const control = (on: boolean) => `flex h-11 w-full items-center gap-2 rounded-control border px-3 font-medium transition-colors duration-150 ${on ? 'border-anor-ink bg-anor-soft text-anor-ink' : 'border-line-strong bg-surface text-ink hover:bg-sunken'}`;
+const control = (on: boolean) => `flex h-11 w-full items-center gap-2 rounded-control border px-3 font-medium transition-colors duration-150 ${on ? 'border-anor-ink bg-anor-soft text-anor-ink' : 'border-line-strong bg-surface text-ink hover:bg-soft'}`;
 
 function BarSelect({ label, on, className = '', ...p }: Omit<ComponentProps<'select'>, 'className'> & { label: string; on: boolean; className?: string }) {
   return (
@@ -95,7 +95,7 @@ export function SearchShell({ query, view, total, title, children }: { query: Li
         <ul aria-label={t.chip.list} className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
           {on.map((f) => {
             const text = filterLabel(f.key, q, locale, geo);
-            return <li key={f.key} className="max-w-full shrink-0"><button type="button" data-key={f.key} aria-label={t.chip.remove(text)} onClick={(e) => remove(e, f)} className="flex min-h-11 max-w-full items-center gap-2 rounded-control bg-sunken pl-3.5 pr-2.5 transition-colors duration-150 hover:bg-line"><span className="truncate">{text}</span><X size={18} strokeWidth={1.75} aria-hidden className="shrink-0 text-ink-3" /></button></li>;
+            return <li key={f.key} className="max-w-full shrink-0"><button type="button" data-key={f.key} aria-label={t.chip.remove(text)} onClick={(e) => remove(e, f)} className="flex min-h-11 max-w-full items-center gap-2 rounded-control bg-soft pl-3.5 pr-2.5 transition-colors duration-150 hover:bg-soft-strong"><span className="truncate">{text}</span><X size={18} strokeWidth={1.75} aria-hidden className="shrink-0 text-ink-3" /></button></li>;
           })}
           {on.length > 1 && <li className="shrink-0"><button type="button" onClick={() => { counter.current?.focus(); go(Object.assign({}, ...on.map((f) => f.patch))); }} className="min-h-11 rounded-control px-3 font-medium text-anor-ink transition-colors duration-150 hover:bg-anor-soft">{t.chip.clear}</button></li>}
         </ul>
@@ -124,7 +124,7 @@ export function SearchShell({ query, view, total, title, children }: { query: Li
           <nav aria-label={t.view.label} className="ml-auto flex shrink-0">
             {views.map(({ v, I }) => (
               <Link key={v} href={searchPath(q, v)} scroll={false} aria-label={t.view[v]} title={t.view[v]} aria-current={v === view ? 'true' : undefined}
-                className={`size-11 place-items-center rounded-control transition-colors duration-150 ${v === view ? 'bg-sunken text-anor-ink' : 'text-ink-2 hover:bg-sunken hover:text-ink'} ${v === (map ? 'grid' : 'map') ? 'grid' : 'hidden md:grid'}`}><I {...icon} /></Link>
+                className={`size-11 place-items-center rounded-control transition-colors duration-150 ${v === view ? 'bg-soft text-anor-ink' : 'text-ink-2 hover:bg-soft hover:text-ink'} ${v === (map ? 'grid' : 'map') ? 'grid' : 'hidden md:grid'}`}><I {...icon} /></Link>
             ))}
           </nav>
         </div>

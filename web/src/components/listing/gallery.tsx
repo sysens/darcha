@@ -53,7 +53,7 @@ export function Gallery({ photos, title }: { photos: string[]; title: string }) 
           </button>
         ))}
       </div>
-      <button type="button" onClick={() => setAt(0)} className="absolute bottom-3 right-3 flex h-11 items-center gap-2 rounded-control bg-surface px-4 font-medium text-ink shadow-float transition-colors duration-150 hover:bg-sunken"><Images {...icon} aria-hidden />{t.open(n)}</button>
+      <button type="button" onClick={() => setAt(0)} className="absolute bottom-3 right-3 flex h-11 items-center gap-2 rounded-control bg-surface px-4 font-medium text-ink shadow-float transition-colors duration-150 hover:bg-soft"><Images {...icon} aria-hidden />{t.open(n)}</button>
       <Viewer photos={photos} title={title} at={at} onClose={() => setAt(null)} />
     </div>
   );

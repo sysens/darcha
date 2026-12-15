@@ -47,7 +47,7 @@ export function RoomFields({ q, set }: Props) {
       <legend className="mb-1.5 text-sm font-medium text-ink-2">{t.rooms}</legend>
       <div className="flex gap-1.5">
         {[1, 2, 3, 4, 5].map((n) => (
-          <label key={n} className="grid h-11 min-w-11 flex-1 cursor-pointer place-items-center rounded-control border border-line-strong bg-surface transition-colors duration-150 hover:bg-sunken has-checked:border-anor has-checked:bg-anor has-checked:text-on-anor has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-anor-ink">
+          <label key={n} className="grid h-11 min-w-11 flex-1 cursor-pointer place-items-center rounded-control border border-line-strong bg-surface transition-colors duration-150 hover:bg-soft has-checked:border-anor has-checked:bg-anor has-checked:text-on-anor has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-anor-ink">
             <input type="checkbox" className="sr-only" checked={on.includes(n)} onChange={() => { const next = on.includes(n) ? on.filter((x) => x !== n) : [...on, n].sort(); set({ rooms: next.length ? next : undefined }); }} />{n === 5 ? '5+' : n}
           </label>
         ))}

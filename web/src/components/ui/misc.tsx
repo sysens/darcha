@@ -6,7 +6,7 @@ import { thumb } from '@/lib/api';
 import { Link } from '../link';
 import { buttonClass } from './button';
 
-const tones = { neutral: 'bg-sunken text-ink-2', lit: 'bg-lit text-on-lit', ok: 'bg-ok-soft text-ok-ink', err: 'bg-err-soft text-err', anor: 'bg-anor-soft text-anor-ink' } as const;
+const tones = { neutral: 'bg-soft text-ink-2', lit: 'bg-lit text-on-lit', ok: 'bg-ok-soft text-ok-ink', err: 'bg-err-soft text-err', anor: 'bg-anor-soft text-anor-ink' } as const;
 export type Tone = keyof typeof tones;
 export const Badge = ({ tone = 'neutral', children }: { tone?: Tone; children: ReactNode }) => (
   <span className={`inline-flex items-center gap-1 rounded-badge px-2 py-0.5 text-sm font-medium whitespace-nowrap ${tones[tone]}`}>{children}</span>

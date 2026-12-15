@@ -99,7 +99,7 @@ export function Thread({ c, initial }: { c: Conversation; initial: Message[] }) 
   return (
     <>
       <header className="flex items-center gap-3 border-b pb-3 md:p-4">
-        <Link href="/account/messages" aria-label={t.backToList} className="-ml-2 grid size-11 shrink-0 place-items-center rounded-control text-ink-2 hover:bg-sunken md:hidden"><ChevronLeft size={20} strokeWidth={1.75} /></Link>
+        <Link href="/account/messages" aria-label={t.backToList} className="-ml-2 grid size-11 shrink-0 place-items-center rounded-control text-ink-2 hover:bg-soft md:hidden"><ChevronLeft size={20} strokeWidth={1.75} /></Link>
         <Avatar src={c.peer.avatar} name={c.peer.name} />
         <div className="min-w-0"><h2 className="truncate text-lg"><Link href={`/agents/${c.peer.id}`} className="hover:text-anor-ink">{c.peer.name}</Link></h2>{c.peer.verified && <Badge tone="ok">{w.verified}</Badge>}</div>
       </header>

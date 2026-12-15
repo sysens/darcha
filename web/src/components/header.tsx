@@ -13,7 +13,7 @@ import { Dialog } from './ui/dialog';
 import { Avatar } from './ui/misc';
 
 const icon = { size: 20, strokeWidth: 1.75 } as const;
-const round = 'relative grid size-11 shrink-0 place-items-center rounded-control text-ink-2 transition-colors duration-150 hover:bg-sunken hover:text-ink';
+const round = 'relative grid size-11 shrink-0 place-items-center rounded-control text-ink-2 transition-colors duration-150 hover:bg-soft hover:text-ink';
 const Dot = ({ n }: { n: number }) => n > 0 && <span className="absolute right-1 top-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-anor px-1 text-xs font-semibold text-on-anor">{n > 99 ? '99+' : n}</span>;
 
 function ThemeButton({ initial }: { initial: string }) {
@@ -27,7 +27,7 @@ export function LanguageLinks({ className = '' }: { className?: string }) {
   const bare = path.replace(/^\/(uz|ru|en)(?=\/|$)/, '') || '/';
   return (
     <nav aria-label={common[locale].language} className={`flex gap-1 ${className}`}>
-      {LOCALES.map((l) => <NextLink key={l} href={href(l, bare) + (q && `?${q}`)} hrefLang={l} aria-current={l === locale ? 'true' : undefined} className={`rounded-control px-3 py-2 text-sm font-medium ${l === locale ? 'bg-sunken text-ink' : 'text-ink-3 hover:text-ink'}`}>{{ uz: "O'zbekcha", ru: 'Русский', en: 'English' }[l]}</NextLink>)}
+      {LOCALES.map((l) => <NextLink key={l} href={href(l, bare) + (q && `?${q}`)} hrefLang={l} aria-current={l === locale ? 'true' : undefined} className={`rounded-control px-3 py-2 text-sm font-medium ${l === locale ? 'bg-soft text-ink' : 'text-ink-3 hover:text-ink'}`}>{{ uz: "O'zbekcha", ru: 'Русский', en: 'English' }[l]}</NextLink>)}
     </nav>
   );
 }
@@ -43,7 +43,7 @@ export function Header({ theme }: { theme: string }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-control focus:bg-ink focus:px-4 focus:py-2 focus:text-bg">{t.skip}</a>
       <div className="wrap flex h-16 items-center gap-2">
         <Link href="/" aria-label="Darcha" className="mr-4 rounded-control"><Logo /></Link>
-        <nav className="hidden flex-1 gap-1 xl:flex">{main.map((x) => <Link key={x.to} href={x.to} aria-current={x.on ? 'page' : undefined} className={`rounded-control px-3 py-2 font-medium transition-colors duration-150 hover:bg-sunken ${x.on ? 'text-anor-ink' : 'text-ink-2'}`}>{x.label}</Link>)}</nav>
+        <nav className="hidden flex-1 gap-1 xl:flex">{main.map((x) => <Link key={x.to} href={x.to} aria-current={x.on ? 'page' : undefined} className={`rounded-control px-3 py-2 font-medium transition-colors duration-150 hover:bg-soft ${x.on ? 'text-anor-ink' : 'text-ink-2'}`}>{x.label}</Link>)}</nav>
         <div className="ml-auto flex items-center gap-0.5">
           <Link href="/search" aria-label={t.search} className={`${round} hidden sm:grid`}><Search {...icon} /></Link>
           <span className="hidden md:contents"><ThemeButton initial={theme} /></span>

@@ -4,6 +4,7 @@
 :root {
   color-scheme: light;
   --bg: #faf7fb; --surface: #ffffff; --sunken: #f1ecf4; --line: #e0d7e5; --line-strong: #928897;
+  --soft: #f1ecf4; --soft-strong: #e0d7e5;
   --ink: #231c26; --ink-2: #4d4451; --ink-3: #6b6170;
   --anor: #a3123f; --anor-hover: #8a0030; --on-anor: #ffffff; --anor-ink: #a3123f; --anor-soft: #fbe7ed;
   --lit: #ffc294; --lit-strong: #ff9e66; --on-lit: #440f00;
@@ -15,6 +16,8 @@
 html[data-theme='dark'] {
   color-scheme: dark;
   --bg: #17111a; --surface: #221b26; --sunken: #110c13; --line: #3b3340; --line-strong: #7a707f;
+  /* Tugma va hover uchun: tungi rejimda paneldan ochroq, chuqur emas, bo'rtib turadi. sunken esa maydon va quduqlar uchun. */
+  --soft: #332a38; --soft-strong: #42384a;
   --ink: #f7eefb; --ink-2: #cfc5d4; --ink-3: #a99fae;
   --anor: #c03757; --anor-hover: #d24c69; --on-anor: #ffffff; --anor-ink: #ff9aad; --anor-soft: #3d1322;
   --lit: #ffc294; --lit-strong: #ff9e66; --on-lit: #440f00;
@@ -28,6 +31,7 @@ html[data-theme='dark'] {
   --color-*: initial;
   --color-transparent: transparent; --color-current: currentColor; --color-white: #fff;
   --color-bg: var(--bg); --color-surface: var(--surface); --color-sunken: var(--sunken);
+  --color-soft: var(--soft); --color-soft-strong: var(--soft-strong);
   --color-line: var(--line); --color-line-strong: var(--line-strong);
   --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-ink-3: var(--ink-3);
   --color-anor: var(--anor); --color-anor-hover: var(--anor-hover); --color-on-anor: var(--on-anor);

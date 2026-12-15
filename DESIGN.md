@@ -12,6 +12,8 @@ Jasorat faqat shu yerda (bosh sahifa fasadi); qolgan hamma narsa sokin va aniq.
 - **siyoh** `#231c26` … `#f7eefb` — matn va neytral sirtlar (binafsha tusli).
 Faqat semantik tokenlar ishlatiladi: `bg-bg bg-surface bg-sunken border-line text-ink text-ink-2 text-ink-3 bg-anor text-on-anor
 text-anor-ink bg-lit bg-ok text-ok-ink bg-facade`. Hex yozilmaydi. Mavzu `html[data-theme]` bilan almashadi.
+`bg-sunken` — maydon va quduq (panel ichidagi chuqur joy); tugma, tanlangan holat va hover uchun `bg-soft` / `bg-soft-strong`:
+tungi rejimda ular paneldan ochroq, shuning uchun tugma cho'kib ko'rinmaydi.
 
 ## Shrift
 - **Geologica** (`font-display`) — sarlavha va narx, 600. Kattaligi bilan ta'kidlanadi.
