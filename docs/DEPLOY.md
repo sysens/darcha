@@ -62,6 +62,7 @@ API bitta nusxada ishlaydi (jonli xabarlar va fon vazifalari jarayon ichida). Ko
 
 ## Railway (demo)
 Xizmatlar: `Postgres` (shablon), `api` (`api/Dockerfile`, volume `/data/uploads`), `web` (`web/Dockerfile`), `caddy` (`deploy/railway/caddy.Dockerfile`, ommaviy domen faqat shunda).
-- `api`: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `PUBLIC_URL`, `SECRET`, `DEMO_MODE=1`, `HOST=::`, `TRUST_PROXY_HOPS=2`; start: `sh -c "node seed/run.ts && node src/server.ts"` (seed takroran yozmaydi).
+- `api`: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `PUBLIC_URL`, `SECRET`, `DEMO_MODE=1`, `HOST=::`, `TRUST_PROXY_HOPS=2`; start: `sh -c "node seed/run.ts geo && exec node src/server.ts"`.
+  Namuna e'lonlar kerak bo'lsa `geo` so'zini olib tashlang (seed takroran yozmaydi). Ularni o'chirish: bir marta `node seed/run.ts drop-demo`, keyin start'ga `geo` ni qaytaring, aks holda keyingi deploy namunalarni yana yozadi.
 - `web`: `API_URL=http://api.railway.internal:4000`, `HOSTNAME=::`, `PUBLIC_URL`, `DEMO_MODE=1`.
 - `caddy`: `PORT=8080`, `SITE_ADDRESS=:8080`, `API_UPSTREAM=api.railway.internal:4000`, `WEB_UPSTREAM=web.railway.internal:3000`, `TRUSTED_PROXIES=0.0.0.0/0 ::/0` (Caddy'ga faqat Railway chekka proksisi orqali kiriladi).
