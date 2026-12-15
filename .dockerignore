@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/.data
+**/.env*
+api/uploads
+backups
+.git
+.github
+docs
+*.md

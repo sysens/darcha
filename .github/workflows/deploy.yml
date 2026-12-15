@@ -1,0 +1,37 @@
+name: Deploy
+# Qo'lda ishga tushiriladi: Actions → Deploy → Run workflow. Orqaga qaytarish uchun eski commit SHA sini yozing.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: "Obraz tegi (commit SHA yoki latest)", default: latest, required: true }
+concurrency: { group: deploy, cancel-in-progress: false }
+permissions: { contents: read }
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Serverga ulanish
+        env: { KEY: '${{ secrets.DEPLOY_SSH_KEY }}', HOSTS: '${{ secrets.DEPLOY_KNOWN_HOSTS }}' }
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          printf '%s\n' "$HOSTS" > ~/.ssh/known_hosts
+      - name: Yangilash
+        env: { TARGET: '${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}', TAG: '${{ inputs.tag }}' }
+        run: |
+          [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]]
+          scp -i ~/.ssh/id -r compose.yaml Caddyfile scripts "$TARGET:/opt/darcha/"
+          # Teg .env ga faqat hammasi sog'lom ko'tarilgach yoziladi: shunda serverdagi oddiy `docker compose up -d` ham shu versiyani oladi.
+          # Caddyfile ulangan fayl bo'lgani uchun compose uning o'zgarganini sezmaydi, alohida reload kerak.
+          ssh -i ~/.ssh/id "$TARGET" "set -e; cd /opt/darcha; export IMAGE_TAG=$TAG
+            docker compose pull api web
+            docker compose up -d --no-build --wait --wait-timeout 180
+            docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
+            sed -i -e '1i IMAGE_TAG=$TAG' -e '/^IMAGE_TAG=/d' .env"
+      - name: Tekshirish
+        env: { PUBLIC_URL: '${{ vars.PUBLIC_URL }}' }
+        run: curl -fsS --retry 10 --retry-delay 3 --retry-all-errors "$PUBLIC_URL/api/health"

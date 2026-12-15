@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+/* Primitivlar: UI Color Palette, OKLCH, Tailwind shkalasi (anor, pista, o'rik, siyoh). Sahifalarda faqat semantik nomlar ishlatiladi. */
+:root {
+  color-scheme: light;
+  --bg: #faf7fb; --surface: #ffffff; --sunken: #f1ecf4; --line: #e0d7e5; --line-strong: #928897;
+  --ink: #231c26; --ink-2: #4d4451; --ink-3: #6b6170;
+  --anor: #a3123f; --anor-hover: #8a0030; --on-anor: #ffffff; --anor-ink: #a3123f; --anor-soft: #fbe7ed;
+  --lit: #ffc294; --lit-strong: #ff9e66; --on-lit: #440f00;
+  --ok: #4f6800; --ok-soft: #e6f3c9; --ok-ink: #3a5100;
+  --err: #964100; --err-soft: #ffeedd;
+  --facade: #45061c; --facade-deep: #2b0311; --on-facade: #ffe9ef; --on-facade-2: #f0b3c3; --window-off: #5f1430;
+  --shadow: 0 12px 32px -12px rgb(35 28 38 / 0.28), 0 2px 6px rgb(35 28 38 / 0.08);
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #17111a; --surface: #221b26; --sunken: #110c13; --line: #3b3340; --line-strong: #7a707f;
+  --ink: #f7eefb; --ink-2: #cfc5d4; --ink-3: #a99fae;
+  --anor: #c03757; --anor-hover: #d24c69; --on-anor: #ffffff; --anor-ink: #ff9aad; --anor-soft: #3d1322;
+  --lit: #ffc294; --lit-strong: #ff9e66; --on-lit: #440f00;
+  --ok: #95b15a; --ok-soft: #26350a; --ok-ink: #c9e497;
+  --err: #ffb383; --err-soft: #43200a;
+  --facade: #2f0514; --facade-deep: #1c020b; --on-facade: #ffe9ef; --on-facade-2: #e0a3b4; --window-off: #4a0f26;
+  --shadow: 0 16px 40px -12px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent; --color-current: currentColor; --color-white: #fff;
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-sunken: var(--sunken);
+  --color-line: var(--line); --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-ink-3: var(--ink-3);
+  --color-anor: var(--anor); --color-anor-hover: var(--anor-hover); --color-on-anor: var(--on-anor);
+  --color-anor-ink: var(--anor-ink); --color-anor-soft: var(--anor-soft);
+  --color-lit: var(--lit); --color-lit-strong: var(--lit-strong); --color-on-lit: var(--on-lit);
+  --color-ok: var(--ok); --color-ok-soft: var(--ok-soft); --color-ok-ink: var(--ok-ink);
+  --color-err: var(--err); --color-err-soft: var(--err-soft);
+  --color-facade: var(--facade); --color-facade-deep: var(--facade-deep); --color-on-facade: var(--on-facade);
+  --color-on-facade-2: var(--on-facade-2); --color-window-off: var(--window-off);
+  --font-sans: var(--font-golos), system-ui, sans-serif;
+  --font-display: var(--font-geologica), var(--font-golos), sans-serif;
+  --radius-pane: 3px; --radius-badge: 6px; --radius-control: 10px; --radius-frame: 12px;
+  --shadow-float: var(--shadow);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { scrollbar-color: var(--line-strong) transparent; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.5; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--lit); color: var(--on-lit); }
+  :focus-visible { outline: 2px solid var(--anor-ink); outline-offset: 2px; border-radius: 4px; }
+  input, textarea, select { caret-color: var(--anor-ink); }
+  button:not(:disabled), [role='button'], select, summary, label[for] { cursor: pointer; }
+  dialog::backdrop { background: rgb(28 2 11 / 0.55); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@utility wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 16px; @media (width >= 48rem) { padding-inline: 32px; } }
+@utility prose-darcha {
+  max-width: 68ch; font-size: 1.0625rem; line-height: 1.7;
+  & h2 { font-size: 1.5rem; margin: 2.2em 0 0.6em; }
+  & h3 { font-size: 1.2rem; margin: 1.8em 0 0.5em; }
+  & p, & ul, & ol, & table { margin: 0 0 1.1em; }
+  & ul { list-style: disc; padding-left: 1.3em; } & ol { list-style: decimal; padding-left: 1.4em; }
+  & li { margin: 0.3em 0; } & a { color: var(--anor-ink); text-decoration: underline; text-underline-offset: 3px; }
+  & strong { font-weight: 600; }
+}
+
+/* Bosh sahifaning yagona sahnalashtirilgan lahzasi: derazalar birin-ketin yonadi. */
+.window-on { animation: window-on 520ms var(--ease-out) backwards; }
+@keyframes window-on { from { background-color: var(--window-off); box-shadow: none; } 60% { box-shadow: 0 0 0 1px var(--lit-strong), 0 2px 18px rgb(255 158 102 / 0.55); } }

@@ -1,0 +1,32 @@
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	request_body {
+		max_size 13MB
+	}
+
+	# Nonce har so'rovda yangi. Next uni so'rovning CSP sarlavhasidan o'qib, o'z inline skriptlariga qo'yadi.
+	# style-src 'unsafe-inline': React style="..." atributlarini yozadi, ularga nonce qo'yib bo'lmaydi.
+	# tiles.openfreemap.org va worker blob: — xarita (MapLibre) uchun.
+	vars csp "default-src 'self'; script-src 'self' 'nonce-{http.request.uuid}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
+	header {
+		Content-Security-Policy {vars.csp}
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=(self), payment=()"
+		-Server
+	}
+	@https protocol https
+	header @https Strict-Transport-Security max-age=31536000
+
+	@api path /api/* /uploads/*
+	handle @api {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy web:3000 {
+			header_up Content-Security-Policy {vars.csp}
+		}
+	}
+}

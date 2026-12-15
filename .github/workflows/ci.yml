@@ -1,0 +1,57 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
+permissions: { contents: read }
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20 # osilib qolgan test 6 soat band qilmasin
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_PASSWORD: test, POSTGRES_DB: darcha }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      # Testlar PGlite'da; bu qadam ayni testlarni haqiqiy PostgreSQL drayverida ham yuritadi.
+      - run: npm test -w api
+        env: { TEST_DATABASE_URL: 'postgres://postgres:test@localhost:5432/darcha' }
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+      # Testlar va build sahifa chizmaydi; bu qadam butun muhit ko'tarilib, sahifa ochilishini tekshiradi.
+      - run: docker compose up -d --build --wait --wait-timeout 180 || (docker compose logs api web; exit 1)
+        env: { POSTGRES_PASSWORD: ci, SECRET: ci, PUBLIC_URL: 'http://localhost' }
+
+  images:
+    needs: check
+    timeout-minutes: 30
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    strategy: { matrix: { app: [api, web] } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with: { registry: ghcr.io, username: '${{ github.actor }}', password: '${{ secrets.GITHUB_TOKEN }}' }
+      - id: name
+        run: echo "prefix=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ matrix.app }}/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.name.outputs.prefix }}-${{ matrix.app }}:latest
+            ${{ steps.name.outputs.prefix }}-${{ matrix.app }}:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.app }}
+          cache-to: type=gha,scope=${{ matrix.app }},mode=max
