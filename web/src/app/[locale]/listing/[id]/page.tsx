@@ -19,6 +19,7 @@ import { listing } from '@/i18n/listing';
 import { date, num, price } from '@/lib/format';
 import { monthlyPayment } from '@/lib/mortgage';
 import { getGeo, getMe, papi, sapi } from '@/lib/server';
+import { lines } from '@/lib/text';
 
 type Props = { params: Promise<{ locale: string; id: string }> };
 const load = cache((id: string) => (/^\d{1,15}$/.test(id) ? sapi<Listing>(`/listings/${id}`) : notFound()));
@@ -116,7 +117,7 @@ export default async function ListingPage({ params }: Props) {
           </header>
 
           <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <div className="grid gap-5 rounded-frame border bg-surface p-5 lg:sticky lg:top-24">
+            <div className="grid grid-cols-1 gap-5 rounded-frame border bg-surface p-5 lg:sticky lg:top-24">
               <div className="hidden lg:block">{cost}</div>
               {!mine && <ContactButtons />}
               <div className="md:border-t md:pt-5">
@@ -140,7 +141,7 @@ export default async function ListingPage({ params }: Props) {
           <div className="grid min-w-0 content-start gap-12">
             <section><h2 className="mb-5 text-2xl">{t.facts.title}</h2><dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">{facts.map(([name, value]) => <div key={name}><dt className="text-sm text-ink-3">{name}</dt><dd className="font-medium">{value}</dd></div>)}</dl></section>
             {l.amenities.length > 0 && <section><h2 className="mb-4 text-2xl">{t.amenities}</h2><ul className="grid list-disc grid-cols-2 gap-x-6 gap-y-2 pl-5 marker:text-ink-3 sm:grid-cols-3">{l.amenities.map((a) => <li key={a}>{c.amenity[a]}</li>)}</ul></section>}
-            <section><h2 className="mb-4 text-2xl">{t.description}</h2>{l.description ? <p className="max-w-prose whitespace-pre-line wrap-anywhere text-lg leading-relaxed">{l.description}</p> : <p className="text-ink-2">{t.noDescription}</p>}</section>
+            <section><h2 className="mb-4 text-2xl">{t.description}</h2>{l.description ? <p className="max-w-prose whitespace-pre-line wrap-anywhere text-lg leading-relaxed">{lines(l.description)}</p> : <p className="text-ink-2">{t.noDescription}</p>}</section>
             <section>
               <h2 className="mb-4 text-2xl">{t.place}</h2>
               {l.lat != null && l.lng != null ? <PlaceMap lat={l.lat} lng={l.lng} /> : <p className="text-ink-2">{t.noPin}</p>}
