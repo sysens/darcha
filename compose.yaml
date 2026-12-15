@@ -30,7 +30,7 @@ services:
     image: ${IMAGE_PREFIX:-darcha}-web:${IMAGE_TAG:-latest}
     build: { context: ., dockerfile: web/Dockerfile }
     <<: *restart
-    environment: { API_URL: 'http://api:4000', PUBLIC_URL: '${PUBLIC_URL}' }
+    environment: { API_URL: 'http://api:4000', PUBLIC_URL: '${PUBLIC_URL}', DEMO_MODE: '${DEMO_MODE:-}' }
     depends_on: { api: { condition: service_healthy } }
 
   caddy:

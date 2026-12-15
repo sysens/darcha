@@ -7,7 +7,7 @@ import { seedDemo } from './demo.ts';
 import { REGIONS, seedGeo } from './geo.ts';
 
 const geoOnly = process.argv[2] === 'geo';
-if (env.prod && !geoOnly) {
+if (env.prod && !env.demo && !geoOnly) {
   console.error("Ishlab chiqarishda demo ma'lumot yozilmaydi. Faqat hududlar uchun: node seed/run.ts geo");
   process.exit(1);
 }

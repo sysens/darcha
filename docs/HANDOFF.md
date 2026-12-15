@@ -33,6 +33,9 @@ node scripts/qa/shot.mjs http://localhost:3000/ scripts/qa/out/home.png --w 390 
 - Repo yopiq bo'lganida Actions hisobdagi to'lov muammosi tufayli umuman ishga tushmagan; ochiq repoda bepul ishlaydi.
 - GHCR paketlarining ko'rinishi (ochiq/yopiq) bu sessiyadan tekshirilmagan — GitHub'da profil → Packages.
 
+## Demo rejim
+`DEMO_MODE=1` — production'da ham SMS/Payme/Click kalitlarisiz ishlaydi: kod ekranda, sinov to'lovi, namuna seed, banner va `noindex`. Batafsil: `docs/DEPLOY.md` → "Demo rejim".
+
 ## Polish'da nima qilindi (qisqa)
 - **Umumiy:** `Button busy` bosish va Enter bilan qayta yuborishni to'xtatadi; toast `popover` qatlamida (ochiq `<dialog>` ustida);
   ru/en server xatolari kod bo'yicha (`web/src/i18n/errors.ts`); `error.tsx` Next'ning `retry` prop'ida; API testlari yopishda SSE

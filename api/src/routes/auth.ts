@@ -66,7 +66,7 @@ export const authRoutes: Route = (app, db) => {
     if (!count) throw new HttpError(429, 'code_recent', 'Kod yuborilgan. Qayta yuborish uchun bir daqiqa kuting');
     await perPhone(req);
     const sent = await sendSms(phone, `Darcha: kirish kodi ${code}. Uni hech kimga aytmang.`);
-    return { ok: true, devCode: sent || env.prod ? undefined : code };
+    return { ok: true, devCode: sent || (env.prod && !env.demo) ? undefined : code };
   });
 
   const login = async (q: Q, phone: string, locale?: string) => {
