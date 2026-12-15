@@ -11,6 +11,7 @@ import { Button, buttonClass, IconButton } from '../ui/button';
 import { Dialog } from '../ui/dialog';
 import { Choice, Input, inputClass, Select, Textarea } from '../ui/field';
 import { Empty, PageHead } from '../ui/misc';
+import { Picker } from '../ui/select';
 import { Confirm } from './confirm';
 import { useAct } from './use-act';
 
@@ -59,7 +60,7 @@ function ClientRow({ c, onEdit }: { c: AgentClient; onEdit: () => void }) {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <a href={`tel:${c.phone}`} aria-label={t.call(c.name)} className={buttonClass({ kind: 'secondary' })}><Phone size={20} strokeWidth={1.75} aria-hidden />{phone(c.phone)}</a>
-        <label><span className="sr-only">{t.statusOf(c.name)}</span><select value={next ?? c.status} onChange={(e) => move(e.target.value)} className={`${inputClass} w-auto!`}>{LEAD_STATUSES.map((x) => <option key={x} value={x}>{t.status[x]}</option>)}</select></label>
+        <Picker aria-label={t.statusOf(c.name)} value={next ?? c.status} onChange={(e) => move(e.target.value)} className={`${inputClass} flex w-auto! items-center gap-2`}>{LEAD_STATUSES.map((x) => <option key={x} value={x}>{t.status[x]}</option>)}</Picker>
         <IconButton label={t.edit(c.name)} onClick={onEdit}><Pencil size={20} strokeWidth={1.75} /></IconButton>
       </div>
     </li>

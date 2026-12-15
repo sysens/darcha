@@ -1,4 +1,5 @@
 'use client';
+import { Collapsible } from '@animate-ui/react/primitives/base-ui/collapsible';
 import { useState } from 'react';
 import type { AdminStats } from '@shared';
 import { admin } from '@/i18n/admin';
@@ -44,13 +45,13 @@ export function DailyChart({ daily }: { daily: AdminStats['daily'] }) {
           className="absolute inset-y-0 right-0 left-11 m-0 h-full w-[calc(100%-2.75rem)] cursor-crosshair opacity-0" />
       </div>
       <p aria-hidden className="mt-2 ml-11 flex justify-between text-xs text-ink-3">{[0, Math.floor(n / 2), n - 1].map((i) => <span key={i}>{name(daily[i]!)}</span>)}</p>
-      <details className="mt-3">
-        <summary className="inline-flex min-h-11 items-center rounded-control font-medium text-anor-ink underline decoration-line-strong underline-offset-4 hover:decoration-current">{t.table}</summary>
-        <table className="mt-2 w-full max-w-xl text-left">
+      <Collapsible.Root className="mt-3">
+        <Collapsible.Trigger className="inline-flex min-h-11 items-center rounded-control font-medium text-anor-ink underline decoration-line-strong underline-offset-4 hover:decoration-current">{t.table}</Collapsible.Trigger>
+        <Collapsible.Panel><table className="mt-2 w-full max-w-xl text-left">
           <thead><tr className="border-b text-sm text-ink-2">{[t.day, t.listings, t.users].map((x, i) => <th key={x} scope="col" className={`py-2 font-medium ${i ? 'pl-4 text-right' : ''}`}>{x}</th>)}</tr></thead>
           <tbody>{[...daily].reverse().map((d) => <tr key={d.day} className="border-b"><th scope="row" className="py-2 font-normal">{name(d)}</th><td className="py-2 pl-4 text-right">{num(d.listings)}</td><td className="py-2 pl-4 text-right">{num(d.users)}</td></tr>)}</tbody>
-        </table>
-      </details>
+        </table></Collapsible.Panel>
+      </Collapsible.Root>
     </div>
   );
 }

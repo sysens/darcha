@@ -46,8 +46,8 @@ type ReasonProps = { presets: 'listing' | 'verification'; guess: Locale; busy: b
 export function ReasonDialog({ open, onClose, title, ...p }: ReasonProps & { open: boolean; onClose: () => void; title: string }) {
   return <Dialog open={open} onClose={onClose} title={title}><ReasonForm {...p} /></Dialog>;
 }
-// showModal() fokusni `autofocus` atributli elementga beradi; React'ning autoFocus'i esa dialog ochilishidan oldin ishlab, natija bermaydi.
-const focusFirst = (el: HTMLElement | null) => el?.setAttribute('autofocus', '');
+// Oyna ochilganda fokus shu yerda bo'lsa, u birinchi tugmaga (yopish) ko'chirilmaydi.
+const focusFirst = (el: HTMLElement | null) => el?.focus();
 
 function ReasonForm({ presets, guess, busy, onSubmit }: ReasonProps) {
   const t = admin[useLocale()].reason;
@@ -67,7 +67,7 @@ function ReasonForm({ presets, guess, busy, onSubmit }: ReasonProps) {
       <Choice legend={t.lang} name="reason-lang" value={lang} options={LANGUAGES} onChange={setLang} />
       <fieldset lang={lang}>
         <legend className="mb-1 text-sm font-medium text-ink-2">{t.common}</legend>
-        {list.map((x, i) => <Checkbox key={i} ref={i ? undefined : focusFirst} label={x} checked={picked.includes(i)} onChange={(e) => setPicked(e.target.checked ? [...picked, i] : picked.filter((n) => n !== i))} className="items-start! py-2 [&>input]:mt-0.5" />)}
+        {list.map((x, i) => <Checkbox key={i} ref={i ? undefined : focusFirst} label={x} checked={picked.includes(i)} onChange={(e) => setPicked(e.target.checked ? [...picked, i] : picked.filter((n) => n !== i))} className="items-start! py-2 [&>[role=checkbox]]:mt-0.5" />)}
       </fieldset>
       <Textarea label={t.extra} lang={lang} value={extra} onChange={(e) => setExtra(e.target.value)} error={error} hint={t.extraHint(text.length)} rows={3} />
       <Button type="submit" kind="danger" busy={busy} disabled={busy}>{t.send}</Button>

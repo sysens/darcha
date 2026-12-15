@@ -1,11 +1,14 @@
 'use client';
+import { Toggle } from '@animate-ui/react/primitives/base-ui/toggle';
+import { ToggleGroup } from '@animate-ui/react/primitives/base-ui/toggle-group';
+import { useId } from 'react';
 import type { ListingQuery } from '@shared';
 import { common } from '@/i18n/common';
 import { search } from '@/i18n/search';
 import { num } from '@/lib/format';
 import { useLocale } from '../link';
 import { useGeo } from '../providers';
-import { Choice, Input, Select } from '../ui/field';
+import { chipClass, Choice, Input, Select } from '../ui/field';
 
 // Panel va tepadagi qator bitta maydonlardan foydalanadi: qiymat tashqarida, o'zgarish `set` orqali.
 type Props = { q: ListingQuery; set: (patch: ListingQuery) => void };
@@ -41,18 +44,14 @@ export function AreaFields({ q, set }: Props) {
 }
 
 export function RoomFields({ q, set }: Props) {
-  const t = search[useLocale()], on = q.rooms ?? [];
+  const t = search[useLocale()], on = q.rooms ?? [], id = useId();
   return (
-    <fieldset>
-      <legend className="mb-1.5 text-sm font-medium text-ink-2">{t.rooms}</legend>
-      <div className="flex gap-1.5">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <label key={n} className="grid h-11 min-w-11 flex-1 cursor-pointer place-items-center rounded-control border border-line-strong bg-surface transition-colors duration-150 hover:bg-soft has-checked:border-anor has-checked:bg-anor has-checked:text-on-anor has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-anor-ink">
-            <input type="checkbox" className="sr-only" checked={on.includes(n)} onChange={() => { const next = on.includes(n) ? on.filter((x) => x !== n) : [...on, n].sort(); set({ rooms: next.length ? next : undefined }); }} />{n === 5 ? '5+' : n}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <div>
+      <p id={id} className="mb-1.5 text-sm font-medium text-ink-2">{t.rooms}</p>
+      <ToggleGroup multiple aria-labelledby={id} value={on.map(String)} onValueChange={(next) => set({ rooms: next.length ? next.map(Number).sort() : undefined })} className="flex gap-1.5">
+        {[1, 2, 3, 4, 5].map((n) => <Toggle key={n} value={String(n)} className={`${chipClass} min-w-11 flex-1 data-pressed:border-anor data-pressed:bg-anor data-pressed:text-on-anor`}>{n === 5 ? '5+' : n}</Toggle>)}
+      </ToggleGroup>
+    </div>
   );
 }
 

@@ -1,4 +1,5 @@
 'use client';
+import { Collapsible } from '@animate-ui/react/primitives/base-ui/collapsible';
 import { BadgeCheck, Bell, Bookmark, Building2, ChevronDown, Contact, Heart, Inbox, Layers, ListChecks, LogOut, type LucideIcon, MessageCircle, Settings2, ShieldCheck, UserRound, UserRoundSearch, Wallet } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -57,12 +58,12 @@ export function AccountNav() {
     <>
       <nav aria-label={t.label} className="hidden content-start gap-5 lg:grid">{list}</nav>
       {/* Telefonda ochiladigan menyu. Yozishma ochiq bo'lsa yashirinadi: joy xabarlarga kerak. key — boshqa sahifaga o'tganda yopiladi. */}
-      <details key={path} className={`group rounded-control border bg-surface lg:hidden ${/^\/account\/messages\/\d/.test(path) ? 'hidden md:block' : ''}`}>
-        <summary className="flex min-h-11 list-none items-center gap-3 px-3 font-medium [&::-webkit-details-marker]:hidden">
-          <span className="flex-1">{t.label}</span><ChevronDown {...icon} className="text-ink-3 transition-transform duration-150 group-open:rotate-180" />
-        </summary>
-        <nav aria-label={t.label} className="grid gap-4 border-t p-2 pt-3">{list}</nav>
-      </details>
+      <Collapsible.Root key={path} className={`rounded-control border bg-surface lg:hidden ${/^\/account\/messages\/\d/.test(path) ? 'hidden md:block' : ''}`}>
+        <Collapsible.Trigger className="group flex min-h-11 w-full items-center gap-3 px-3 text-left font-medium">
+          <span className="flex-1">{t.label}</span><ChevronDown {...icon} className="text-ink-3 transition-transform duration-150 group-data-panel-open:rotate-180" />
+        </Collapsible.Trigger>
+        <Collapsible.Panel><nav aria-label={t.label} className="grid gap-4 border-t p-2 pt-3">{list}</nav></Collapsible.Panel>
+      </Collapsible.Root>
     </>
   );
 }

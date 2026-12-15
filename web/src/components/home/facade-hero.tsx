@@ -11,17 +11,16 @@ import { toQuery } from '@/lib/search';
 import { Link, useLocale } from '../link';
 import { useGeo } from '../providers';
 import { ButtonLink } from '../ui/button';
+import { Picker } from '../ui/select';
 
 const FLOORS = 10;
 const BUDGETS: Record<Deal, number[]> = { sale: [30_000, 50_000, 80_000, 120_000, 200_000, 400_000], rent: [300, 500, 800, 1_200, 2_000], daily: [30, 50, 100, 200] };
 
-/** Gap ichidagi tanlov: ko'rinishi matn, ustida haqiqiy <select> (klaviatura va telefon uchun). */
+/** Gap ichidagi tanlov: ko'rinishi matn, bosilganda ro'yxat ochiladi. */
 function Word({ label, value, onChange, children, text }: { label: string; value: string; onChange: (v: string) => void; children: ReactNode; text: string }) {
   return (
-    <span className="relative inline-flex max-w-full items-baseline border-b-2 border-lit-strong text-on-facade transition-colors duration-150 hover:border-on-facade has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-lit">
-      <span aria-hidden>{text}<ChevronDown size={18} strokeWidth={2.25} className="ml-1 inline text-lit" /></span>
-      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="absolute inset-0 size-full cursor-pointer appearance-none text-base text-ink opacity-0">{children}</select>
-    </span>
+    <Picker aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="max-w-full cursor-pointer border-b-2 border-lit-strong text-left text-on-facade transition-colors duration-150 hover:border-on-facade focus-visible:outline-offset-4 focus-visible:outline-lit"
+      face={<>{text}<ChevronDown size={18} strokeWidth={2.25} aria-hidden className="ml-1 inline text-lit" /></>}>{children}</Picker>
   );
 }
 

@@ -29,6 +29,9 @@ tungi rejimda ular paneldan ochroq, shuning uchun tugma cho'kib ko'rinmaydi.
 Bitta sahnalashtirilgan lahza: bosh sahifada derazalar yonishi. Qolgani — foydalanuvchi harakatiga javob, 150–250ms.
 `prefers-reduced-motion` da darhol yakuniy holat.
 
+Boshqaruvlar — Animate UI (`@animate-ui/react`, Base UI asosida), harakati o'zinikicha qoladi. Sahifada to'g'ridan-to'g'ri emas, `components/ui/`
+orqali ishlatiladi: `Select`, `Checkbox`, `Choice`, `Slider`, `Dialog`, `Button`, `useToast`. Ranglar — yuqoridagi tokenlar.
+
 ## Taqiqlar
 Sarlavha ustidagi kichik yorliq (eyebrow), KATTA HARFLI yorliqlar, gradient matn, emoji ikonka, bezak uchun shisha effekti,
 "katta raqam + kichik yozuv" bloklari, karta ichida karta, tugma matnida "→", nuqta bilan ulangan meta satrlar.
