@@ -8,6 +8,7 @@ import { num, price } from '@/lib/format';
 import { monthlyPayment } from '@/lib/mortgage';
 import { useLocale } from '../link';
 import { Input } from '../ui/field';
+import { Slider } from '../ui/slider';
 import { type Calc, LIMITS, schedule } from './calc';
 import { Fold } from './fold';
 import { LeadForm } from './lead-form';
@@ -27,7 +28,7 @@ function Amount({ label, suffix, hint, value, limits: [min, max], slider: [from,
       <Input label={label} suffix={suffix} hint={hint} inputMode={step < 1 ? 'decimal' : 'numeric'} autoComplete="off" value={draft ?? show}
         onChange={(e) => { setDraft(e.target.value); const n = read(e.target.value); if (e.target.value && n >= min && n <= max) onChange(n); }}
         onBlur={() => { const n = draft ? read(draft) : NaN; if (n >= 0) onChange(Math.min(max, Math.max(min, n))); setDraft(null); }} />
-      <input type="range" aria-label={label} aria-valuetext={`${show} ${suffix}`} min={from} max={to} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="h-11 w-full accent-(--anor)" />
+      <Slider label={label} text={`${show} ${suffix}`} min={from} max={to} step={step} value={value} onChange={onChange} />
     </div>
   );
 }

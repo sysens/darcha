@@ -1,3 +1,5 @@
+import { Button as Base } from '@animate-ui/react/primitives/buttons/button';
+import type { HTMLMotionProps } from 'motion/react';
 import type { ComponentProps, ReactNode } from 'react';
 import { Link } from '../link';
 
@@ -15,9 +17,9 @@ type Look = { kind?: keyof typeof kinds; size?: keyof typeof sizes; className?: 
 export const buttonClass = ({ kind = 'primary', size = 'md', className = '' }: Look = {}) => `${base} ${kinds[kind]} ${sizes[size]} ${className}`;
 
 /** `busy` paytida tugma o'chirilmaydi (fokus yo'qolmasin), lekin bosish ham, Enter bilan formani yuborish ham to'xtatiladi. */
-export function Button({ kind, size, className, busy, type = 'button', onClick, ...p }: ComponentProps<'button'> & Look & { busy?: boolean }) {
+export function Button({ kind, size, className, busy, type = 'button', onClick, ...p }: HTMLMotionProps<'button'> & Look & { busy?: boolean }) {
   return (
-    <button type={type} aria-busy={busy || undefined} className={`${buttonClass({ kind, size, className })} ${busy ? 'opacity-60' : ''}`}
+    <Base type={type} aria-busy={busy || undefined} className={`${buttonClass({ kind, size, className })} ${busy ? 'opacity-60' : ''}`}
       onClick={busy ? (e) => e.preventDefault() : onClick} {...p} />
   );
 }
@@ -25,6 +27,6 @@ export function ButtonLink({ kind, size, className, ...p }: ComponentProps<typeo
   return <Link className={buttonClass({ kind, size, className })} {...p} />;
 }
 /** Faqat ikonkali tugma. `label` ekran o'quvchi uchun majburiy. */
-export function IconButton({ label, className = '', children, type = 'button', ...p }: ComponentProps<'button'> & { label: string; children: ReactNode }) {
-  return <button type={type} aria-label={label} title={label} className={`grid size-11 shrink-0 place-items-center rounded-control text-ink-2 transition-colors duration-150 hover:bg-soft hover:text-ink disabled:opacity-50 ${className}`} {...p}>{children}</button>;
+export function IconButton({ label, className = '', children, type = 'button', ...p }: HTMLMotionProps<'button'> & { label: string; children: ReactNode }) {
+  return <Base type={type} aria-label={label} title={label} className={`grid size-11 shrink-0 place-items-center rounded-control text-ink-2 transition-colors duration-150 hover:bg-soft hover:text-ink disabled:opacity-50 ${className}`} {...p}>{children}</Base>;
 }

@@ -12,6 +12,7 @@ import { Link, useLocale } from '../link';
 import { useFacts } from '../listing-card';
 import { useGeo } from '../providers';
 import { Button, IconButton } from '../ui/button';
+import { Checkbox } from '../ui/field';
 import { Skeleton } from '../ui/misc';
 import { useToast } from '../ui/toast';
 import { BaseMap, type Ready } from './base-map';
@@ -167,7 +168,7 @@ export function ResultsMap({ q, hot, total, onArea }: { q: ListingQuery; hot: nu
   return (
     <BaseMap className="size-full" onReady={setReady} options={{ bounds: [[w, s], [e, n]] }}>
       <div className="absolute left-3 top-3 grid max-w-[calc(100%-5.5rem)] justify-items-start gap-2">
-        <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-control bg-surface px-3 text-sm font-medium shadow-float"><input type="checkbox" checked={auto} onChange={(ev) => { setAuto(ev.target.checked); if (ev.target.checked && moved) { onArea(moved); setMoved(null); } }} className="size-5 shrink-0 accent-(--anor)" />{t.map.auto}</label>
+        <Checkbox label={t.map.auto} checked={auto} onChange={(ev) => { setAuto(ev.target.checked); if (ev.target.checked && moved) { onArea(moved); setMoved(null); } }} className="rounded-control bg-surface px-3 text-sm font-medium shadow-float" />
         {!auto && moved && <Button onClick={() => { onArea(moved); setMoved(null); }}>{t.map.here}</Button>}
         <p role="status" className="pointer-events-none rounded-control bg-surface px-3 py-1.5 text-sm font-medium shadow-float lg:hidden">{t.count(total)}</p>
       </div>

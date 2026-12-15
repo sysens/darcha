@@ -1,8 +1,9 @@
 'use client';
+import { Popover } from '@animate-ui/react/primitives/base-ui/popover';
 import { ChevronDown, LayoutGrid, List, Map as MapIcon, SlidersHorizontal, X } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import { type ComponentProps, type MouseEvent, type ReactNode, type SyntheticEvent, useOptimistic, useRef, useState, useTransition } from 'react';
+import { type MouseEvent, type ReactNode, type SyntheticEvent, useOptimistic, useRef, useState, useTransition } from 'react';
 import { DEALS, type ListingQuery, PROPERTY_TYPES, type Sort } from '@shared';
 import { href } from '@/i18n';
 import { common } from '@/i18n/common';
@@ -11,6 +12,7 @@ import { Link, useLocale } from '../link';
 import { useGeo } from '../providers';
 import { Button, buttonClass } from '../ui/button';
 import { Skeleton } from '../ui/misc';
+import { Picker, type PickerProps } from '../ui/select';
 import { PlaceFields, PriceFields, RoomFields } from './fields';
 import { FilterSheet } from './filter-sheet';
 import { filterLabel } from './labels';
@@ -22,23 +24,20 @@ const ResultsMap = dynamic(() => import('../map/results-map').then((m) => m.Resu
 const icon = { size: 20, strokeWidth: 1.75, 'aria-hidden': true } as const;
 const control = (on: boolean) => `flex h-11 w-full items-center gap-2 rounded-control border px-3 font-medium transition-colors duration-150 ${on ? 'border-anor-ink bg-anor-soft text-anor-ink' : 'border-line-strong bg-surface text-ink hover:bg-soft'}`;
 
-function BarSelect({ label, on, className = '', ...p }: Omit<ComponentProps<'select'>, 'className'> & { label: string; on: boolean; className?: string }) {
-  return (
-    <label className={`relative min-w-0 ${className}`}>
-      <span className="sr-only">{label}</span>
-      <select className={`${control(on)} appearance-none truncate pr-9`} {...p} />
-      <ChevronDown size={18} strokeWidth={1.75} aria-hidden className={`pointer-events-none absolute right-3 top-3.5 ${on ? 'text-anor-ink' : 'text-ink-3'}`} />
-    </label>
-  );
-}
+const BarSelect = ({ label, on, className = '', ...p }: PickerProps & { label: string; on: boolean }) => <div className={`min-w-0 ${className}`}><Picker aria-label={label} className={control(on)} {...p} /></div>;
 
-/** Brauzerning popover'i: Esc, tashqariga bosish va fokus tayyor. Langar joylashuvini bilmaydigan eski brauzerda ekran o'rtasida ochiladi. */
-function BarPopover({ name, label, value, className = '', children }: { name: string; label: string; value?: string; className?: string; children: ReactNode }) {
-  const id = `filter-${name}`, anchor = `--${id}`;
+function BarPopover({ label, value, className = '', children }: { label: string; value?: string; className?: string; children: (close: () => void) => ReactNode }) {
+  const [open, setOpen] = useState(false);
   return (
     <div className={`min-w-0 ${className}`}>
-      <button type="button" popoverTarget={id} aria-label={value ? `${label}: ${value}` : undefined} className={control(!!value)} style={{ anchorName: anchor }}><span className="truncate">{value ?? label}</span><ChevronDown size={18} strokeWidth={1.75} aria-hidden className="ml-auto shrink-0" /></button>
-      <div id={id} popover="auto" style={{ positionAnchor: anchor }} className="m-auto w-80 rounded-frame border bg-surface p-4 text-ink shadow-float [position-area:bottom_span-right] [position-try-fallbacks:flip-inline] supports-[position-area:bottom]:mx-0 supports-[position-area:bottom]:mb-0 supports-[position-area:bottom]:mt-2">{children}</div>
+      <Popover.Root open={open} onOpenChange={setOpen}>
+        <Popover.Trigger aria-label={value ? `${label}: ${value}` : undefined} className={control(!!value)}><span className="truncate">{value ?? label}</span><ChevronDown size={18} strokeWidth={1.75} aria-hidden className="ml-auto shrink-0" /></Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Positioner align="start" sideOffset={8} collisionPadding={8} className="z-40">
+            <Popover.Popup aria-label={label} className="w-80 origin-(--transform-origin) rounded-frame border bg-surface p-4 text-ink shadow-float outline-none">{children(() => setOpen(false))}</Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>
     </div>
   );
 }
@@ -46,7 +45,7 @@ function BarPopover({ name, label, value, className = '', children }: { name: st
 function PriceForm({ q, go }: { q: ListingQuery; go: (patch: ListingQuery) => void }) {
   const [draft, setDraft] = useState<ListingQuery>({ priceFrom: q.priceFrom, priceTo: q.priceTo, currency: q.currency });
   return (
-    <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); e.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover(); go(draft); }}>
+    <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); go(draft); }}>
       <PriceFields q={draft} set={(patch) => setDraft((d) => ({ ...d, ...patch }))} />
       <Button type="submit">{common[useLocale()].action.apply}</Button>
     </form>
@@ -115,9 +114,9 @@ export function SearchShell({ query, view, total, title, children }: { query: Li
           <BarSelect label={t.type} on={!!q.type} className="hidden flex-1 md:block md:max-w-48" value={q.type ?? ''} onChange={(e) => go({ type: (e.target.value || undefined) as ListingQuery['type'] })}>
             <option value="">{t.anyType}</option>{PROPERTY_TYPES.map((x) => <option key={x} value={x}>{c.type[x]}</option>)}
           </BarSelect>
-          <BarPopover name="place" label={t.place} value={value('district') ?? value('region')} className="hidden flex-1 lg:block lg:max-w-52"><PlaceFields q={q} set={go} /></BarPopover>
-          <BarPopover name="price" label={t.price} value={value('price')} className="hidden flex-1 lg:block lg:max-w-48"><PriceForm key={`${q.priceFrom}-${q.priceTo}-${q.currency}`} q={q} go={go} /></BarPopover>
-          {q.type !== 'land' && q.type !== 'commercial' && <BarPopover name="rooms" label={t.rooms} value={value('rooms')} className="hidden flex-1 xl:block xl:max-w-44"><RoomFields q={q} set={go} /></BarPopover>}
+          <BarPopover label={t.place} value={value('district') ?? value('region')} className="hidden flex-1 lg:block lg:max-w-52">{() => <PlaceFields q={q} set={go} />}</BarPopover>
+          <BarPopover label={t.price} value={value('price')} className="hidden flex-1 lg:block lg:max-w-48">{(close) => <PriceForm key={`${q.priceFrom}-${q.priceTo}-${q.currency}`} q={q} go={(patch) => { close(); go(patch); }} />}</BarPopover>
+          {q.type !== 'land' && q.type !== 'commercial' && <BarPopover label={t.rooms} value={value('rooms')} className="hidden flex-1 xl:block xl:max-w-44">{() => <RoomFields q={q} set={go} />}</BarPopover>}
           <button type="button" aria-haspopup="dialog" aria-label={on.length ? t.filtersOn(on.length) : undefined} onClick={() => setDraft(q)} className={buttonClass({ kind: 'secondary', className: 'shrink-0' })}>
             <SlidersHorizontal {...icon} className="hidden sm:block" />{t.filters}{on.length > 0 && <span className="grid size-6 place-items-center rounded-badge bg-anor text-sm text-on-anor">{on.length}</span>}
           </button>

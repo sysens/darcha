@@ -1,31 +1,32 @@
 'use client';
+import { Dialog as Base } from '@animate-ui/react/primitives/base-ui/dialog';
 import { X } from 'lucide-react';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { memo, type ReactNode } from 'react';
 import { common } from '@/i18n/common';
 import { useLocale } from '../link';
 import { IconButton } from './button';
 
-/** Brauzerning o'z <dialog> elementi: fokus, Esc va fon bloklanishi tayyor. side = o'ng tomondan panel (telefonda pastdan). */
+/** Yopilish animatsiyasi davomida oxirgi ko'rinish turadi: sahifa yopilishi bilan ichidagi ma'lumotni tozalab yuboradi. */
+const Held = memo(({ children }: { open: boolean; children: ReactNode }) => children, (_, next) => !next.open);
+
+/** Oyna. side = o'ng tomondan panel. Telefonda ikkalasi ham pastdan chiqadi. */
 export function Dialog({ open, onClose, title, children, footer, side }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; side?: boolean }) {
-  const ref = useRef<HTMLDialogElement>(null);
   const t = common[useLocale()].action;
-  useEffect(() => {
-    const d = ref.current!;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
+  // Oyna faqat brauzerda ochiladi, serverda chizilmaydi
+  const wide = typeof window === 'undefined' || matchMedia(side ? '(min-width: 48rem)' : '(min-width: 40rem)').matches;
   return (
-    <dialog ref={ref} onClose={(e) => e.target === e.currentTarget && onClose()} onClick={(e) => e.target === ref.current && onClose()} aria-label={title}
-      className={`m-auto max-h-[92dvh] w-full bg-surface p-0 text-ink shadow-float ${side
-        ? 'mt-auto mb-0 max-w-none rounded-t-frame md:my-0 md:mr-0 md:ml-auto md:h-dvh md:max-h-none md:max-w-md md:rounded-none'
-        : 'mb-0 max-w-none rounded-t-frame sm:m-auto sm:max-w-lg sm:rounded-frame'}`}>
-      {open && (
-        <div className="flex max-h-[inherit] flex-col md:h-full">
-          <header className="flex items-center justify-between gap-4 border-b px-5 py-3"><h2 className="text-xl">{title}</h2><IconButton label={t.close} onClick={onClose} className="-mr-2"><X size={20} strokeWidth={1.75} /></IconButton></header>
-          <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
-          {footer && <footer className="flex gap-3 border-t p-4">{footer}</footer>}
-        </div>
-      )}
-    </dialog>
+    <Base.Root open={open} onOpenChange={(next) => !next && onClose()}>
+      <Base.Portal>
+        <Base.Backdrop className="fixed inset-0 z-40 bg-[rgb(28_2_11/0.55)]" />
+        <Base.Popup data-side={!wide ? 'bottom' : side ? 'right' : undefined} className={`fixed z-50 flex flex-col bg-surface text-ink shadow-float outline-none ${!wide ? 'inset-x-0 bottom-0 max-h-[92dvh] rounded-t-frame'
+          : side ? 'inset-y-0 right-0 w-full max-w-md' : 'inset-0 m-auto h-fit max-h-[92dvh] w-full max-w-lg rounded-frame'}`}>
+          <Held open={open}>
+            <header className="flex items-center justify-between gap-4 border-b px-5 py-3"><Base.Title className="text-xl">{title}</Base.Title><IconButton label={t.close} onClick={onClose} className="-mr-2"><X size={20} strokeWidth={1.75} /></IconButton></header>
+            <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
+            {footer && <footer className="flex gap-3 border-t p-4">{footer}</footer>}
+          </Held>
+        </Base.Popup>
+      </Base.Portal>
+    </Base.Root>
   );
 }

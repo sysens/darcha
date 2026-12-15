@@ -1,8 +1,12 @@
 'use client';
-import { ChevronDown, CircleAlert } from 'lucide-react';
+import { Checkbox as BaseCheckbox } from '@animate-ui/react/primitives/base-ui/checkbox';
+import { Radio } from '@animate-ui/react/primitives/base-ui/radio';
+import { RadioGroup } from '@animate-ui/react/primitives/base-ui/radio-group';
+import { Check, CircleAlert } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useId } from 'react';
 import { common } from '@/i18n/common';
 import { useLocale } from '../link';
+import { Picker, type PickerProps } from './select';
 
 export const inputClass = 'h-11 w-full rounded-control border border-line-strong bg-surface px-3 text-ink placeholder:text-ink-3 transition-colors duration-150 hover:border-ink-3 focus:border-anor-ink focus:outline-2 focus:outline-offset-0 focus:outline-anor-ink aria-invalid:border-err disabled:opacity-50';
 
@@ -36,38 +40,33 @@ export function Textarea({ label, hint, error, optional, className, ...p }: Omit
   const auto = useId(), id = p.id ?? auto;
   return <Wrap {...{ id, label, hint, error, optional, className }}><textarea rows={4} className={`${inputClass} h-auto min-h-28 py-2.5`} {...p} {...aria(id, { label, hint, error })} /></Wrap>;
 }
-export function Select({ label, hint, error, optional, className, children, ...p }: Omit<ComponentProps<'select'>, 'className'> & FieldProps) {
+export function Select({ label, hint, error, optional, className, ...p }: Omit<PickerProps, 'className' | 'face'> & FieldProps) {
   const auto = useId(), id = p.id ?? auto;
-  return (
-    <Wrap {...{ id, label, hint, error, optional, className }}>
-      <div className="relative">
-        <select className={`${inputClass} appearance-none pr-10`} {...p} {...aria(id, { label, hint, error })}>{children}</select>
-        <ChevronDown size={18} strokeWidth={1.75} aria-hidden className="pointer-events-none absolute right-3 top-3.5 text-ink-3" />
-      </div>
-    </Wrap>
-  );
+  return <Wrap {...{ id, label, hint, error, optional, className }}><Picker {...p} {...aria(id, { label, hint, error })} className={`${inputClass} flex items-center gap-2`} /></Wrap>;
 }
-export function Checkbox({ label, className = '', ...p }: Omit<ComponentProps<'input'>, 'type' | 'className'> & { label: ReactNode; className?: string }) {
+type CheckboxProps = Omit<BaseCheckbox.Root.Props, 'onChange' | 'onCheckedChange' | 'className' | 'children'> & { label: ReactNode; onChange?: (e: { target: { checked: boolean } }) => void; className?: string };
+export function Checkbox({ label, className = '', onChange, ...p }: CheckboxProps) {
   return (
     <label className={`flex min-h-11 cursor-pointer items-center gap-3 ${className}`}>
-      <input type="checkbox" className="size-5 shrink-0 rounded accent-(--anor)" {...p} /><span>{label}</span>
+      <BaseCheckbox.Root {...p} onCheckedChange={(checked) => onChange?.({ target: { checked } })} className="grid size-5 shrink-0 place-items-center rounded-badge border border-line-strong bg-surface text-on-anor transition-colors duration-150 aria-invalid:border-err data-checked:border-anor data-checked:bg-anor">
+        <BaseCheckbox.Indicator><Check size={14} strokeWidth={3} aria-hidden /></BaseCheckbox.Indicator>
+      </BaseCheckbox.Root>
+      <span>{label}</span>
     </label>
   );
 }
+export const chipClass = 'grid min-h-11 cursor-pointer place-items-center rounded-control border border-line-strong bg-surface transition-colors duration-150 select-none hover:bg-soft';
 /** Bir nechta variantdan bittasi (radio). 2–6 variant uchun. */
 export function Choice<T extends string>({ legend, name, value, options, onChange, hideLegend, className = '' }: {
   legend: string; name: string; value: T | undefined; options: { value: T; label: ReactNode }[]; onChange: (v: T) => void; hideLegend?: boolean; className?: string;
 }) {
+  const id = useId();
   return (
-    <fieldset className={`min-w-0 ${className}`}>
-      <legend className={hideLegend ? 'sr-only' : 'mb-1.5 text-sm font-medium text-ink-2'}>{legend}</legend>
-      <div className="flex flex-wrap gap-1.5">
-        {options.map((o) => (
-          <label key={o.value} className="cursor-pointer rounded-control border border-line-strong bg-surface px-3.5 py-2 transition-colors duration-150 hover:bg-soft has-checked:border-anor has-checked:bg-anor has-checked:text-on-anor has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-anor-ink">
-            <input type="radio" name={name} className="sr-only" checked={value === o.value} onChange={() => onChange(o.value)} />{o.label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <div className={`min-w-0 ${className}`}>
+      <p id={id} className={hideLegend ? 'sr-only' : 'mb-1.5 text-sm font-medium text-ink-2'}>{legend}</p>
+      <RadioGroup aria-labelledby={id} name={name} value={value ?? null} onValueChange={(v) => onChange(v as T)} className="flex flex-wrap gap-1.5">
+        {options.map((o) => <Radio.Root key={o.value} value={o.value} className={`${chipClass} px-3.5 data-checked:border-anor data-checked:bg-anor data-checked:text-on-anor`}>{o.label}</Radio.Root>)}
+      </RadioGroup>
+    </div>
   );
 }
