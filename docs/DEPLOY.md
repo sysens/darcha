@@ -59,3 +59,9 @@ Skriptlarga har so'rovda yangi nonce beriladi, shuning uchun sahifalar so'rov pa
 ## Kuzatish
 `docker compose ps` (healthcheck), `docker compose logs -f api`, tashqi monitoring uchun `GET /api/health`.
 API bitta nusxada ishlaydi (jonli xabarlar va fon vazifalari jarayon ichida). Ko'paytirishdan oldin `api/src/lib/events.ts` dagi izohga qarang.
+
+## Railway (demo)
+Xizmatlar: `Postgres` (shablon), `api` (`api/Dockerfile`, volume `/data/uploads`), `web` (`web/Dockerfile`), `caddy` (`deploy/railway/caddy.Dockerfile`, ommaviy domen faqat shunda).
+- `api`: `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `PUBLIC_URL`, `SECRET`, `DEMO_MODE=1`, `HOST=::`, `TRUST_PROXY_HOPS=2`; start: `sh -c "node seed/run.ts && node src/server.ts"` (seed takroran yozmaydi).
+- `web`: `API_URL=http://api.railway.internal:4000`, `HOSTNAME=::`, `PUBLIC_URL`, `DEMO_MODE=1`.
+- `caddy`: `PORT=8080`, `SITE_ADDRESS=:8080`, `API_UPSTREAM=api.railway.internal:4000`, `WEB_UPSTREAM=web.railway.internal:3000`, `TRUSTED_PROXIES=0.0.0.0/0 ::/0` (Caddy'ga faqat Railway chekka proksisi orqali kiriladi).

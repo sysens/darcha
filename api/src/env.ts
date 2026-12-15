@@ -13,6 +13,10 @@ export const env = {
   prod,
   demo,
   port: Number(process.env.PORT ?? 4000),
+  /** Railway ichki tarmog'i IPv6: u yerda HOST=:: */
+  host: process.env.HOST || '0.0.0.0',
+  /** Oldimizdagi ishonchli proksilar soni: Caddy — 1; Railway'da chekka proksi + Caddy — 2. */
+  proxyHops: Number(process.env.TRUST_PROXY_HOPS || 1),
   databaseUrl: need('DATABASE_URL', 'pglite://.data/pg'), // pglite — Docker'siz lokal ishlash uchun
   uploadDir: process.env.UPLOAD_DIR ?? 'uploads',
   publicUrl: need('PUBLIC_URL', 'http://localhost:3000').replace(/\/$/, ''),
