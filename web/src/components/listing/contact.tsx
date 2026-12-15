@@ -46,12 +46,14 @@ export function ListingFrame({ id, count, contact, children }: { id: number; cou
 
   async function reveal() {
     if (!me) return login();
+    if (busy) return;
     setBusy(true);
     try { setPhone((await api<{ phone: string }>(`/listings/${id}/phone`, { method: 'POST' })).phone); } catch (e) { toast.fail(e); }
     setBusy(false);
   }
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true); setError(undefined);
     try {
       const chat = await api<Conversation>('/conversations', { body: { listingId: id, body: new FormData(e.currentTarget).get('body') } });
