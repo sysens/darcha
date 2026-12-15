@@ -3,7 +3,7 @@ import { ARTICLE_CATEGORIES, type ArticleCard, type ArticleCategory, type Page }
 import { ArticleMeta, ArticleRow } from '@/components/content/article-row';
 import { localeOf, pageMeta, type Params, type Search } from '@/components/content/page';
 import { Link } from '@/components/link';
-import { buttonClass, ButtonLink } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button';
 import { Empty, PageHead, Pagination, Skeleton } from '@/components/ui/misc';
 import type { Locale } from '@/i18n';
 import { common } from '@/i18n/common';
@@ -27,11 +27,11 @@ export async function generateMetadata({ params, searchParams }: { params: Param
 
 export default async function NewsPage({ params, searchParams }: { params: Params; searchParams: Search }) {
   const locale = await localeOf(params), t = news[locale], { category, page } = await read(searchParams);
-  const tab = (c: ArticleCategory | undefined, label: string) => <li key={label}><Link href={to(c)} aria-current={c === category ? 'page' : undefined} className={buttonClass({ kind: c === category ? 'primary' : 'secondary' })}>{label}</Link></li>;
+  const tab = (c: ArticleCategory | undefined, label: string) => <li key={label}><Link href={to(c)} aria-current={c === category ? 'page' : undefined} className={`flex min-h-11 shrink-0 items-center rounded-control px-3.5 font-medium transition-colors duration-150 ${c === category ? 'bg-anor-soft text-anor-ink' : 'text-ink-2 hover:bg-soft hover:text-ink'}`}>{label}</Link></li>;
   return (
     <div className="wrap py-10 md:py-14">
       <PageHead title={t.title} lead={t.lead} />
-      <nav aria-label={t.filter}><ul className="flex flex-wrap gap-2">{tab(undefined, common[locale].action.all)}{ARTICLE_CATEGORIES.map((c) => tab(c, t.category[c]))}</ul></nav>
+      <nav aria-label={t.filter}><ul className="-mx-4 flex gap-1 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0">{tab(undefined, common[locale].action.all)}{ARTICLE_CATEGORIES.map((c) => tab(c, t.category[c]))}</ul></nav>
       <Suspense key={to(category, page)} fallback={<ListSkeleton />}><List {...{ locale, category, page }} /></Suspense>
     </div>
   );
