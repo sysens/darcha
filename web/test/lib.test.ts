@@ -2,6 +2,12 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { placeWindows } from '../src/lib/facade.ts';
 import { monthlyPayment } from '../src/lib/mortgage.ts';
+import { lines } from '../src/lib/text.ts';
+
+test("bir qatorga yopishgan tavsif belgilar bo'yicha satrlarga bo'linadi", () => {
+  assert.equal(lines('Kvartira 🏠 Wi-Fi bor 🔥🔥 Arzon ✅Telegram • +998901112233'), 'Kvartira\n🏠 Wi-Fi bor\n🔥🔥 Arzon\n✅Telegram\n• +998901112233');
+  for (const asis of ["2 xona, ta'mirlangan. Lift bor.", "Zo'r uy 🔥 arzon", "Bir 🏠 ikki\n✅ uch • to'rt 📞 besh", '']) assert.equal(lines(asis), asis);
+});
 
 test('annuitet: 400 mln, 18%, 20 yil', () => {
   assert.equal(Math.round(monthlyPayment(400_000_000, 18, 240) / 10_000), 617);
