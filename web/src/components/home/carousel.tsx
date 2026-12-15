@@ -5,8 +5,8 @@ import { common } from '@/i18n/common';
 import { useLocale } from '../link';
 
 const icon = { size: 20, strokeWidth: 1.75 } as const;
-// top-39 — surat balandligining yarmi: karta eni 26rem, surat 4:3. Telefonda barmoq bilan suriladi, tugma suratni to'sib qo'yadi.
-const arrow = 'absolute top-39 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-control bg-surface text-ink shadow-float transition duration-150 hover:bg-soft disabled:pointer-events-none disabled:opacity-0 md:grid';
+// top — surat balandligining yarmi: karta eni min(82vw, 26rem), surat 4:3.
+const arrow = 'absolute top-[min(30.75vw,9.75rem)] z-10 grid size-11 -translate-y-1/2 place-items-center rounded-control bg-surface text-ink shadow-float transition duration-150 hover:bg-soft disabled:pointer-events-none disabled:opacity-0 md:size-12';
 
 /** Yon tomonga suriladigan kartalar qatori: surish va to'xtash — brauzerning scroll-snap'i, tugma to'liq ko'ringan kartalar soniga suradi. */
 export function Carousel({ children }: { children: ReactNode }) {
